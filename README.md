@@ -24,6 +24,14 @@ This is an early local version, not a fully automatic AI animation studio. Its `
 
 ## A simpler way to begin
 
+**Fastest route, from a Shot List Maker export:** put your stills and clips in one folder, named by shot number (`S01.png`, `Shot 2.jpg`, `003 forest.png`, `S12 clip.mp4`), then:
+
+```powershell
+node .\music-video.js rough-cut --shotlist "C:\...\Shot List.json" --media "C:\...\Stills" --audio "C:\...\Song.wav" --output "C:\...\Rough Cut 1.mp4" --encoder h264_nvenc
+```
+
+Camera moves come from each shot's motion_prompt (push in, pull back, pan or tilt). Shots without media hold the nearest still, and lip-sync or hero shots without a clip show their still; all of it is listed in `Rough Cut 1 - report.txt`. The editable `Rough Cut 1 - plan.json` re-renders with `render`. Add `--dry-run` to see the report without rendering. Default size is 1280x720; use `--size 1920x1080` for full HD.
+
 Give the assistant the song and approved image paths and ask it to make a local plan. Or use the one command-line entry point:
 
 ```powershell
