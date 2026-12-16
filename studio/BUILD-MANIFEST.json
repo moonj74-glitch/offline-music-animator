@@ -3,7 +3,7 @@
   "name": "Moon Video Lab Studio extension",
   "version": "0.1.0",
   "files": {
-    "README-STUDIO.md": "fb5c3c547e1e62f0c006122f87e4c329c3890dcfa829c84544e201957058893f",
+    "README-STUDIO.md": "e9c00501b42d12573ca2c79527e9d390933dfabfc9cdb6d827fb59c9e0c1466c",
     "examples/synthetic-graphics/synthetic-all-props-motion.json": "442c83a29d87fce1a1d98014ea74386b421015ce9d0ff27cb6d719c8e4946105",
     "examples/synthetic-graphics/synthetic-camera-directions.txt": "e8d58ae02d3df016befd1e653f064ce8f895211e3e18465c164891a1304847ab",
     "examples/synthetic-graphics/synthetic-focus-directions.txt": "bd19f5184b6afae3ea717841e0326995ed5cd8de979bb2504f505e7fa3f13dc5",

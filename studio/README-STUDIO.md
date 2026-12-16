@@ -73,7 +73,13 @@ node music-video.js studio COMMAND --help
   ```
   node music-video.js studio focus-direction --source motion.json --camera "...\Canonical Camera Plan.json" --directions focus.txt --out ...
   ```
-- Both produce plans only. Drawing the frames still happens in the Parallax / Depth Focus TEST studios.
+- **gpt-camera** (paid, OpenAI): write the mood in a short .txt brief (up to 1000 bytes) and GPT writes the camera directions. They are compiled and every frame is checked, exactly like `camera-direction`. If the first try fails the check, GPT gets the error and one more try.
+  ```
+  node music-video.js studio gpt-camera --source motion.json --brief mood.txt --out ...
+  ```
+  - Uses `direction.js` (key `BACKGROUND_OPENAI_API_KEY`, $0.05 per try on the $2/month local ledger). Prompts, replies and directions are saved in the new `Studio GPT Camera - XXXXXX` folder.
+  - Scenes whose props already touch the stage edges leave almost no room for camera motion; give props some margin.
+- All three produce plans only. Drawing the frames still happens in the Parallax / Depth Focus TEST studios.
 
 ## Rules every command follows
 
