@@ -44,4 +44,41 @@ async function focusDirection(o) {
   G.writeNew(dir, 'Canonical Focus Plan.json', plan); G.writeNew(dir, 'Exact Focus Directions.txt', r.directions.bytes); G.writeNew(dir, 'Focus Direction Receipt.json', json(receipt));
   return { directory: dir, plan: path.join(dir, 'Canonical Focus Plan.json'), canonicalFocusPlanSha256: receipt.canonicalFocusPlanSha256 };
 }
-module.exports = { cameraDirection, focusDirection };
+// gpt-camera: a short mood brief + motion recipe -> GPT writes camera directions in the grammar above -> compiled by cameraDirection.
+// The paid call goes through ../../direction.js (same key, $2/month local reservation ledger, 3000-byte prompt cap). One retry with the compile error.
+function gptPrompt(ctx, brief, error, layers = []) {
+  const props = layers.filter(l => ctx.visibleIds.includes(l.id) && l.motif).map(l => `${l.id}=${l.motif.type} at ${l.motif.x},${l.motif.y} size ${l.motif.size}`).join('; ');
+  const lines = ['Write camera directions for a parallax music-video shot. Reply with ONLY the directions, no prose, no code fences.',
+    `Stage ${ctx.width}x${ctx.height} px, ${ctx.fps} fps, frames 0..${ctx.frames - 1}. Layer IDs (case-sensitive): ${ctx.visibleIds.join(' ')}.`,
+    ...(props ? ['Layers (centre x,y and size in px): ' + props + '.', 'Every prop must stay fully on stage on every frame. If props are near the edges, zoom below 1 (pull back) and pan toward the subject instead of zooming in.'] : []),
+    'Exact grammar, one clause per line, in this order:',
+    'pivot x N y N px; before neutral|hold; after neutral|hold',
+    'layer ID depth D   (D 0..1, 1 = nearest, moves most)',
+    'at frame I pan x N y N px zoom Z roll R deg ease linear|smoothstep|hold',
+    `Rules: frames strictly ascending, last key ease hold, zoom 0.75..1.5, roll -30..30, plain decimals (max 3 decimals). Keep pans under ${Math.round(ctx.width / 20)} px and zoom near 1 so props stay on stage.`,
+    'Example:', 'pivot x 320 y 180 px; before neutral; after hold', 'layer prop-0 depth 1', 'layer prop-1 depth 0.5',
+    'at frame 0 pan x 0 y 0 px zoom 1 roll 0 deg ease smoothstep', 'at frame 23 pan x -8 y 4 px zoom 1.05 roll 2 deg ease hold',
+    '', 'Mood brief from the director:', brief.trim()];
+  if (error) lines.push('', 'Your previous attempt was rejected: ' + error.slice(0, 300) + '. Fix it and keep motion gentler.');
+  return lines.join('\n') + '\n';
+}
+const cleanReply = t => t.split('\n').map(l => l.trim()).filter(l => /^(pivot|layer|at) /i.test(l)).join('\n') + '\n';
+
+async function gptCamera(o, x = {}) {
+  const d = deps(), { c, r } = open(o, { source: F(o.source, 'Motion recipe', ['.json'], 1000000), brief: F(o.brief, 'Mood brief', ['.txt'], 1000) });
+  const v = await source(d, r.source), ctx = d.WC.context(v), brief = utf8(r.brief.bytes);
+  const ask = x.direction || require(path.join(__dirname, '..', '..', 'direction.js')).execute;
+  const dir = G.freshFolder(c.out, 'Studio GPT Camera');
+  let error = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const name = `Camera Directions - try ${attempt}.txt`, replyFile = path.join(dir, `GPT Reply - try ${attempt}.txt`);
+    G.writeNew(dir, `GPT Prompt - try ${attempt}.txt`, gptPrompt(ctx, brief, error, v.project.scene.layers));
+    await ask({ run: true, brief: path.join(dir, `GPT Prompt - try ${attempt}.txt`), output: replyFile });
+    const text = cleanReply(require('node:fs').readFileSync(replyFile, 'utf8'));
+    G.writeNew(dir, name, text);
+    try { d.WC.compile(v, text); } catch (e) { error = e.message; continue; }
+    return { ...(await cameraDirection({ source: o.source, directions: path.join(dir, name), out: dir })), gptFolder: dir, attempts: attempt };
+  }
+  throw Error('GPT camera directions were rejected twice; see ' + dir + ' (last error: ' + error + ')');
+}
+module.exports = { cameraDirection, focusDirection, gptCamera, gptPrompt, cleanReply };

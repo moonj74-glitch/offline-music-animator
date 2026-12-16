@@ -21,6 +21,8 @@ const COMMANDS = {
     help: 'camera-direction --source MOTION.json --directions CAMERA.txt --out EXISTING_FOLDER\n  Compile written camera directions for a Music Motif Extension motion recipe into the canonical parallax camera plan (validated frame by frame; nothing drawn).' },
   'focus-direction': { req: ['source', 'camera', 'directions', 'out'],
     help: 'focus-direction --source MOTION.json --camera "Canonical Camera Plan.json" --directions FOCUS.txt --out EXISTING_FOLDER\n  Compile written depth-of-field directions against that exact camera plan into the canonical focus plan (nothing drawn).' },
+  'gpt-camera': { req: ['source', 'brief', 'out'],
+    help: 'gpt-camera --source MOTION.json --brief MOOD.txt --out EXISTING_FOLDER\n  PAID (OpenAI via direction.js, max 2 tries, $2/month local budget): GPT writes camera directions from your mood brief; they are compiled and every frame checked.' },
   features: { req: [], opt: ['json'], help: 'features [--json yes]\n  List the studio feature registry with honest statuses.' },
   player: { req: [], help: 'player\n  Print the path of the local lip-sync player page (studio\\player\\index.html). It is not opened automatically.' }
 };
@@ -51,8 +53,8 @@ async function main(argv) {
   const o = parse(cmd, argv.slice(1));
   if (cmd === 'features') { console.log(features(o.json === 'yes')); return 0; }
   if (cmd === 'player') { require('./lib/integrity').check(); console.log(path.join(__dirname, 'player', 'index.html')); return 0; }
-  const L = /-direction$/.test(cmd) ? require('./lib/graphics') : require('./lib/lipsync');
-  const fn = { intake: L.intake, dynamics: L.dynamics, 'sing-plan': L.singPlan, 'pair-frames': L.pairFrames, 'pair-verify': L.pairVerify, 'camera-direction': L.cameraDirection, 'focus-direction': L.focusDirection }[cmd];
+  const L = /-direction$|^gpt-camera$/.test(cmd) ? require('./lib/graphics') : require('./lib/lipsync');
+  const fn = { 'gpt-camera': L.gptCamera, intake: L.intake, dynamics: L.dynamics, 'sing-plan': L.singPlan, 'pair-frames': L.pairFrames, 'pair-verify': L.pairVerify, 'camera-direction': L.cameraDirection, 'focus-direction': L.focusDirection }[cmd];
   const r = await fn(o); const show = r.manifest ? { directory: r.directory, range: r.manifest.range, changedFrames: r.manifest.changedFrames, totalBytes: r.manifest.totalBytes, manifest: path.join(r.directory, 'Pair Sequence Manifest.json') } : r;
   console.log(JSON.stringify(show, null, 2)); return 0;
 }

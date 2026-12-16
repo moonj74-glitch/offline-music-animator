@@ -80,7 +80,7 @@ function reserve(state, root, now) {
 }
 function fixedTransport(text, key) {
   return new Promise((resolve, reject) => {
-    const body = JSON.stringify({ model: 'gpt-6-luna', input: text, max_output_tokens: 256 });
+    const body = JSON.stringify({ model: 'gpt-6-luna', input: text, max_output_tokens: 2000 });
     let settled = false, timer;
     const done = (err, value) => { if (settled) return; settled = true; clearTimeout(timer); err ? reject(new Error('Request failed.')) : resolve(value); };
     const req = https.request({ protocol: 'https:', hostname: 'api.openai.com', port: 443, path: '/v1/responses', method: 'POST', agent: false, rejectUnauthorized: true, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } }, res => {
@@ -114,7 +114,7 @@ async function execute(args, deps = {}) {
   const selection = validateSelection(args.brief, args.output, root);
   const key = deps.getKey ? deps.getKey() : process.env.BACKGROUND_OPENAI_API_KEY;
   if (typeof key !== 'string' || !/^[\x21-\x7e]+$/.test(key)) fail('BACKGROUND_OPENAI_API_KEY is missing or invalid.');
-  if (selection.text.includes(key) || JSON.stringify({ model: 'gpt-6-luna', input: selection.text, max_output_tokens: 256 }).includes(key)) fail('Request body contains the API key.');
+  if (selection.text.includes(key) || JSON.stringify({ model: 'gpt-6-luna', input: selection.text, max_output_tokens: 2000 }).includes(key)) fail('Request body contains the API key.');
   reserve(state, fs.realpathSync.native(root), deps.now ? deps.now() : new Date());
   let result;
   try { result = await (deps.transport || fixedTransport)(selection.text, key); }

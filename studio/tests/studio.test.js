@@ -168,10 +168,19 @@ test('written camera and focus directions (example reproduces tested plans; new 
   await assert.rejects(Gr.focusDirection({ source: nsrc, camera: cam.plan, directions: nfoc, out }));
   await assert.rejects(Gr.cameraDirection({ source: nsrc, directions: nsrc, out }), /expected \.txt/);
   assert.deepEqual([nsrc, ncam, nfoc].map(shaFile), before);
+  // gpt-camera with a fake GPT: first reply off-stage (rejected, retried with the error), second compiles
+  const brief = path.join(gd, 'mood.txt'); fs.writeFileSync(brief, 'Dreamy, slow drift toward the guitar.', { flag: 'wx' });
+  const prompts = [], replies = ['Sure!\n```\n' + camText.replace('pan x 8 y -5', 'pan x 400 y -5') + '\n```', camText];
+  const fake = async a => { prompts.push(fs.readFileSync(a.brief, 'utf8')); fs.writeFileSync(a.output, replies[prompts.length - 1], { flag: 'wx' }); };
+  const g = await Gr.gptCamera({ source: nsrc, brief, out }, { direction: fake });
+  assert.equal(g.attempts, 2); assert.equal(g.framesValidated, 36); assert.match(prompts[0], /band-0 band-1 band-2/); assert.doesNotMatch(prompts[0], /band-3/); assert.match(prompts[1], /pan x must be within/);
+  assert.ok(Buffer.byteLength(prompts[1]) <= 3000, 'prompt fits direction.js 3000-byte cap');
+  await assert.rejects(Gr.gptCamera({ source: nsrc, brief, out }, { direction: async a => fs.writeFileSync(a.output, 'no idea', { flag: 'wx' }) }), /rejected twice/);
+  ok('gpt-camera (fake GPT): bad reply retried with the error, second reply compiled; two bad replies refused');
   ok('new recipe (3 visible + 1 hidden layer, 30 fps x 36 frames): camera plan with ' + c2.changedFrames + ' moving frames and focus plan compiled; out-of-range pan, hidden layer, duplicate keys, non-canonical or wrong camera plan and wrong file type refused; inputs unchanged');
 });
 test('CLI, music-video.js hook and code integrity', () => {
-  let r = run([CLI, '--help']); assert.equal(r.status, 0); for (const c of ['intake', 'dynamics', 'sing-plan', 'pair-frames', 'pair-verify', 'camera-direction', 'focus-direction', 'features', 'player']) assert.match(r.stdout, new RegExp('  ' + c + ' '));
+  let r = run([CLI, '--help']); assert.equal(r.status, 0); for (const c of ['intake', 'dynamics', 'sing-plan', 'pair-frames', 'pair-verify', 'camera-direction', 'focus-direction', 'gpt-camera', 'features', 'player']) assert.match(r.stdout, new RegExp('  ' + c + ' '));
   r = run([CLI, 'pair-frames', '--help']); assert.equal(r.status, 0); assert.match(r.stdout, /--first F --last F/);
   r = run([CLI, 'intake', '--grid', P.grid, '--bogus', 'x']); assert.equal(r.status, 2); assert.match(r.stderr, /Unknown or repeated option --bogus/);
   r = run([CLI, 'intake', '--grid', P.grid]); assert.equal(r.status, 2); assert.match(r.stderr, /Missing required/);
