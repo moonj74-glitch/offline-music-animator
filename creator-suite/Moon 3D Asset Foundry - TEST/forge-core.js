@@ -1,0 +1,1 @@
+module.exports=require('../Moon Scene Forge - 3D TEST/forge-core');

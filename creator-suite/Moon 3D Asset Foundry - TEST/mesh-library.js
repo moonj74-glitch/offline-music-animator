@@ -1,0 +1,22 @@
+/* Claude API code, bounded ring budgets and seed/geometry checks integrated locally. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.AssetMesh=factory();})(typeof self!=='undefined'?self:this,function(){
+'use strict';
+var types=['crystal','lantern','pine','flower','rock','arch','twistedSpire','shell'];
+var PI=Math.PI,TAU=2*PI,sin=Math.sin,cos=Math.cos,pow=Math.pow;
+function rng(s){return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function sweep(p0,rings,p1){var L=rings.length,n=rings[0].length,V=[p0],F=[],i,j;for(i=0;i<L;i++)for(j=0;j<n;j++)V.push(rings[i][j]);V.push(p1);var top=V.length-1;function a(i,j){return 1+i*n+(j%n);}for(j=0;j<n;j++){F.push([0,a(0,j+1),a(0,j)]);for(i=0;i<L-1;i++){F.push([a(i,j),a(i,j+1),a(i+1,j+1)]);F.push([a(i,j),a(i+1,j+1),a(i+1,j)]);}F.push([top,a(L-1,j),a(L-1,j+1)]);}return{vertices:V,triangles:F};}
+function rev(L,n,y0,y1,f,tw){L=Math.max(2,Math.min(L,Math.floor(256/n)));var R=[];for(var i=0;i<L;i++){var t=(i+1)/(L+1),y=y0+(y1-y0)*t,ring=[];for(var j=0;j<n;j++){var a=TAU*j/n,r=Math.max(.02,f(t,a,i,j)),b=a+(tw?tw(t):0);ring.push([r*cos(b),y,r*sin(b)]);}R.push(ring);}return sweep([0,y0,0],R,[0,y1,0]);}
+function tube(L,n,c,rad){L=Math.max(2,Math.min(L,Math.floor(256/n)));var R=[],e=.001;function T(t){var p=c(t-e),q=c(t+e),dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy)||1;return[dx/m,dy/m];}
+for(var i=0;i<L;i++){var t=i/(L-1),p=c(t),d=T(t),N=[d[1],-d[0]],r=rad(t),ring=[];for(var j=0;j<n;j++){var a=TAU*j/n,u=r*cos(a),w=r*sin(a);ring.push([p[0]+N[0]*u,p[1]+N[1]*u,p[2]+w]);}R.push(ring);}var s=c(0),ds=T(0),f=c(1),df=T(1),r0=rad(0)*.8,r1=rad(1)*.8;return sweep([s[0]-ds[0]*r0,s[1]-ds[1]*r0,s[2]],R,[f[0]+df[0]*r1,f[1]+df[1]*r1,f[2]]);}
+function build(type,R,v,d){var n,L,k;switch(type){
+case'crystal':n=5+v;L=2+d;var h=.3+.3*R();return rev(L,n,-1,1,t=>.55*Math.min(1,t*4,(1-t)*(1.6+h)));
+case'lantern':n=8+2*d;L=6+3*d;var fl=.15+.1*v;return rev(L,n,-1,1,t=>.28+.35*pow(sin(PI*t),.7)+fl*Math.exp(-pow((t-.9)/.06,2))+fl*Math.exp(-pow((t-.1)/.06,2)));
+case'pine':n=7+d;k=3+v;L=Math.min(Math.floor(256/n),8*k);return rev(L,n,-1,1.1,t=>{if(t<.12)return .12;var u=(t-.12)/.88,fr=(u*k)%1;return .12+.8*(1-u*.75)*(1-fr)*(.9+.1*sin(fr*9));});
+case'flower':n=10+4*d;L=6+d;k=5+v;var dep=.25+.15*R();return rev(L,n,-.35,.35,(t,a)=>(.55+dep*cos(k*a))*pow(sin(PI*t),.5)+.05);
+case'rock':n=6+2*d;L=4+2*d;var tab=[];for(var q=0;q<L*n;q++)tab.push(R());return rev(L,n,-.8,.8,(t,a,i,j)=>(.75+.15*v/3)*(.8+.35*tab[i*n+j])*pow(sin(PI*t),.6));
+case'twistedSpire':n=8+2*d;L=8+4*d;var tw=PI*(1+v)*(.8+.4*R());return rev(L,n,-1,1.2,(t,a)=>(.45*(1-t)+.06)*(1+.25*cos(4*a)),t=>t*tw);
+case'arch':n=6+2*d;L=8+4*d;var sp=.65+.1*v,ht=.9+.2*R(),th=.13+.03*v;return tube(L,n,t=>{var a=PI*(1-t);return[sp*cos(a),-.9+ht*1.8*sin(a),0]},t=>th*(1+.4*pow(2*t-1,8)));
+case'shell':n=6+d;L=Math.min(Math.floor(256/n),12+5*d);var turns=1.2+.2*v,g=.25+.05*R();return tube(L,n,t=>{var a=t*turns*TAU,r=.12*Math.exp(g*a);return[r*cos(a),r*sin(a),.15*t]},t=>.05*Math.exp(g*t*turns*TAU)+.01);}}
+function makeMesh(o){if(!o||typeof o!=='object'||Object.getPrototypeOf(o)!==Object.prototype)throw Error('plain options');if(Object.keys(o).sort().join()!=='detail,seed,type,variant')throw Error('keys');if(!types.includes(o.type)||!Number.isInteger(o.seed)||o.seed<0||o.seed>4294967295||!Number.isInteger(o.variant)||o.variant<0||o.variant>3||!Number.isInteger(o.detail)||o.detail<1||o.detail>4)throw Error('bad asset options');
+var m=build(o.type,rng(o.seed>>>0),o.variant,o.detail),V=m.vertices,F=m.triangles,mx=0;for(let p of V)for(let x of p){if(!Number.isFinite(x))throw Error('non-finite');mx=Math.max(mx,Math.abs(x));}if(!mx)throw Error('empty extent');V=V.map(p=>p.map(x=>x/mx));var vol=0;F.forEach(f=>{var a=V[f[0]],b=V[f[1]],c=V[f[2]];vol+=a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);});if(Math.abs(vol)<=6e-8)throw Error('zero volume');if(vol<0)F=F.map(f=>[f[0],f[2],f[1]]);if(V.length<3||V.length>512||F.length<1||F.length>512)throw Error('size bounds');F.forEach(f=>{if(new Set(f).size!==3)throw Error('degenerate');var a=V[f[0]],b=V[f[1]],c=V[f[2]],u=b.map((x,i)=>x-a[i]),w=c.map((x,i)=>x-a[i]);if(Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])<=1e-8)throw Error('zero-area face');});return{vertices:V,triangles:F};}
+return{types,makeMesh};});

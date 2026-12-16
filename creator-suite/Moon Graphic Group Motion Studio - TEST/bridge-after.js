@@ -1,0 +1,7 @@
+/* Reuses prior Vibe scoped capture and exact existing frame engine. */
+(function(){'use strict';const state=window.__beatBridge,orig=state.origRenderer,candidateRenderer=window.GraphicFrameRenderer;
+if(!candidateRenderer||candidateRenderer===orig)throw Error('second engine not captured');
+window.GraphicFrameRenderer=orig;window.GraphicMotion=state.origMotion;delete window.__beatBridge;
+function run(scope,fn){if(state.scope)throw Error('nested group motion scope');state.scope=scope;try{return fn();}finally{state.scope=null;}}
+window.GroupMotionBridge=Object.freeze({baseline(...a){return orig.createFrameRenderer(...a);},candidate(project,motion,part,prepared){if(!window.GroupMotionStudio.bound(prepared,project,motion)||!Object.isFrozen(prepared)||prepared.report.frames!==motion.totalFrames||prepared.report.fps!==motion.fps)throw Error('Unbound group motion plan');let p=window.FoundryProject.normalize(project),m={...motion},scope={scene:JSON.stringify(p.scene),motion:m,prepared};let e=run(scope,()=>candidateRenderer.createFrameRenderer(p,m,part));return Object.freeze({width:e.width,height:e.height,fps:e.fps,totalFrames:e.totalFrames,stats:e.stats,renderFrame(f){return run(scope,()=>e.renderFrame(f));}});}});
+})();

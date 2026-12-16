@@ -1,0 +1,7 @@
+# Rhubarb 1.14.0 binaries (85 MB) - reinstall with install scripts, see README
+third-party/
+node_modules/
+*.bak
+*.log
+*.lock
+runs/

@@ -1,0 +1,14 @@
+// Exact recipe source and plan bytes are hashed by caller (browser or Node). Vibe finite difference module is reviewed separately.
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory(require('./motion-continuity'),require('../Moon Still Cutout Choreography Studio - TEST/choreo-core'),require('../Moon Still Character Workshop v2 - TEST/still-core'));else root.TransitionReview=factory(root.MotionContinuity,root.Choreo,root.StillRig)})(typeof self!=='undefined'?self:this,function(K,C,S){'use strict';
+const need=(q,m)=>{if(!q)throw Error(m)}, digest=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
+function compare(recipe,rh,plan,ph,blend){
+ need(digest(rh)&&digest(ph),'Raw source and plan SHA-256 are required');
+ need(typeof blend==='number'&&Number.isFinite(blend)&&Math.round(blend*1000)/1000===blend&&blend>=0&&blend<=.75,'Explicit blend must be 0–0.75 seconds with at most three decimal places');
+ const original=C.compile(recipe,rh,plan),candidatePlan=JSON.parse(JSON.stringify(plan));candidatePlan.blend=blend;
+ const edited=C.compile(recipe,rh,candidatePlan);
+ need(original.frames===edited.frames&&original.fps===edited.fps&&JSON.stringify(original.segments)===JSON.stringify(edited.segments),'Choreography length or boundaries changed');
+ function metrics(x){return K.analyze({poses:x.poses,fps:x.fps,width:S.W,height:S.H,joints:S.ids,segments:x.segments});}
+ function row(x){return {measurements:metrics(x),transitions:x.transitions,warnings:x.warnings.slice(),jointClampSamples:x.clamps.length,stageBounds:{worstMargin:x.bounds.worstMargin,worstFrame:x.bounds.worstFrame,framesOutside:x.bounds.framesOutside.slice()}};}
+ return {candidatePlan,report:{schemaVersion:1,kind:'moon-still-transition-review-test',approved:false,requiresReview:true,recipeSHA256:rh,originalPlanSHA256:ph,frameCount:original.frames,fps:original.fps,segments:original.segments,originalBlend:plan.blend,candidateBlend:blend,original:row(original),candidate:row(edited),limitations:['Finite differences of normalized root translated to stage pixels and local joint-control angles, not physical joint endpoint or rendered pixel velocities. Angle subtraction is in the control range rather than shortest-path wrapping.','At frame f, rate is the step from f-1; acceleration is the difference of rates at f and f-1, absent when f < 2. The post-boundary acceleration is the next frame only.','Peak ties use earliest frame, then registered joint order. Individual separate quantities are not a combined quality score.','Blend is the only changed plan field. Artwork, duration, chain, clips and FPS are unchanged. No auto retiming, repair, approval or movie.']}};
+}
+return Object.freeze({compare});});

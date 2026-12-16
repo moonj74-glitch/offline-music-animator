@@ -1,0 +1,166 @@
+{
+  "note": "Byte-exact copies; folder names kept only so the unchanged relative requires resolve. Pure modules: no file, process or network access.",
+  "files": [
+    {
+      "file": "vendor/graphics/Moon Graphic Camera Direction - TEST/direction-core.js",
+      "sha256": "ea90ae40e3af5d952fbd9804c1f8610cb4169580b70a203822588ce7255cc3ea",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Camera Direction - TEST\\direction-core.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Camera Direction - TEST/camera-directions.js",
+      "sha256": "1154ad990782ab6affbcb8e552a8c21f961ce691d78519d0b0b9b780bde9234c",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Camera Direction - TEST\\camera-directions.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Parallax Studio - TEST/parallax-core.js",
+      "sha256": "4314c5a2ae7e9239bc2d7596249f718f6bee7ae079756b215ebb41dc485d9731",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Parallax Studio - TEST\\parallax-core.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Parallax Studio - TEST/parallax-camera.js",
+      "sha256": "e2569bd6f5955f1a07216f7ca703fcd106534ad669e733315ce9f20bf8aaf271",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Parallax Studio - TEST\\parallax-camera.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/extension-recipe.js",
+      "sha256": "4f4384a6c7b69b56a53667447d269fd2f115ed6a8daf409205b780f4b7ecc2a6",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\extension-recipe.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "sha256": "609f7ff40434247ab59e34267d3c360265f9bb8b50a230a372c76646575a9b02",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\project-core.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/layout.js",
+      "sha256": "e01720eb285373ecb9439921c97a9401b039aa06b77473d9f7c20efba92afd21",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\layout.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/motifs.js",
+      "sha256": "6fa4c16baeb42543c27ebd54ea89e320f4143c98b3b083c3b086723ff2fa997d",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\motifs.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/music-props-a.js",
+      "sha256": "55ca7716d0a6bce5dac47c43b81119571fd3c8809c0fef5bad53b243f986e21a",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\music-props-a.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/music-props-b.js",
+      "sha256": "6d6a64d43428be667a3f0c7f32b4c2660170fea4bc26fa3c6662a06747c2b27d",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\music-props-b.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/motion.js",
+      "sha256": "91e5146e70d6f3cd6df12cfd243d61f88247c7f7eb392a86ec93412e9e8d0815",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\motion.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/backdrop.js",
+      "sha256": "bcf1717b456b53ff688d647c692f4de1685851db2aa7f9f49575cf4049cd186a",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\backdrop.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/texture.js",
+      "sha256": "f35ceb2cb9f0030c3dd327f5da5d7dec7038870451cdc07e1329fdde7e569416",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\texture.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Foundry Music Motif Extension - TEST/atmosphere.js",
+      "sha256": "9d82692a0b1da80eacd2bd674cd1fd0e46281a4a351605f1fd7a15edd3524a17",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\atmosphere.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Foundry v2 - TEST/motifs.js",
+      "sha256": "299f7386c00768f2fd66e6b33002004ce0372b4e6300f3262096492c60683203",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Foundry v2 - TEST\\motifs.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Focus Direction - TEST/focus-direction-core.js",
+      "sha256": "ea1c34b014892918e9211d8698bbc68de61460d93122c7d9e85c2882adb77b61",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Focus Direction - TEST\\focus-direction-core.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Focus Direction - TEST/focus-directions.js",
+      "sha256": "c8c4d73215b3ac74b56194f565833df759fda5eed2bf5a98dcec4de90d47a051",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Focus Direction - TEST\\focus-directions.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Depth Focus Studio - TEST/focus-core.js",
+      "sha256": "09d0b613e5784fc819b82c357a7bcd5cd2a3bb0a1334ab38f57f22c342bee12b",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Depth Focus Studio - TEST\\focus-core.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Depth Focus Studio - TEST/depth-focus.js",
+      "sha256": "c5ef38a13dd40104fe6f463d8ff6f42b0dd3d00b8f92fedc7952be75e0e9aea6",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Depth Focus Studio - TEST\\depth-focus.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "vendor/graphics/Moon Graphic Depth Focus Studio - TEST/premultiplied-blur.js",
+      "sha256": "ff5d42172b884e078eb7f1ff221bf2cb048ef67b4f0b9bf1d5ec9bcfb963b735",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Depth Focus Studio - TEST\\premultiplied-blur.js",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "dependency-pins.json"
+    },
+    {
+      "file": "examples/synthetic-graphics/synthetic-all-props-motion.json",
+      "sha256": "442c83a29d87fce1a1d98014ea74386b421015ce9d0ff27cb6d719c8e4946105",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Foundry Music Motif Extension - TEST\\Synthetic All Props Motion TEST.json",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt sourceSha256"
+    },
+    {
+      "file": "examples/synthetic-graphics/synthetic-camera-directions.txt",
+      "sha256": "e8d58ae02d3df016befd1e653f064ce8f895211e3e18465c164891a1304847ab",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Camera Direction - TEST\\Synthetic Camera Directions TEST.txt",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt directionsSha256"
+    },
+    {
+      "file": "examples/synthetic-graphics/synthetic-focus-directions.txt",
+      "sha256": "bd19f5184b6afae3ea717841e0326995ed5cd8de979bb2504f505e7fa3f13dc5",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Graphic Focus Direction - TEST\\Synthetic Focus Directions TEST.txt",
+      "exactCopy": true,
+      "matchedRecordedHashIn": "tested receipt directionsSha256"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Moon Graphic Overlay Timeline — private TEST
+
+A visual front end for the already verified *Moon Graphic Overlay Studio* headless renderer. It edits exactly the existing plan schema, using local actual source snapshots and full source-byte relink. It does not duplicate or alter the actual compositor, alpha verifier, AAC/ALAC packet/sample/timestamp preservation or prior renderer.
+
+## 1. Inspect the actual source media locally
+Use the existing lab Python interpreter:
+```powershell
+$py = "C:\Users\jason\api-programs\gpu-animation-lab\env\Scripts\python.exe"
+$packet = "C:\Users\jason\Documents\Codex\Local Animator Improvement - 2026-12-13\Moon Graphic Overlay Timeline - TEST\packet.py"
+& $py -B $packet --fps 24 --base "<absolute local base MP4>" --png "<absolute local transparent PNG>" --mov "<absolute local QTRLE/ARGB MOV>"
+```
+Specify one base and 1–8 distinct source overlays using --png and/or --mov, repeat options for additional assets. The existing pinned overlay backend inspects exact dimensions/frame count, codec/CFR and source SHA/bytes. It extracts only frame 0, middle and last (deduplicated; one sample for PNG), with bounded <=320px-aspect PNGs via local FFmpeg. This accommodates QTRLE/ARGB MOV even if Chromium lacks direct playback support. No movie is rendered, no private media leaves local machine. The fresh Overlay Inspection TEST folder has an exact Overlay Inspection Packet TEST.json (pathless metadata, samples and actual raw PNG SHA) and Complete Inspection Receipt TEST.json. Sources rehashed after the sample step. Prior engine code untouched/pinned. Inspection does not verify usable decoded alpha across the final selected interval; that is an actual render gate in the existing renderer.
+
+## 2. Edit a source-bound plan
+Open index.html. Load the inspection packet; validate exact metadata and sampled PNG hashes. Select all originally inspected media files explicitly together via Relink and verify individual raw SHA/size/extension (sequential browser hash; large files may need memory). No path search, no audio upload, no remote connections. The inspection packet alone is not enough to export: the real selected media must match exact source identities.
+Add layers from the inspection library; duplicate, remove, reorder earlier/later and undo. Edit inclusive start/exclusive end, source offset (0 for PNG), normalized x/y anchor, nine anchor positions, size scale, opacity, fades. Click picture to set a draft placement, then Apply. Click timeline row/frame or scrub. Later layers composite above earlier layers. Existing exact budget and timing checks reject invalid drafts and retain the committed plan. Review resets on draft change/reopen/relink. A current unsaved plan is retained when loading/reopening other material unless you explicitly choose replacement. Export only after exact sources matched and the current committed plan has been reviewed. Saved plan can reopen with the same inspected packet, and source metadata must match exactly.
+
+**Preview:** actual sampled PNG snapshots drawn by Canvas at the exact calculated layer position, size and fade opacity. A frame between samples uses nearest sample (ties lower); the UI reports requested vs sampled frame. Playback is sampled motion preview, not actual audio playback or exact continuous rendering. No guarantee of exact alpha/color interpolation versus final CPU renderer. 
+The downloaded pathless plan is the actual existing validated overlay schema, never marked approved or render-ready. Use it with the original engine:
+```powershell
+$tool = "C:\Users\jason\Documents\Codex\Local Animator Improvement - 2026-12-13\Moon Graphic Overlay Studio - TEST\overlay.py"
+& $py -B $tool prepare "<absolute downloaded plan JSON>" "<absolute original base>" "<absolute PNG>" "<absolute MOV>"
+```
+The existing backend revalidates all original file hashes, exact metadata and audio fingerprint. For actual requested movie, prior renderer documentation and review gates apply. No new movie was made in this development round.
+
+## Evidence and contributor provenance
+Claude API supplied exact JS plan/state adapter (~$0.08 displayed), Vibe supplied Canvas sampled preview/timeline (locally adapted to exact nested base/source schema and real fade lengths), second Claude API call supplied strict packet validator (~$0.10 displayed) after Perplexity's current session submission reopened an upgrade modal twice and returned no code; no purchase or bypass, do not repeat until availability changes. GPT local packet bridge/UI and integration. All provider specs were anonymous, no source media.
+Actual previously synthetic prior base ALAC 6-frame 320×180/24fps, actual Graphic Motion Renderer transparent PNG and QTRLE/ARGB MOV reused. New actual packet has 3 sources, 7 sample thumbnails. 8 malformed plan, 2 bad packet and 2 strict JSON cases rejected; exact fade/interval calculations. Actual browser placement, two layers, timeline, fade-controlled preview, invalid range retention, reorder, review/export/reopen, same-size wrong source rejection/relink, zero browser errors. Earlier test used two adjacent same-nearest-sample frames and incorrectly expected different preview. Corrected to compare active vs fade-zero frame, actual browser passed. Downloaded plan accepted by actual prior headless prepare, 6 frames, 24fps, exact audio fingerprint. No new movie; alpha remains unverified by prepare as intended. See QA Receipt.md.

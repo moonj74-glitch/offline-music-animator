@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "bound-cue-patch.js",
+      "bytes": 3130,
+      "sha256": "512b7555daf7734dcb45cd59c1c3bf3f29e2eb699c0675b204ce4b32367f3882"
+    },
+    {
+      "path": "index.html",
+      "bytes": 3979,
+      "sha256": "0715aa3451a58ac7f2d94472c46a39be5978644f4bfd7dd82de8ebfe0d08e122"
+    },
+    {
+      "path": "pair-manifest-review.js",
+      "bytes": 6323,
+      "sha256": "415dba7c56dc8e126b65aef29a678494a090b06a272e74860ac8a92c4e669540"
+    },
+    {
+      "path": "pair-review-source.js",
+      "bytes": 8647,
+      "sha256": "74afc10a5b4f001a8d502f0c4855ba118c18c714abd0ccb9cc53b87e5887a85e"
+    },
+    {
+      "path": "playback-clock.js",
+      "bytes": 4572,
+      "sha256": "bf8944c5cec00255393599907d178db1d4b40e7a998f905f3d23c1722df64502"
+    },
+    {
+      "path": "ui.js",
+      "bytes": 5229,
+      "sha256": "208b4af614dd8ccdc3ce0ce834d44648aa5e89124b8d7853c502bfae40e509e6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1000,
+      "sha256": "7f3aedc0015cfa351e3c2a33d014a9b8f0b272c96bb5820f53e19b6ad749f370"
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "animation-pair-player",
+      "path": "index.html",
+      "kind": "browser",
+      "status": "reusable"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "index.html",
+      "to": "bound-cue-patch.js"
+    },
+    {
+      "from": "index.html",
+      "to": "pair-manifest-review.js"
+    },
+    {
+      "from": "index.html",
+      "to": "pair-review-source.js"
+    },
+    {
+      "from": "index.html",
+      "to": "playback-clock.js"
+    },
+    {
+      "from": "index.html",
+      "to": "ui.js"
+    },
+    {
+      "from": "index.html",
+      "to": "README.md"
+    }
+  ]
+}

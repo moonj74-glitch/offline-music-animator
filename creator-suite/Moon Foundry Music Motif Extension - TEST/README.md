@@ -1,0 +1,13 @@
+# Moon Foundry Music Motif Extension — private TEST
+
+Open index.html. A separate extension of the original Foundry v2 graphics generator with eight original studio and music motifs: microphone, vinyl record, headphones, speaker, keyboard, guitar, drum and cassette. The original 16 motifs still use the exact prior MotifLib, with zero recreated legacy assets. New props use the existing five-color palette, position, size, rotation, opacity, seed, variant and detail controls, transparent drawing, deterministic generation, existing layouts and global motion. 
+
+Choose Studio props (8), Music + props, or All 24 motifs. All existing editable motif controls, independent environment backdrop/texture/atmosphere, PNG/sprite and editable data exports are available locally. Import legacy v1/v2 project/motion with original motif types, or explicit new extension project/motion files. Original sources are never overwritten.
+
+**Compatibility:** New project/motion exports use `moon-music-foundry-extension-project-test` and `moon-music-foundry-extension-motion-test`, schema version 1, approved false. Prior v2-only renderers do NOT understand the extension or its new motif types. Use this extension editor, and its local headless preflight. Older recipes with only old types can be opened here; raw unmarked recipes containing new props are rejected.
+
+Local command: `node prepare.js ABSOLUTE_EXTENSION_MOTION.json` verifies the explicit recipe, source/dependency hashes and normalizes the full timeline with the existing actual Foundry motion/project/renderer. Writes new private TEST receipt with actual three in-memory PNG samples; no movie or new full encoder path. Existing old renderer has no changes. Actual selected asset export is transparent PNG.
+
+**Provenance:** Vibe supplied genuine keyboard/guitar/drum/cassette drawing module (locally adapted cassette variant and drum seed accent). Claude API request interrupted (visible Error 499), retried with direct user authorization; side browser was subsequently unavailable, so no Claude shape code retrieved/claimed. Local GPT fallback implements original mic/vinyl/headphones/speaker in the isolated candidate. The original 16 render with the actual original module instead of imitation. Exact prior project/environment/motion code reused; isolated old layout type registry extended, existing UI adapted to new explicit envelope, actual previous frame engine loaded unchanged. No external artwork or personal files.
+
+See QA Receipt.md, Browser QA TEST - xdCBOp, Music Extension Prepared TEST - UHz6UA. No old app, originals, audio, production project or saves changed. No elaborate demo/movie. 

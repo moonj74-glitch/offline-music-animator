@@ -1,0 +1,13 @@
+# Request for Vibe, Perplexity, Claude Code or another coding assistant
+
+Jason is building a local, headless Windows music-video animator that avoids paid API calls. If you have authorized access to this PC, read `C:\Users\jason\api-programs\offline-music-animator-v2\AGENT-HANDOFF.md` and its README first. If you have no local file access, say so; do not claim you inspected files or made changes.
+
+Please review the code and propose or implement focused, tested improvements, starting with these verified gaps:
+
+1. `gpu-face.js` launches a local SadTalker Python process and monitors GPU temperature. If the Node wrapper crashes or is forcibly stopped, the Python process or its descendants may continue without that monitor. Investigate a Windows process-supervision mechanism that closes the whole job when its owner dies, waits for descendants before releasing the lock, and supports safe, evidence-based crash recovery. A Windows Job Object may be suitable, subject to verification and synthetic tests. Do not weaken the existing temperature, timeout or free-memory checks. An interrupted copy to a final output also needs careful handling so a partial MP4 isn't mistaken for a completed clip.
+2. The SadTalker face detector failed on the three-quarter felt fox and a block-style singer. Propose a realistic offline path for stylized animal singing that preserves the original artwork, with an honest assessment of whether it needs compatible mouth drawings or a model that supports that style. Rhubarb speech cues are available but unverified for singing and accompaniment.
+3. Study the existing timeline, shot-preview and scene-map tools for accurate audio/video synchronization and shot continuity. Preserve the original soundtrack, source files, accepted cuts, protected holds and user approval gates. Detect incomplete streams rather than silently accepting them.
+
+Constraints: no browser or desktop control, no OneDrive, no Netlify, no email, no paid API requests or account changes, no scheduled tasks, no publishing, no merge to main or force-push. Never print or store API keys. Work headlessly in local or Dropbox folders outside OneDrive. Back up changed files, do not overwrite originals, and test with synthetic media first. Avoid high-load GPU tests because a prior job triggered the temperature safety stop. Do not download or run external code without reviewing its provenance, license, dependencies, resource needs and relevant user settings.
+
+Deliver changed files, how they were tested, limitations and a reviewable plan for anything not implemented. Do not describe an untested method as working. The Foggy Winter Morning song folder has an FWM 15 test handoff; it is a test, not a release or picture approval.

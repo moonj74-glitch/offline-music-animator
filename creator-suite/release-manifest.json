@@ -1,0 +1,3223 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 7785,
+      "sha256": "b200994dc79a8d27b9e9ebd3b09c91b270e1de1a0faa9e30aefdff343fdee9bf"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/beat-2d.js",
+      "bytes": 6874,
+      "sha256": "d41f604f48654f378e03689d9a965fae2cbb6f2a1bfbeda016f8b187450c313e"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js",
+      "bytes": 4745,
+      "sha256": "5040f8a0a80ade1922117cc93374dd906106357aafb4a4e3e88a29b7180e1302"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/bridge-after.js",
+      "bytes": 1347,
+      "sha256": "196943423f6df64ff18ecb12c30ad16abe31ec4bd090c1c83cbb3b10b775f35e"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/bridge-before.js",
+      "bytes": 850,
+      "sha256": "608be34b404d7137c65e99e1b47ca853b6d2ff6462d1557e125b649592f9199d"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/index.html",
+      "bytes": 5065,
+      "sha256": "d3047bad2a38ddeb2eb135c570c809e711b06d00a0a89b1a89c38a675b0b54dc"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/shared.js",
+      "bytes": 2135,
+      "sha256": "fbb75c42f2fe3307d8b080447ec9bbd983e34bb1e30d5c31bd0312b5a8c12a69"
+    },
+    {
+      "path": "Moon 2D Beat Choreographer - TEST/ui.js",
+      "bytes": 6386,
+      "sha256": "96addaa56f87c6a767a1d827a695ae1865f5acfe1999b8249a3ad859357ba917"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/bridge-after.js",
+      "bytes": 1344,
+      "sha256": "5e3cf8e1a6669ac4b4cc843ede281e95e7bf638eae976f6bed977334107e426c"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "bytes": 5096,
+      "sha256": "7718e8679a191b851b3b38c6f9826cfcdd545ace596071e246a1d06a3fb1480e"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/key-editor.js",
+      "bytes": 5415,
+      "sha256": "855183db49a4b81672076df9d3c26a6c75e3f278e606eb2783a91b22f3211b5c"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/motif-keys.js",
+      "bytes": 6910,
+      "sha256": "0972306ea8c99b2715b6600eb9da6cd39fe88293b95662e8d5016e528f964642"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/shared.js",
+      "bytes": 2142,
+      "sha256": "0e170e028eec73e1a080c76bb2e64ba20c64202fe2a917d5cf46ab9dcb520a87"
+    },
+    {
+      "path": "Moon 2D Motif Keyframe Editor - TEST/ui.js",
+      "bytes": 4469,
+      "sha256": "ed1481ecc0ec18f221c249d193a0b5136f9bb28e262a9e4375eb94f3884727d3"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/arrangement.js",
+      "bytes": 4393,
+      "sha256": "c79c1b5be166a20b4b8effd88d50462b068908c670bb075d6cbaa0833b1827ce"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/asset-forge.js",
+      "bytes": 4593,
+      "sha256": "3744a3292015a058e7985a3edce6ec433be657b10b70c92c6b6729e1ba0dee04"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/forge-core.js",
+      "bytes": 67,
+      "sha256": "0adf46f59d3c2f0e4a2bf8169c5e932fa13ef2517bd005ef30043934f4befdfc"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/index.html",
+      "bytes": 8689,
+      "sha256": "63731c290dd8075c89cf314a354f5c52987350907b306353f26d5d5fb2ca6893"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/mesh-audit.js",
+      "bytes": 5145,
+      "sha256": "a121b07b762e355bcbb5f7602e3f6fe0f0769989c715dc574f38e861c3ee27df"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/mesh-library.js",
+      "bytes": 4461,
+      "sha256": "cb65157af0aa43439c6fe70baea320ae17e723f4a7558de77700c84d9708a9d2"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/preview.js",
+      "bytes": 2919,
+      "sha256": "e50763127604c6b45e8691772be0b4d1f02b226e87be4b4f6ed1da426b1b3c84"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/README.md",
+      "bytes": 3790,
+      "sha256": "aa182e038a79b6142fbce8b21de26f5f1acb308c43ff36c284a913fab2f4863b"
+    },
+    {
+      "path": "Moon 3D Asset Foundry - TEST/ui.js",
+      "bytes": 6838,
+      "sha256": "551015436e269a2a03ae3f16611597c7f641f316a04588c9ac71918ebc66d550"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/beat-core.js",
+      "bytes": 3596,
+      "sha256": "7c29431abae6aeda0f21ee69253c98fbcd6a738fdeec17483d0356a1f3c0614f"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/beat-grid.js",
+      "bytes": 4745,
+      "sha256": "1ec27dbda4eeb3272f90412e0c460dfab8632d1fbd144e2a0044441d64ec815d"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/beat-tracks.js",
+      "bytes": 4262,
+      "sha256": "f40b3f6a74943c6c3ca034b35f1d0d68c0f8bbb1087325e6339486c9902ca18d"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/index.html",
+      "bytes": 7155,
+      "sha256": "e4b038dac14ca4aa61c54e70e7da1aa6822d23edbcf3b7b455d2c437b46cbca0"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/README.md",
+      "bytes": 5635,
+      "sha256": "90080594427af2ab6ef786f3360f2a2eb2d1f04a209f0a6c96699ac9c65e7ef2"
+    },
+    {
+      "path": "Moon 3D Beat Choreographer - TEST/ui.js",
+      "bytes": 8497,
+      "sha256": "448b3a6c19adf4c97312a630033bd089cf785078b2b6604ebf108d8ef587f244"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/build-scene.js",
+      "bytes": 3117,
+      "sha256": "94f01eac3f5566ad9d8c8994b2fba67f05eb69b7b24d8ec55364815646ffe229"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/director.js",
+      "bytes": 1811,
+      "sha256": "6c8d7022e61c47a11e595cb9722e9ded4bc391df44639e62de9badc5503e424e"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/index.html",
+      "bytes": 6503,
+      "sha256": "462f05cd5b7c11cb88434c350b03ca80b6c553c0854368559b200e3b6bbaa6d6"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/parser.js",
+      "bytes": 6062,
+      "sha256": "306649680fab02b4146f26fe851398fd9b3061a6712a5834cf3bbce5e87ae5a0"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/README.md",
+      "bytes": 5748,
+      "sha256": "2c7dcabfe4b2d70706314b4d02ed215a5bb02297a9146450766ed36a6281e819"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/ui.js",
+      "bytes": 3931,
+      "sha256": "7059c836784a73201f19ec303a3a4c202bd2024902440ed9bdf5c3dba2fc5c15"
+    },
+    {
+      "path": "Moon 3D Graphic Director - TEST/validate-intent.js",
+      "bytes": 5757,
+      "sha256": "7c3026e986174d00fb27a528d639ae582ef2c18c0174596816ff6bf5994e47f0"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/atmosphere.js",
+      "bytes": 4441,
+      "sha256": "9d82692a0b1da80eacd2bd674cd1fd0e46281a4a351605f1fd7a15edd3524a17"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/backdrop.js",
+      "bytes": 6678,
+      "sha256": "bcf1717b456b53ff688d647c692f4de1685851db2aa7f9f49575cf4049cd186a"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js",
+      "bytes": 2144,
+      "sha256": "4f4384a6c7b69b56a53667447d269fd2f115ed6a8daf409205b780f4b7ecc2a6"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/foundry-ui.js",
+      "bytes": 13106,
+      "sha256": "cde11876cd0d74cb3bc904b3ff1efdcaa3ae05378eef372acff2d95b1f4a571c"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "bytes": 11844,
+      "sha256": "8a4ff1dce6542035e59c7cbfd782e7fca15abf06c880dab956adac601030a9b3"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/layout.js",
+      "bytes": 7477,
+      "sha256": "e01720eb285373ecb9439921c97a9401b039aa06b77473d9f7c20efba92afd21"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/motifs.js",
+      "bytes": 2069,
+      "sha256": "6fa4c16baeb42543c27ebd54ea89e320f4143c98b3b083c3b086723ff2fa997d"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/motion.js",
+      "bytes": 2495,
+      "sha256": "91e5146e70d6f3cd6df12cfd243d61f88247c7f7eb392a86ec93412e9e8d0815"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/music-props-a.js",
+      "bytes": 4026,
+      "sha256": "55ca7716d0a6bce5dac47c43b81119571fd3c8809c0fef5bad53b243f986e21a"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/music-props-b.js",
+      "bytes": 4669,
+      "sha256": "6d6a64d43428be667a3f0c7f32b4c2660170fea4bc26fa3c6662a06747c2b27d"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "bytes": 5122,
+      "sha256": "609f7ff40434247ab59e34267d3c360265f9bb8b50a230a372c76646575a9b02"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/README.md",
+      "bytes": 2655,
+      "sha256": "05ff634961c090cff53e2748844ac1d4808ea5cd14a46de96e686c61a4e5b8bc"
+    },
+    {
+      "path": "Moon Foundry Music Motif Extension - TEST/texture.js",
+      "bytes": 3732,
+      "sha256": "f35ceb2cb9f0030c3dd327f5da5d7dec7038870451cdc07e1329fdde7e569416"
+    },
+    {
+      "path": "Moon Graphic Camera Direction - TEST/camera-directions.js",
+      "bytes": 8557,
+      "sha256": "1154ad990782ab6affbcb8e552a8c21f961ce691d78519d0b0b9b780bde9234c"
+    },
+    {
+      "path": "Moon Graphic Camera Direction - TEST/direction-core.js",
+      "bytes": 3270,
+      "sha256": "ea90ae40e3af5d952fbd9804c1f8610cb4169580b70a203822588ce7255cc3ea"
+    },
+    {
+      "path": "Moon Graphic Camera Direction - TEST/index.html",
+      "bytes": 5678,
+      "sha256": "8c0beb8d40d419e2bfe4c14831cbf82f010125e32c333dfca101fd176fc48099"
+    },
+    {
+      "path": "Moon Graphic Camera Direction - TEST/ui.js",
+      "bytes": 5231,
+      "sha256": "6a92e7fbf54b07fee60456aeff8959225b3beaff04454f6cbfaca7a6938029ef"
+    },
+    {
+      "path": "Moon Graphic Depth Focus Studio - TEST/depth-focus.js",
+      "bytes": 5708,
+      "sha256": "c5ef38a13dd40104fe6f463d8ff6f42b0dd3d00b8f92fedc7952be75e0e9aea6"
+    },
+    {
+      "path": "Moon Graphic Depth Focus Studio - TEST/focus-core.js",
+      "bytes": 10241,
+      "sha256": "09d0b613e5784fc819b82c357a7bcd5cd2a3bb0a1334ab38f57f22c342bee12b"
+    },
+    {
+      "path": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "bytes": 5806,
+      "sha256": "5b1682e32a757ded0092230a63fe1e16f4cd6b320c5fbb040c94077cd5538d1e"
+    },
+    {
+      "path": "Moon Graphic Depth Focus Studio - TEST/premultiplied-blur.js",
+      "bytes": 2919,
+      "sha256": "ff5d42172b884e078eb7f1ff221bf2cb048ef67b4f0b9bf1d5ec9bcfb963b735"
+    },
+    {
+      "path": "Moon Graphic Depth Focus Studio - TEST/ui.js",
+      "bytes": 8926,
+      "sha256": "ad6e3dba4fca7ec5dde9908d6f6d440226b9bccd9345a3d0d6baf51bca366a08"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/compiler.js",
+      "bytes": 4732,
+      "sha256": "bb4d9cb6208377daf0a6ca44fb0f0cd9cf01098fff3006d0fa22dd948447679a"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/groups.js",
+      "bytes": 2981,
+      "sha256": "e3cd954f3965a4b13ed002476d87d1f979b1cd0c92ab005f8797ac8cc8fbaf77"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/index.html",
+      "bytes": 5754,
+      "sha256": "17bc32e8a265be586be684f4ac22e4d15514706edf10cc54c592bfcef22a8676"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/layout.js",
+      "bytes": 67,
+      "sha256": "6625d2592f303561ae5fd015eff5b5365b3877fe4dcffb44b0f0ada8010c72a0"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/motion.js",
+      "bytes": 67,
+      "sha256": "166e04a9a5fe3f82695ae60a2b5e40875cb955bda425888e200a9cf7e50d547f"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/parser.js",
+      "bytes": 6740,
+      "sha256": "25ef49cd9bd7940bc6b8e6b3bcfee3481d869876fe738b3028e809b2c88f0210"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/project-core.js",
+      "bytes": 73,
+      "sha256": "e62e710b9b7e7dff5c544d37d4d259e85082124c38c42232091fde1c9f8c25b5"
+    },
+    {
+      "path": "Moon Graphic Director - TEST/ui.js",
+      "bytes": 5498,
+      "sha256": "1183a30f6d577f989d7d3eb8af0b3e5a70766cc47d2f17d5228351dd1523a772"
+    },
+    {
+      "path": "Moon Graphic Focus Direction - TEST/focus-direction-core.js",
+      "bytes": 2779,
+      "sha256": "ea1c34b014892918e9211d8698bbc68de61460d93122c7d9e85c2882adb77b61"
+    },
+    {
+      "path": "Moon Graphic Focus Direction - TEST/focus-directions.js",
+      "bytes": 5955,
+      "sha256": "c8c4d73215b3ac74b56194f565833df759fda5eed2bf5a98dcec4de90d47a051"
+    },
+    {
+      "path": "Moon Graphic Focus Direction - TEST/index.html",
+      "bytes": 6041,
+      "sha256": "79b7d99edec52f97dedd38e4517852e87a9589da21bfe7cf7552de108362f658"
+    },
+    {
+      "path": "Moon Graphic Focus Direction - TEST/ui.js",
+      "bytes": 5626,
+      "sha256": "f6599c9742bd75a689170eddd0c4537cf0d27a405621a96a800b2ec42e5344f2"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/atmosphere.js",
+      "bytes": 4441,
+      "sha256": "9d82692a0b1da80eacd2bd674cd1fd0e46281a4a351605f1fd7a15edd3524a17"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/backdrop.js",
+      "bytes": 6678,
+      "sha256": "bcf1717b456b53ff688d647c692f4de1685851db2aa7f9f49575cf4049cd186a"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/foundry-ui.js",
+      "bytes": 12878,
+      "sha256": "0cd167d18e5457c1022f90edd302865ad05249c1130929be696dcaf2bd127e3d"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/index.html",
+      "bytes": 11477,
+      "sha256": "6258941532a5647bcfece3885c7bce8336d3e502dfe48ab49659add11c164399"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/layout.js",
+      "bytes": 7389,
+      "sha256": "5d697c7f6b9e1018affdcad996ba307dbaa5be379d12623b897488c5aa71706c"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/motifs.js",
+      "bytes": 7889,
+      "sha256": "299f7386c00768f2fd66e6b33002004ce0372b4e6300f3262096492c60683203"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/motion.js",
+      "bytes": 2495,
+      "sha256": "91e5146e70d6f3cd6df12cfd243d61f88247c7f7eb392a86ec93412e9e8d0815"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "bytes": 5122,
+      "sha256": "609f7ff40434247ab59e34267d3c360265f9bb8b50a230a372c76646575a9b02"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/README.md",
+      "bytes": 3564,
+      "sha256": "baa4c823241c85c890b7f0d05f8a3d42ee43582583e7524265a6a286ee34154a"
+    },
+    {
+      "path": "Moon Graphic Foundry v2 - TEST/texture.js",
+      "bytes": 3732,
+      "sha256": "f35ceb2cb9f0030c3dd327f5da5d7dec7038870451cdc07e1329fdde7e569416"
+    },
+    {
+      "path": "Moon Graphic Group Direction Studio - TEST/direction-parser.js",
+      "bytes": 6183,
+      "sha256": "57b2efe47070ee44ffc399b29bb0f4b6ceb4d61b1e2cf0226243618342bf9375"
+    },
+    {
+      "path": "Moon Graphic Group Direction Studio - TEST/direction-shared.js",
+      "bytes": 756,
+      "sha256": "67ac46b2fa3b78300be13904c59bbfb4ce24f16347ea4fb6dce816e3d40cb0ee"
+    },
+    {
+      "path": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "bytes": 6512,
+      "sha256": "946987edbe1a34670ce09c30aa103b899d0448dcd140705d6466a9c691085e4f"
+    },
+    {
+      "path": "Moon Graphic Group Direction Studio - TEST/ui.js",
+      "bytes": 4500,
+      "sha256": "372c62cd5a034570da03ad8615beb85ccce1eebfddec83fcea47b02f0c00ba48"
+    },
+    {
+      "path": "Moon Graphic Group Motion Studio - TEST/bridge-after.js",
+      "bytes": 1231,
+      "sha256": "0646a7dc2f003c5dfb50ff4de9e23cb1ab6cd12668ea305a8a2cd20dbeeeb0b4"
+    },
+    {
+      "path": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "bytes": 6576,
+      "sha256": "a4cbea1f103c6916623367f53be4af542f925576087c11582e4fc096db7a36bb"
+    },
+    {
+      "path": "Moon Graphic Group Motion Studio - TEST/motion-core.js",
+      "bytes": 8550,
+      "sha256": "b24c436049a8458cbcb3c10c2160daadf268f03db6a578c7d408a55c417f8d06"
+    },
+    {
+      "path": "Moon Graphic Group Motion Studio - TEST/ui.js",
+      "bytes": 6532,
+      "sha256": "b6295e15bc677e011370d9c3e7655bec3a3fd399bec3049d9f3ed64a50156f9d"
+    },
+    {
+      "path": "Moon Graphic Group Workshop - TEST/group-core.js",
+      "bytes": 7051,
+      "sha256": "25d5606ef86e5c169c95bb4e3d4a1e4217d472bafcb5c41804923a05904c845d"
+    },
+    {
+      "path": "Moon Graphic Group Workshop - TEST/index.html",
+      "bytes": 5262,
+      "sha256": "ea378ffc9ad4016cb10449bb01903a34001b76a1c794476f37914e3613e33796"
+    },
+    {
+      "path": "Moon Graphic Group Workshop - TEST/ui.js",
+      "bytes": 6693,
+      "sha256": "61c1fe482ce6812f9b1246ccd6fe817d40a1564f569790bc7a185295998d8cfa"
+    },
+    {
+      "path": "Moon Graphic Look Continuity - TEST/index.html",
+      "bytes": 4567,
+      "sha256": "e61560bb85231aad4bd9501f6df6d19fb7f6aa9d19844313c121878cb0da47d5"
+    },
+    {
+      "path": "Moon Graphic Look Continuity - TEST/look-batch.js",
+      "bytes": 3134,
+      "sha256": "cadcc633b2ae4382678fbe809b2688340bf598b0a8d72149a4d385f17ea2ffa9"
+    },
+    {
+      "path": "Moon Graphic Look Continuity - TEST/ui.js",
+      "bytes": 7620,
+      "sha256": "ad3df12983cc3fd1e678c842ebe65c7d4b0841b8019e636ecbd8cc384cea55b1"
+    },
+    {
+      "path": "Moon Graphic Look Templates - TEST/index.html",
+      "bytes": 6598,
+      "sha256": "91586df6d86293e3ba76c4c6f016b5c0a7fa18e7b70088aee781e89f2ae903ad"
+    },
+    {
+      "path": "Moon Graphic Look Templates - TEST/look-apply.js",
+      "bytes": 5132,
+      "sha256": "3e317b2977d96a728ae9e70332d8d5ee29654c7d6d45123431488dd174c26756"
+    },
+    {
+      "path": "Moon Graphic Look Templates - TEST/look-capture.js",
+      "bytes": 4708,
+      "sha256": "b9a6d317652f3164b1318609845e44cc57d0ea3c2d7d6c3a53db9b9fd41b3496"
+    },
+    {
+      "path": "Moon Graphic Look Templates - TEST/shared.js",
+      "bytes": 2528,
+      "sha256": "c6e1e7f3550cde9ab14db340dd76bfdb8eec58ea63afaa6609940aad2a9e3967"
+    },
+    {
+      "path": "Moon Graphic Look Templates - TEST/ui.js",
+      "bytes": 8519,
+      "sha256": "7ff3d5bc21c5abf4666427160c8201e3592d21fd81d4f487db5a01760155df94"
+    },
+    {
+      "path": "Moon Graphic Motion Renderer - TEST/frame-engine.js",
+      "bytes": 4058,
+      "sha256": "f4bec18227e7d28c7e7afcc32c9742a2af1ad0cc479411c82ba172cb92051905"
+    },
+    {
+      "path": "Moon Graphic Motion Renderer - TEST/README.md",
+      "bytes": 3234,
+      "sha256": "9fb3da25e273909ef725d0592223191e62d08ac0cdb20af0d03e43f2f2b59267"
+    },
+    {
+      "path": "Moon Graphic Overlay Studio - TEST/README.md",
+      "bytes": 6032,
+      "sha256": "b440d4cf08595c3c2341c6c22e47fff86ffa586a98dd3f4e5ac0069852e85456"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "bytes": 7041,
+      "sha256": "ca00be266215e6df0c7b67399f67fb75b8e7c9e0dffdb69523d583b2240d3225"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/overlay-packet.js",
+      "bytes": 5786,
+      "sha256": "de63681a2e52c7384347a82ead76dafc391299dd56924628ec173c85ea321f8a"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/overlay-plan.js",
+      "bytes": 4604,
+      "sha256": "e622054388dd068fbcfe016f03991e1fae938c5f6a07a493dac3f7ea413dc680"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/overlay-view.js",
+      "bytes": 3470,
+      "sha256": "abdd8b1acc0aa4be95fd1c1749e232594ca638c1bdaa037c02604a5ebc4726c6"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/README.md",
+      "bytes": 5442,
+      "sha256": "78ac74a0772079bff9ee0a3fac6452989ed40484d53e0bbdaf022034d88608a9"
+    },
+    {
+      "path": "Moon Graphic Overlay Timeline - TEST/ui.js",
+      "bytes": 10891,
+      "sha256": "c65005872406d204c59b107bbfd70820be3a3e5eb09d138f8d10035eb4a2b648"
+    },
+    {
+      "path": "Moon Graphic Parallax Studio - TEST/index.html",
+      "bytes": 6124,
+      "sha256": "9600e2da9085a855061397dda90bfde9ef17d4485e0966fc594eb49fce060563"
+    },
+    {
+      "path": "Moon Graphic Parallax Studio - TEST/parallax-bridge.js",
+      "bytes": 1395,
+      "sha256": "189e99c4c69b88805663cd115fcb63dfad79968461023ce3b19b79c29ece2552"
+    },
+    {
+      "path": "Moon Graphic Parallax Studio - TEST/parallax-camera.js",
+      "bytes": 7210,
+      "sha256": "e2569bd6f5955f1a07216f7ca703fcd106534ad669e733315ce9f20bf8aaf271"
+    },
+    {
+      "path": "Moon Graphic Parallax Studio - TEST/parallax-core.js",
+      "bytes": 11698,
+      "sha256": "4314c5a2ae7e9239bc2d7596249f718f6bee7ae079756b215ebb41dc485d9731"
+    },
+    {
+      "path": "Moon Graphic Parallax Studio - TEST/ui.js",
+      "bytes": 8689,
+      "sha256": "e8a5e4f92d92f5c6c557df351037414c47b91d0a1f75bf686f993eabf4495f2d"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/compiler.js",
+      "bytes": 5337,
+      "sha256": "491335195c8b5657328f45a5c3b4ac5074ad0fdaf17eb587e8351b69ce868ed7"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/extension-recipe.js",
+      "bytes": 88,
+      "sha256": "6c0ea27e55bc0a6abae84efaaa0668440e85969e018f9a20cd0930a0faad2aa7"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/groups.js",
+      "bytes": 3069,
+      "sha256": "11212b116209c9d989d86ad749ad9783a5ead46c210a0ae594cd757a65458fdf"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/index.html",
+      "bytes": 6544,
+      "sha256": "d1915cff0729bbcb21a1ecd41a3df8450d076ffe48172b0510b9fdea66154751"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/layout.js",
+      "bytes": 78,
+      "sha256": "ea98691954228e89543416230d9cda6569593df8af7f05bd048ac2beb534f522"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/motion.js",
+      "bytes": 78,
+      "sha256": "816cd9f2389a4b25d6f97753f0867d8dcc91d0b58b0f4930909431cd499f09e4"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/parser.js",
+      "bytes": 6996,
+      "sha256": "076099c8cd1c308a6ecf6b5b1f73264d0b0b6d1b71a7064f126a232079b38847"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/project-core.js",
+      "bytes": 84,
+      "sha256": "99c9cd89e2cf490753576714328cf9c3e8aec4d2baec86eda78c59a358262969"
+    },
+    {
+      "path": "Moon Music Graphics Director Extension - TEST/ui.js",
+      "bytes": 5782,
+      "sha256": "65f3840361fe9b89ab257162c4a1ed7b281b11700398069aa2bb8f72b229f665"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/beat-shared.js",
+      "bytes": 2514,
+      "sha256": "1b7ce928d723a5407f19566e72a56a87844b0f932e2b10c8ccccd0279ca6e3f8"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/beat.html",
+      "bytes": 5717,
+      "sha256": "33d1740c2ce473c241257267991929cb3104427968f299faec56fa5449fa2287"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/index.html",
+      "bytes": 1773,
+      "sha256": "5345f68c6d1811f9e2c040ba4fbcdfb83ee74670a7d3e34ebc5b0f22d3da9d8a"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/key-shared.js",
+      "bytes": 2161,
+      "sha256": "021540780c5a72409255537fbe8cf402be5be9f6b612c7b61606e41c6f8c2445"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "bytes": 5657,
+      "sha256": "bddfda0c252a0f61f975af684958a76e9f185ad2e4f1ef186084fe66f14a80a4"
+    },
+    {
+      "path": "Moon Music Props Animation Studio - TEST/README.md",
+      "bytes": 2127,
+      "sha256": "3cab86a15cd06b70c2641b9e91caa368fdbc5da79909e589ccd57a9a74c50de8"
+    },
+    {
+      "path": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "bytes": 1847,
+      "sha256": "cf28f9e2c165b9bcb56980c77f9af7fce13f1006a27456e7b7d449fd0af2b6d6"
+    },
+    {
+      "path": "Moon Music Props Direction and Look Studio - TEST/look-shared.js",
+      "bytes": 2731,
+      "sha256": "33e9f9fe4fc158b01acb485bc37038ac100dfd44b96e75f16966aefab05a5558"
+    },
+    {
+      "path": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "bytes": 7255,
+      "sha256": "0e7b166d32921f22ec51b5dbcb708c721a303815cd18e0d7100af417e26b7834"
+    },
+    {
+      "path": "Moon Music Props Direction and Look Studio - TEST/README.md",
+      "bytes": 2664,
+      "sha256": "04797b1c587fcaf0f0e40aef5d9e164a9999476e44135e6594efd63fd3fe562f"
+    },
+    {
+      "path": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "bytes": 7068,
+      "sha256": "3cfda3c3ad0a291b79725c85791545e7fb3897d2826bff3f32ce1e0ce6ed06e6"
+    },
+    {
+      "path": "Moon Scene Forge - 3D TEST/forge-core.js",
+      "bytes": 7010,
+      "sha256": "fa50fddebffd3151abd540fa4bf271fc14ba8494ef41abb887525fa752358225"
+    },
+    {
+      "path": "Moon Scene Forge - 3D TEST/forge-preview.js",
+      "bytes": 3749,
+      "sha256": "9247fb55ef28c2a90e12451fe5ab75e1d8b7e94c86351ee5199a81e80fff679b"
+    },
+    {
+      "path": "Moon Scene Forge - 3D TEST/forge-ui.js",
+      "bytes": 8286,
+      "sha256": "e31f6eb0f133a0b5def613c49927372ed6228cdabe339142f167879b68085c2e"
+    },
+    {
+      "path": "Moon Scene Forge - 3D TEST/index.html",
+      "bytes": 7955,
+      "sha256": "235c7342f32360a5252ea0863d6e8ba84847564afdd1ba84aba55b9273c805ef"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/index.html",
+      "bytes": 6994,
+      "sha256": "76316a4474c0636365ddb344b124c4379df4d6c42f13ee1eb557e0fd1ece2b62"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/layer-partition.js",
+      "bytes": 6701,
+      "sha256": "d1f87335a79556a7b049b89d22901447cf0e3c87c71818d64043220fdef41a57"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/README.md",
+      "bytes": 3032,
+      "sha256": "e7530e92e883f08ee0aa177a469d03eb3fb8abc45b3813d3b14efed8cf7b3f9e"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/still-core.js",
+      "bytes": 5416,
+      "sha256": "b62df4b988712225d42fa9dfab29036109996d259d9f1b0018c04836376039bd"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/still-mask.js",
+      "bytes": 2684,
+      "sha256": "f325916d711c010d985e96a8fe2d62df4f2e8ccdf8eacc1fddaf8830e8b4f4c1"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/still-ui.js",
+      "bytes": 11410,
+      "sha256": "b70127060f19538409ae5f8c0d26b0e0e06dee570857f37bb1b3a7abad1fefbc"
+    },
+    {
+      "path": "Moon Still Character Workshop v2 - TEST/synthetic-data.js",
+      "bytes": 4989,
+      "sha256": "6da1c59a2a73d81e4fa8ed37fd4331039c09a28e5ff9dff4c86bed1a6cacf905"
+    },
+    {
+      "path": "Moon Still Choreography Seam Review - TEST/index.html",
+      "bytes": 4535,
+      "sha256": "945272bed758df9d3e45f10c1d78b44885cff42cda8ee8adaa19da62ed7ac1b6"
+    },
+    {
+      "path": "Moon Still Choreography Seam Review - TEST/seam-shared.js",
+      "bytes": 4062,
+      "sha256": "5f4b12f802f5880d6122b86a1d0ad02ab5058433ff088986cdc341dd795b8021"
+    },
+    {
+      "path": "Moon Still Choreography Seam Review - TEST/seam-timeline.js",
+      "bytes": 6883,
+      "sha256": "6ef199bf0fcdb182c03812f83b3501a1f71c8d88a37dbde505bb0903f007ef61"
+    },
+    {
+      "path": "Moon Still Choreography Seam Review - TEST/ui.js",
+      "bytes": 4575,
+      "sha256": "a3e460a4bbf3762560b5309ec08f61230ecf46af2d37fa342a9d5c257b2c784c"
+    },
+    {
+      "path": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js",
+      "bytes": 8277,
+      "sha256": "7aed89a86aa8c0db8ebb738c25bf4f06ff62aede135b3cd4281b9f0f1de6d447"
+    },
+    {
+      "path": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "bytes": 5089,
+      "sha256": "42d7736275fadc8566b95f29821bc867dd95367b05f9eb4cf073b0685972abb6"
+    },
+    {
+      "path": "Moon Still Cutout Choreography Studio - TEST/ui.js",
+      "bytes": 7376,
+      "sha256": "6e78c9b0f25da0f58ff31c0a763ee4bf208b82ace9cde5a897a6c9f00e26c069"
+    },
+    {
+      "path": "Moon Still Transition Review - TEST/index.html",
+      "bytes": 3981,
+      "sha256": "483e863fc3de170af07f573e33c4631fa6ca91a12d639fb076dcaeda9767a157"
+    },
+    {
+      "path": "Moon Still Transition Review - TEST/motion-continuity.js",
+      "bytes": 6639,
+      "sha256": "254e7e802ada812c33d5387e6d3e5bc6a6ed7817ebc9b80ceef354271b41d279"
+    },
+    {
+      "path": "Moon Still Transition Review - TEST/transition-core.js",
+      "bytes": 2727,
+      "sha256": "b7ec10f94b7718424dfa62123073e42f4ef6258bdcc436677ea05cac0dbd6860"
+    },
+    {
+      "path": "Moon Still Transition Review - TEST/ui.js",
+      "bytes": 4142,
+      "sha256": "ae0b4c5c83fc592c0bcd17a6d307d80cc3efd3da7238c81a922581442ce2a889"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/index.html",
+      "bytes": 4680,
+      "sha256": "4ca07d55e2b264beee009595310f65f2c5dfa41fc51739ee863d8b164e7b3899"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/transition-window.js",
+      "bytes": 6423,
+      "sha256": "9533afc8919811aa7f8d2b552a2a2f2f292835c28c4f144c6f7be0e3ab2f5417"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/ui.js",
+      "bytes": 5479,
+      "sha256": "23cae23e69ef8be71b42a2f99db30276006cc7c93b879ea61253d79c7c685569"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/window-artwork.js",
+      "bytes": 2685,
+      "sha256": "d2d81ca7fa8afe4d619b717f26aaa0ca4e5db721bda388af57457a750ce5815d"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/window-directions.js",
+      "bytes": 5813,
+      "sha256": "17cd0474f9b4487ee3140dd3e9a3d85dc7c7a6244e2b03d39ca5ea6f007eb945"
+    },
+    {
+      "path": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "bytes": 5781,
+      "sha256": "a73114f2f042f3a2a9fa49642c153b02b44ef6f71ddd1efb22fafbe59c20f6f1"
+    },
+    {
+      "path": "Moon Written Rhythm Director - TEST/index.html",
+      "bytes": 6476,
+      "sha256": "262950616b54ec2fcd89f979cf3351fe1065a773ed4cfc009a79832af865363a"
+    },
+    {
+      "path": "Moon Written Rhythm Director - TEST/rhythm-parser.js",
+      "bytes": 5477,
+      "sha256": "3a8db74eb5e95cc32f97c2080dea27b99763650c68329a641d5568485fda99da"
+    },
+    {
+      "path": "Moon Written Rhythm Director - TEST/rhythm-resolve.js",
+      "bytes": 6409,
+      "sha256": "843ba354426e564aca01e9752356cee41135622d9b60c762ae0c742bc89a3205"
+    },
+    {
+      "path": "Moon Written Rhythm Director - TEST/ui.js",
+      "bytes": 5134,
+      "sha256": "293c02cf8f63c07e151d3019a4a415599b146b6cf34a4ef6a55f52aff7c86099"
+    },
+    {
+      "path": "Motion Studio - TEST/index.html",
+      "bytes": 13477,
+      "sha256": "3579e431906cbdf72ee3995c91ecba244254a5074a3b16f041d5df30e76dffa6"
+    },
+    {
+      "path": "Motion Studio - TEST/motion-art.js",
+      "bytes": 5320,
+      "sha256": "bbd1e56658dbf557712d2f42d87c03740689137adf669df0954db29aaf8ee75f"
+    },
+    {
+      "path": "Motion Studio - TEST/motion-core.js",
+      "bytes": 10057,
+      "sha256": "40ced87d632b9828a95b1e3ef638959eba7ddf58d23a875fb5d0ea824fcd216b"
+    },
+    {
+      "path": "Motion Studio - TEST/motion-ui.js",
+      "bytes": 11388,
+      "sha256": "5aec0ffc6481991ca53a83399d5b71f7ee71d3c0ecff4baf5ec56bd3b2f1917f"
+    },
+    {
+      "path": "Motion Studio - TEST/music-beats.js",
+      "bytes": 3884,
+      "sha256": "ea514579b2bad0634fb5f6d98761a294699fec975ba0e9e3e0a3dba99e82c260"
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "creator-home",
+      "path": "index.html",
+      "kind": "browser",
+      "status": "reusable"
+    },
+    {
+      "id": "creator-1",
+      "path": "Motion Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-2",
+      "path": "Moon Still Character Workshop v2 - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-3",
+      "path": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-4",
+      "path": "Moon Still Choreography Seam Review - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-5",
+      "path": "Moon Still Transition Review - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-6",
+      "path": "Moon Still Transition Window Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-7",
+      "path": "Moon 3D Asset Foundry - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-8",
+      "path": "Moon Scene Forge - 3D TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-9",
+      "path": "Moon 3D Graphic Director - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-10",
+      "path": "Moon 3D Beat Choreographer - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-11",
+      "path": "Moon Graphic Foundry v2 - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-12",
+      "path": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-13",
+      "path": "Moon Graphic Director - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-14",
+      "path": "Moon Graphic Group Workshop - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-15",
+      "path": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-16",
+      "path": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-17",
+      "path": "Moon Graphic Look Templates - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-18",
+      "path": "Moon Graphic Look Continuity - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-19",
+      "path": "Moon Graphic Parallax Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-20",
+      "path": "Moon Graphic Camera Direction - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-21",
+      "path": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-22",
+      "path": "Moon Graphic Focus Direction - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-23",
+      "path": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-24",
+      "path": "Moon 2D Beat Choreographer - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-25",
+      "path": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-26",
+      "path": "Moon Music Props Animation Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-27",
+      "path": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-28",
+      "path": "Moon Written Rhythm Director - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    },
+    {
+      "id": "creator-29",
+      "path": "Moon Music Graphics Director Extension - TEST/index.html",
+      "kind": "browser",
+      "status": "limited"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "Motion Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Motion Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-art.js"
+    },
+    {
+      "from": "Motion Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/music-beats.js"
+    },
+    {
+      "from": "Motion Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-ui.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/README.md"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-mask.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/layer-partition.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/synthetic-data.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-ui.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/layer-partition.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/seam-timeline.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/seam-shared.js"
+    },
+    {
+      "from": "Moon Still Choreography Seam Review - TEST/index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/ui.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/layer-partition.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/seam-timeline.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/seam-shared.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Transition Review - TEST/motion-continuity.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Transition Review - TEST/transition-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/index.html",
+      "to": "Moon Still Transition Review - TEST/ui.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Review - TEST/motion-continuity.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Window Studio - TEST/transition-window.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Window Studio - TEST/window-directions.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Window Studio - TEST/window-studio.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Window Studio - TEST/window-artwork.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/index.html",
+      "to": "Moon Still Transition Window Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/README.md"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-core.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-library.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/arrangement.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-audit.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/asset-forge.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/preview.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/ui.js"
+    },
+    {
+      "from": "Moon Scene Forge - 3D TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-core.js"
+    },
+    {
+      "from": "Moon Scene Forge - 3D TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-preview.js"
+    },
+    {
+      "from": "Moon Scene Forge - 3D TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-ui.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/README.md"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/index.html"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-core.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-library.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/arrangement.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-audit.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/asset-forge.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/preview.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/parser.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/validate-intent.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/build-scene.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/director.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/index.html",
+      "to": "Moon 3D Graphic Director - TEST/ui.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/README.md"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon Scene Forge - 3D TEST/forge-core.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-library.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/arrangement.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-audit.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/asset-forge.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Asset Foundry - TEST/preview.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/overlay-packet.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/beat-grid.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/beat-tracks.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/beat-core.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/README.md"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/foundry-ui.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/README.md"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/foundry-ui.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/index.html"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/README.md"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Director - TEST/groups.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Director - TEST/parser.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Director - TEST/compiler.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/index.html",
+      "to": "Moon Graphic Director - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Graphic Group Workshop - TEST/group-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Workshop - TEST/index.html",
+      "to": "Moon Graphic Group Workshop - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Group Workshop - TEST/group-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Workshop - TEST/group-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Direction Studio - TEST/direction-parser.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Direction Studio - TEST/direction-shared.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/index.html",
+      "to": "Moon Graphic Group Direction Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/look-capture.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/look-apply.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/shared.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/look.html"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/look-capture.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Look Templates - TEST/look-apply.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/look-shared.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Look Continuity - TEST/look-batch.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/index.html",
+      "to": "Moon Graphic Look Continuity - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-camera.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-bridge.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-camera.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Camera Direction - TEST/camera-directions.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Camera Direction - TEST/direction-core.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-bridge.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/index.html",
+      "to": "Moon Graphic Camera Direction - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-camera.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/depth-focus.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/premultiplied-blur.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/focus-core.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-bridge.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-camera.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/depth-focus.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/premultiplied-blur.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/focus-core.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Focus Direction - TEST/focus-directions.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Focus Direction - TEST/focus-direction-core.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-bridge.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/index.html",
+      "to": "Moon Graphic Focus Direction - TEST/ui.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/motif-keys.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/shared.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/key-editor.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/ui.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/ui.js"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/README.md"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Studio - TEST/README.md"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/overlay-plan.js"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/overlay-view.js"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/overlay-packet.js"
+    },
+    {
+      "from": "Moon Graphic Overlay Timeline - TEST/index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/index.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat.html"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/index.html",
+      "to": "Moon Music Props Animation Studio - TEST/keyframes.html"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/index.html"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/index.html"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/index.html",
+      "to": "Moon Music Props Animation Studio - TEST/README.md"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/rhythm.html"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/look.html"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/index.html"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "to": "Moon Music Props Animation Studio - TEST/index.html"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/README.md"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Written Rhythm Director - TEST/rhythm-parser.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Written Rhythm Director - TEST/rhythm-resolve.js"
+    },
+    {
+      "from": "Moon Written Rhythm Director - TEST/index.html",
+      "to": "Moon Written Rhythm Director - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/index.html"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/README.md"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/groups.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/parser.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/compiler.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/ui.js"
+    },
+    {
+      "from": "Moon Still Character Workshop v2 - TEST/still-core.js",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/transition-core.js",
+      "to": "Moon Still Transition Review - TEST/motion-continuity.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/transition-core.js",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Transition Review - TEST/transition-core.js",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "to": "Moon Still Transition Window Studio - TEST/transition-window.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "to": "Moon Still Transition Review - TEST/motion-continuity.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "to": "Moon Still Cutout Choreography Studio - TEST/choreo-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "to": "Moon Still Character Workshop v2 - TEST/still-core.js"
+    },
+    {
+      "from": "Moon Still Transition Window Studio - TEST/window-studio.js",
+      "to": "Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/asset-forge.js",
+      "to": "Moon 3D Asset Foundry - TEST/forge-core.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/asset-forge.js",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-library.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/asset-forge.js",
+      "to": "Moon 3D Asset Foundry - TEST/arrangement.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/asset-forge.js",
+      "to": "Moon 3D Asset Foundry - TEST/mesh-audit.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/director.js",
+      "to": "Moon 3D Graphic Director - TEST/parser.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/director.js",
+      "to": "Moon 3D Graphic Director - TEST/validate-intent.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/director.js",
+      "to": "Moon 3D Graphic Director - TEST/build-scene.js"
+    },
+    {
+      "from": "Moon 3D Graphic Director - TEST/director.js",
+      "to": "Moon 3D Asset Foundry - TEST/asset-forge.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/beat-core.js",
+      "to": "Moon 3D Beat Choreographer - TEST/beat-tracks.js"
+    },
+    {
+      "from": "Moon 3D Beat Choreographer - TEST/beat-core.js",
+      "to": "Moon 3D Beat Choreographer - TEST/beat-grid.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/motion.js",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/texture.js"
+    },
+    {
+      "from": "Moon Graphic Foundry v2 - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/motifs.js",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/motifs.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/motifs.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/motion.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/groups.js",
+      "to": "Moon Graphic Director - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/compiler.js",
+      "to": "Moon Graphic Director - TEST/groups.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/compiler.js",
+      "to": "Moon Graphic Director - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/compiler.js",
+      "to": "Moon Graphic Director - TEST/motion.js"
+    },
+    {
+      "from": "Moon Graphic Group Motion Studio - TEST/motion-core.js",
+      "to": "Moon Graphic Group Workshop - TEST/group-core.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/direction-shared.js",
+      "to": "Moon Graphic Group Direction Studio - TEST/direction-parser.js"
+    },
+    {
+      "from": "Moon Graphic Group Direction Studio - TEST/direction-shared.js",
+      "to": "Moon Graphic Group Motion Studio - TEST/motion-core.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon 2D Beat Choreographer - TEST/shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/shared.js",
+      "to": "Moon Graphic Look Templates - TEST/look-capture.js"
+    },
+    {
+      "from": "Moon Graphic Look Templates - TEST/shared.js",
+      "to": "Moon Graphic Look Templates - TEST/look-apply.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Graphic Look Templates - TEST/look-capture.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Graphic Look Templates - TEST/look-apply.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/look-shared.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look.html",
+      "to": "Moon Graphic Look Templates - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat-shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat-shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look-shared.js",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look-shared.js",
+      "to": "Moon Graphic Look Templates - TEST/look-capture.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/look-shared.js",
+      "to": "Moon Graphic Look Templates - TEST/look-apply.js"
+    },
+    {
+      "from": "Moon Graphic Look Continuity - TEST/look-batch.js",
+      "to": "Moon Music Props Direction and Look Studio - TEST/look-shared.js"
+    },
+    {
+      "from": "Moon Graphic Parallax Studio - TEST/parallax-core.js",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-camera.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/direction-core.js",
+      "to": "Moon Graphic Camera Direction - TEST/camera-directions.js"
+    },
+    {
+      "from": "Moon Graphic Camera Direction - TEST/direction-core.js",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/focus-core.js",
+      "to": "Moon Graphic Depth Focus Studio - TEST/depth-focus.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/focus-core.js",
+      "to": "Moon Graphic Depth Focus Studio - TEST/premultiplied-blur.js"
+    },
+    {
+      "from": "Moon Graphic Depth Focus Studio - TEST/focus-core.js",
+      "to": "Moon Graphic Parallax Studio - TEST/parallax-core.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/focus-direction-core.js",
+      "to": "Moon Graphic Focus Direction - TEST/focus-directions.js"
+    },
+    {
+      "from": "Moon Graphic Focus Direction - TEST/focus-direction-core.js",
+      "to": "Moon Graphic Depth Focus Studio - TEST/focus-core.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/shared.js",
+      "to": "Moon 2D Beat Choreographer - TEST/shared.js"
+    },
+    {
+      "from": "Moon 2D Motif Keyframe Editor - TEST/shared.js",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/motif-keys.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/beat.html",
+      "to": "Moon 2D Beat Choreographer - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/motif-keys.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Music Props Animation Studio - TEST/key-shared.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/key-editor.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/keyframes.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Graphic Foundry v2 - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-a.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/music-props-b.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motifs.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/backdrop.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/texture.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/atmosphere.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-grid-240.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon 2D Beat Choreographer - TEST/beat-2d.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Graphic Motion Renderer - TEST/frame-engine.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-before.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon 2D Beat Choreographer - TEST/bridge-after.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Written Rhythm Director - TEST/rhythm-parser.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Written Rhythm Director - TEST/rhythm-resolve.js"
+    },
+    {
+      "from": "Moon Music Props Direction and Look Studio - TEST/rhythm.html",
+      "to": "Moon Written Rhythm Director - TEST/ui.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/groups.js",
+      "to": "Moon Music Graphics Director Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/compiler.js",
+      "to": "Moon Music Graphics Director Extension - TEST/groups.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/compiler.js",
+      "to": "Moon Music Graphics Director Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/compiler.js",
+      "to": "Moon Music Graphics Director Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/compiler.js",
+      "to": "Moon Music Graphics Director Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "Moon 3D Asset Foundry - TEST/forge-core.js",
+      "to": "Moon Scene Forge - 3D TEST/forge-core.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/layout.js",
+      "to": "Moon Graphic Foundry v2 - TEST/layout.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/project-core.js",
+      "to": "Moon Graphic Foundry v2 - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Graphic Director - TEST/motion.js",
+      "to": "Moon Graphic Foundry v2 - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/key-shared.js",
+      "to": "Moon Music Props Animation Studio - TEST/beat-shared.js"
+    },
+    {
+      "from": "Moon Music Props Animation Studio - TEST/key-shared.js",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/motif-keys.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/layout.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/layout.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/project-core.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/project-core.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/motion.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/motion.js"
+    },
+    {
+      "from": "Moon Music Graphics Director Extension - TEST/extension-recipe.js",
+      "to": "Moon Foundry Music Motif Extension - TEST/extension-recipe.js"
+    },
+    {
+      "from": "index.html",
+      "to": "Motion Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Still Character Workshop v2 - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Still Cutout Choreography Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Still Choreography Seam Review - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Still Transition Review - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Still Transition Window Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon 3D Asset Foundry - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Scene Forge - 3D TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon 3D Graphic Director - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon 3D Beat Choreographer - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Foundry v2 - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Foundry Music Motif Extension - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Director - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Group Workshop - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Group Motion Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Group Direction Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Look Templates - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Look Continuity - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Parallax Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Camera Direction - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Depth Focus Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Focus Direction - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon 2D Motif Keyframe Editor - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon 2D Beat Choreographer - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Graphic Overlay Timeline - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Music Props Animation Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Music Props Direction and Look Studio - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Written Rhythm Director - TEST/index.html"
+    },
+    {
+      "from": "index.html",
+      "to": "Moon Music Graphics Director Extension - TEST/index.html"
+    }
+  ]
+}

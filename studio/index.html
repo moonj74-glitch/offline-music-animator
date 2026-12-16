@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'unsafe-inline';img-src 'none';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Moon Video Lab Studio</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#101e2e;color:#eef4ff;font:15px system-ui}main{max-width:1100px;margin:auto;padding:24px}h1{color:#93f5d5}a{color:#93f5d5}section{padding:16px;background:#21364c;border:1px solid #47647d;border-radius:12px;margin:14px 0}code,pre{background:#14263a;border-radius:6px;padding:2px 5px}pre{padding:10px;white-space:pre-wrap}table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #3d5870}.usable{color:#97f8da}.example-only{color:#ffd78a}.not-integrated{color:#ffa3a3}</style></head>
+<body><main><div>OFFLINE MUSIC ANIMATOR · STUDIO EXTENSION</div><h1>Moon Video Lab Studio</h1>
+<p>Local, offline tools for lip-sync review on your own selected short shots, and written camera/focus directions for Foundry graphics. Commands run headless from the app folder; this page only links the local player and lists what is integrated. Nothing here is uploaded or approved automatically.</p>
+<section><h2>Open</h2><p><a href="player/index.html">Lip-Sync Player</a> — play a verified original/candidate frame pair folder in step with its bound WAV.</p>
+<p>Command line (from the app folder): <code>node music-video.js studio help</code> · full guide: <code>studio\README-STUDIO.md</code></p>
+<pre>node music-video.js studio intake      --grid A.TextGrid --wav A.wav --tier phones --fps 24 --frames N --out FOLDER
+node music-video.js studio dynamics    --grid --wav --preview --start F --end F --amount 0.8 --mode contrast --out FOLDER
+node music-video.js studio sing-plan   --grid --wav --preview --patch --geometry --image --out FOLDER
+node music-video.js studio pair-frames --grid --wav --preview --patch --geometry --image --first 0 --last N-1 --out FOLDER
+node music-video.js studio pair-verify --folder PAIR_FOLDER [--expect SHA256]
+node music-video.js studio camera-direction --source MOTION.json --directions CAMERA.txt --out FOLDER
+node music-video.js studio focus-direction  --source MOTION.json --camera "Canonical Camera Plan.json" --directions FOCUS.txt --out FOLDER</pre></section>
+<section><h2>Feature registry</h2><table><thead><tr><th>Status</th><th>Feature</th><th>Where</th><th>Limits</th></tr></thead><tbody id="rows"></tbody></table></section></main>
+<script src="registry.js"></script><script src="home.js"></script></body></html>

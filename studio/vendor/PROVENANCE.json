@@ -1,0 +1,145 @@
+{
+  "note": "Byte-exact copies of tested modules; checked by studio/lib/integrity.js before use.",
+  "files": [
+    {
+      "file": "vendor/lipsync/alignment-import.js",
+      "sha256": "8c59e12c0b44e725c13d05e18e6f4e9d31695dbd122bb0d76a854c560919e51b",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-12\\API Coding Batch 02 - TEST\\alignment-import.js",
+      "exactCopy": true,
+      "what": "TextGrid byte decoding (UTF-8/UTF-16)"
+    },
+    {
+      "file": "vendor/lipsync/build-alignment-preview.js",
+      "sha256": "b8efd2a754550d2819f2895d61f7136c5ae483a21b61eeb3ac3fb99a673b0b8a",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-12\\API Coding Batch 02 - TEST\\build-alignment-preview.js",
+      "exactCopy": true,
+      "what": "TextGrid phones -> per-frame preview keys"
+    },
+    {
+      "file": "vendor/lipsync/textgrid-phones.js",
+      "sha256": "78e2166b4eddd5c599b0fc2b6f5c4dc69f83c25e8ff1ce06f921b1ca66f66314",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-12\\API Coding Batch 02 - TEST\\textgrid-phones.js",
+      "exactCopy": true,
+      "what": "Praat TextGrid parser"
+    },
+    {
+      "file": "vendor/lipsync/align-to-spans.js",
+      "sha256": "4a23cd72e234413a13349f37b8cb906154387f436d87014915f7d3d8320fa9e0",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-12\\API Coding Batch 02 - TEST\\align-to-spans.js",
+      "exactCopy": true,
+      "what": "phone intervals -> frame spans"
+    },
+    {
+      "file": "vendor/lipsync/sing-phrases.js",
+      "sha256": "a1eae89a24619cf0873f451bfc760ab9a1363a64eece91478e37e3dcd320e278",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-12\\API Coding Batch 02 - TEST\\sing-phrases.js",
+      "exactCopy": true,
+      "what": "sound codes -> mouth keys (identical to the installed app sing-phrases.js)"
+    },
+    {
+      "file": "vendor/lipsync/alignment-review-core.js",
+      "sha256": "576430349903e006f2be7fc577bccfe0c7e8d2b300eb99ce3dca7d8276b3abd0",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Cue Intake Studio - TEST\\alignment-review-core.js",
+      "exactCopy": true,
+      "what": "preview validation and correction-patch apply"
+    },
+    {
+      "file": "vendor/lipsync/intake-core.js",
+      "sha256": "cd5fd54a57f9b85341b90d48401813f18094bd90ee902a572240de884b090182",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Cue Intake Studio - TEST\\intake-core.js",
+      "exactCopy": true,
+      "what": "bound intake build + independent rebuild verification"
+    },
+    {
+      "file": "vendor/lipsync/bound-cue-patch.js",
+      "sha256": "512b7555daf7734dcb45cd59c1c3bf3f29e2eb699c0675b204ce4b32367f3882",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Cue Intake Studio - TEST\\bound-cue-patch.js",
+      "exactCopy": true,
+      "what": "duplicate-key-rejecting JSON parse + exact patch verification"
+    },
+    {
+      "file": "vendor/lipsync/vocal-wav.js",
+      "sha256": "6d4b9b93b0cac33c048c6d857b0e8304f832c5027d432f2a3c87b5c4b95f91de",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Cue Intake Studio - TEST\\vocal-wav.js",
+      "exactCopy": true,
+      "what": "RIFF/PCM identity and audio binding"
+    },
+    {
+      "file": "vendor/lipsync/cue-playback.js",
+      "sha256": "08c9a85b373525d3600000ca2020facae2be5d7c07304abd820daaa5b60cd529",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Vocal Cue Seek Fix - TEST\\cue-playback-fixed.js",
+      "exactCopy": true,
+      "what": "audio-master frame clock WITH the frame-centre seek fix"
+    },
+    {
+      "file": "vendor/lipsync/vocal-envelope.js",
+      "sha256": "799f3452bbd040aa49d927df1f08a2f934ef96d5346cb18ed011ac6765fd8c6d",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Audio Guided Vowel Dynamics - TEST\\vocal-envelope.js",
+      "exactCopy": true,
+      "what": "per-frame PCM16 RMS energy (measurement only)"
+    },
+    {
+      "file": "vendor/lipsync/vocal-dynamics.js",
+      "sha256": "750597c566711bb4f7de603a5873523b259ea520e2f7b9920686f5506f0f8eef",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Audio Guided Vowel Dynamics - TEST\\vocal-dynamics.js",
+      "exactCopy": true,
+      "what": "energy-guided vowel opening proposal"
+    },
+    {
+      "file": "vendor/lipsync/audio-guided-core.js",
+      "sha256": "46367720552451cb7cb1591373c7be563d90cba7ddcf58145d2d5ee734c18922",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Audio Guided Vowel Dynamics - TEST\\audio-guided-core.js",
+      "exactCopy": true,
+      "what": "bound source + dynamics -> verified correction patch"
+    },
+    {
+      "file": "vendor/lipsync/review-compare.js",
+      "sha256": "c2fd510559b8bccabf2ac07081ab52f158ebdd70263cbf55f44a4d4c3925d278",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Performance Studio - TEST\\review-compare.js",
+      "exactCopy": true,
+      "what": "baseline/candidate sing plans from preview + patch + geometry"
+    },
+    {
+      "file": "vendor/lipsync/sing_render.py",
+      "sha256": "cec2ebc301f750478309d92b4b183f3680b5a8eac70f502c3359d5e90554ab84",
+      "copiedFrom": "C:\\Users\\jason\\api-programs\\offline-music-animator-v2\\sing_render.py",
+      "exactCopy": true,
+      "what": "installed CPU mouth rig (identical to Owner Batch 04 copy)"
+    },
+    {
+      "file": "vendor/lipsync/sing_qc.py",
+      "sha256": "5dd26f073c75d73ecdb22dd7bac08ba588c19c01011e62ac5826b003f2ff6076",
+      "copiedFrom": "C:\\Users\\jason\\api-programs\\offline-music-animator-v2\\sing_qc.py",
+      "exactCopy": true,
+      "what": "installed sing_render helper"
+    },
+    {
+      "file": "examples/synthetic-vocal/synthetic-three-second.TextGrid",
+      "sha256": "5e352ecb52251f6fb81680b3172569707fd52f722012b57c5b8570db254ad115",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Audio Guided Vowel Dynamics - TEST\\Synthetic Dynamics QA TEST - NnUwDs\\synthetic-three-second.TextGrid",
+      "exactCopy": true,
+      "what": "EXAMPLE ONLY: synthetic phone alignment"
+    },
+    {
+      "file": "examples/synthetic-vocal/synthetic-amplitude-modulated-tone.wav",
+      "sha256": "d50804026868cef058bfd62ed2e9e6883fc0327c30149f275dd859bddfaf170c",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Audio Guided Vowel Dynamics - TEST\\Synthetic Dynamics QA TEST - NnUwDs\\synthetic-amplitude-modulated-tone.wav",
+      "exactCopy": true,
+      "what": "EXAMPLE ONLY: generated oscillator, not singing"
+    },
+    {
+      "file": "examples/synthetic-vocal/synthetic-singer.png",
+      "sha256": "a90ef86f7b5cf0c0e811b11b901342b67502e41f59fdbb54ef809a8e41c10065",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Vocal Performance Studio - TEST\\synthetic-singer.png",
+      "exactCopy": true,
+      "what": "EXAMPLE ONLY: synthetic still"
+    },
+    {
+      "file": "examples/synthetic-vocal/geometry.json",
+      "sha256": "afed60da8958bd57f40efd3ec729ce77409b4c54eec847ed2ca110fc33ff4de5",
+      "copiedFrom": "C:\\Users\\jason\\Documents\\Codex\\Local Animator Improvement - 2026-12-13\\Moon Vocal Dynamics Frame Sequence - TEST\\geometry.json",
+      "exactCopy": true,
+      "what": "EXAMPLE ONLY: traced smile line + jaw drop for the synthetic still"
+    }
+  ]
+}

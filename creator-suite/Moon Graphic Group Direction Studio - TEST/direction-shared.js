@@ -1,0 +1,4 @@
+(function(root,factory){if(typeof module==='object'&&module.exports){module.exports=factory(require('./direction-parser'),require('../Moon Graphic Group Motion Studio - TEST/motion-core'));}else root.GroupDirectionStudio=factory(root.GroupDirection,root.GroupMotionStudio);})(typeof self!=='undefined'?self:this,function(D,S){'use strict';
+function compile(verified,text){let v=verified,{width,height}=v.project.scene,ctx={width,height,fps:v.motion.fps,frames:v.motion.totalFrames,placedPivot:{...v.placementPivot}},p=D.parse(text,ctx),plan={schemaVersion:1,kind:S.KIND,approved:false,inputs:{...v.hashes},fps:ctx.fps,frames:ctx.frames,pivot:p.pivot,before:p.before,after:p.after,keys:p.keys};return S.compile(v,plan);}
+return Object.freeze({compile});
+});

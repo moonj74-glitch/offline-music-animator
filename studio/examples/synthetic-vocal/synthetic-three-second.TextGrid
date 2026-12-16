@@ -1,0 +1,64 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 3
+tiers? <exists>
+size = 3
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "words"
+        xmin = 0
+        xmax = 3
+        intervals: size = 1
+        intervals [1]:
+            xmin = 0
+            xmax = 3
+            text = "synthetic ""quoted"" ! lyric"
+    item [2]:
+        class = "IntervalTier"
+        name = "phones"
+        xmin = 0
+        xmax = 3
+        intervals: size = 7
+        intervals [1]:
+            xmin = 0
+            xmax = 0.25
+            text = ""
+        intervals [2]:
+            xmin = 0.25
+            xmax = 0.5
+            text = "M"
+        intervals [3]:
+            xmin = 0.5
+            xmax = 1.75
+            text = "en/AH1"
+        intervals [4]:
+            xmin = 1.75
+            xmax = 2
+            text = "B"
+        intervals [5]:
+            xmin = 2
+            xmax = 2.5
+            text = "OO"
+        intervals [6]:
+            xmin = 2.5
+            xmax = 2.75
+            text = "P"
+        intervals [7]:
+            xmin = 2.75
+            xmax = 3
+            text = ""
+    item [3]:
+        class = "TextTier"
+        name = "markers"
+        xmin = 0
+        xmax = 3
+        points: size = 2
+        points [1]:
+            number = 0.5
+            mark = "beat ""one""!"
+        points [2]:
+            number = 2.5
+            mark = "beat two"

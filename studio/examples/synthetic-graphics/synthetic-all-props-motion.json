@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "kind": "moon-music-foundry-extension-motion-test",
+  "approved": false,
+  "project": {
+    "schemaVersion": 2,
+    "kind": "moon-graphic-foundry-project",
+    "approved": false,
+    "scene": {
+      "schemaVersion": 1,
+      "kind": "moon-graphic-scene",
+      "approved": false,
+      "width": 640,
+      "height": 360,
+      "background": null,
+      "layers": [
+        {
+          "id": "prop-0",
+          "visible": true,
+          "motif": {
+            "type": "microphone",
+            "x": 80,
+            "y": 90,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 21,
+            "variant": 0,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-1",
+          "visible": true,
+          "motif": {
+            "type": "vinylRecord",
+            "x": 240,
+            "y": 90,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 22,
+            "variant": 1,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-2",
+          "visible": true,
+          "motif": {
+            "type": "headphones",
+            "x": 400,
+            "y": 90,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 23,
+            "variant": 2,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-3",
+          "visible": true,
+          "motif": {
+            "type": "speaker",
+            "x": 560,
+            "y": 90,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 24,
+            "variant": 3,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-4",
+          "visible": true,
+          "motif": {
+            "type": "keyboard",
+            "x": 80,
+            "y": 270,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 25,
+            "variant": 0,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-5",
+          "visible": true,
+          "motif": {
+            "type": "guitar",
+            "x": 240,
+            "y": 270,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 26,
+            "variant": 1,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-6",
+          "visible": true,
+          "motif": {
+            "type": "drum",
+            "x": 400,
+            "y": 270,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 27,
+            "variant": 2,
+            "detail": 5
+          }
+        },
+        {
+          "id": "prop-7",
+          "visible": true,
+          "motif": {
+            "type": "cassette",
+            "x": 560,
+            "y": 270,
+            "size": 126,
+            "rotation": 0,
+            "opacity": 1,
+            "palette": [
+              "#e6bc67",
+              "#b2a7f4",
+              "#202b46",
+              "#eaf7ff",
+              "#55c7b9"
+            ],
+            "seed": 28,
+            "variant": 3,
+            "detail": 5
+          }
+        }
+      ]
+    },
+    "backdrop": null,
+    "texture": null,
+    "atmosphere": null
+  },
+  "motion": {
+    "fps": 24,
+    "totalFrames": 24,
+    "mode": "float",
+    "strength": 0.5,
+    "seed": 12
+  }
+}

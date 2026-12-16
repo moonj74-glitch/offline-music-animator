@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "bound-cue-patch.js",
+      "bytes": 3130,
+      "sha256": "512b7555daf7734dcb45cd59c1c3bf3f29e2eb699c0675b204ce4b32367f3882"
+    },
+    {
+      "path": "focus-sequence.js",
+      "bytes": 14540,
+      "sha256": "2fac3fcc2f286a893c450c754936bc2e794dc5a19bcf52cbe8eb67cb2f358293"
+    },
+    {
+      "path": "frame-ledger.js",
+      "bytes": 3531,
+      "sha256": "a7408e78173890d7c685bbbc939b5c0736fb63cdcb399d3d8785ec49c112c40f"
+    },
+    {
+      "path": "private-render.html",
+      "bytes": 2172,
+      "sha256": "65939bdf83c488b5de1645ee81664d5b0ebb8ac647e135bcef2f7b1923043785"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1353,
+      "sha256": "eff652b35539266142129044b948bea1645721ce6d69c46ddae5372862c789cf"
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "depth-focus-export",
+      "path": "focus-sequence.js",
+      "kind": "cli",
+      "status": "reusable"
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "focus-sequence.js",
+      "to": "bound-cue-patch.js"
+    },
+    {
+      "from": "focus-sequence.js",
+      "to": "frame-ledger.js"
+    },
+    {
+      "from": "focus-sequence.js",
+      "to": "private-render.html"
+    },
+    {
+      "from": "focus-sequence.js",
+      "to": "README.md"
+    }
+  ]
+}

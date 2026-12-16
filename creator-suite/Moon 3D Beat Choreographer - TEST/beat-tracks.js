@@ -1,0 +1,21 @@
+/* Vibe exact PCHIP track sampler + actual renderer array adapter, locally hardened. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.BeatTracks=factory()})(typeof self!=='undefined'?self:this,function(){
+'use strict';const isInt=Number.isSafeInteger,SRC_KEYS=["width","height","fps","frames","samples","background","camera","lighting","objects"],CAM_CH={yaw:1,pitch:2,distance:3,fov:4},CAM_B=[[-1080,1080],[-85,85],[.3,50],[15,95],[-20,20],[-20,20],[-20,20]],OBJ_CH={x:1,y:2,z:3,rx:4,ry:5,rz:6},OBJ_B=[[-20,20],[-20,20],[-20,20],[-3600,3600],[-3600,3600],[-3600,3600]];
+function pchipSlopes(t,y){const n=t.length,m=new Array(n).fill(0);if(n===1)return m;const h=[],d=[];for(let i=0;i<n-1;i++){h.push(t[i+1]-t[i]);d.push((y[i+1]-y[i])/h[i]);}if(n===2){m[0]=m[1]=d[0];return m;}
+for(let i=1;i<n-1;i++)if(d[i-1]*d[i]>0){const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}
+m[0]=((2*h[0]+h[1])*d[0]-h[0]*d[1])/(h[0]+h[1]);if(Math.sign(m[0])!==Math.sign(d[0]))m[0]=0;else if(Math.sign(d[0])!==Math.sign(d[1])&&Math.abs(m[0])>3*Math.abs(d[0]))m[0]=3*d[0];
+const k=n-2;m[n-1]=((2*h[k]+h[k-1])*d[k]-h[k]*d[k-1])/(h[k]+h[k-1]);if(Math.sign(m[n-1])!==Math.sign(d[k]))m[n-1]=0;else if(Math.sign(d[k])!==Math.sign(d[k-1])&&Math.abs(m[n-1])>3*Math.abs(d[k]))m[n-1]=3*d[k];return m;}
+function sampleTrack(keys,frames,bounds){if(!Array.isArray(keys)||keys.length<1||keys.length>128||Object.keys(keys).length!==keys.length)throw Error("1..128 dense key rows");if(!isInt(frames)||frames<2||frames>128)throw Error("frames 2..128");const nc=bounds.length,t=[],cols=[];let prev=-1;
+for(const r of keys){if(!Array.isArray(r)||r.length!==nc+1||Object.keys(r).length!==r.length||!isInt(r[0])||r[0]<=prev||r[0]>=frames||r[0]<0)throw Error("strict ordered frame keys");prev=r[0];t.push(r[0]);for(let c=0;c<nc;c++){let v=r[c+1],b=bounds[c];if(typeof v!=='number'||!Number.isFinite(v)||v<b[0]||v>b[1])throw Error("invalid source key bounds");(cols[c]=cols[c]||[]).push(v);}}
+const slopes=cols.map(y=>pchipSlopes(t,y)),out=[];
+for(let f=0;f<frames;f++){const row=[f];for(let c=0;c<nc;c++){const y=cols[c],b=bounds[c];let v;if(f<=t[0])v=y[0];else if(f>=t.at(-1))v=y.at(-1);else{let i=0;while(i<t.length-2&&t[i+1]<f)i++;if(t[i]===f)v=y[i];else if(t[i+1]===f)v=y[i+1];else{const h=t[i+1]-t[i],s=(f-t[i])/h,m=slopes[c];v=(2*s*s*s-3*s*s+1)*y[i]+(s*s*s-2*s*s+s)*h*m[i]+(-2*s*s*s+3*s*s)*y[i+1]+(s*s*s-s*s)*h*m[i+1];}}if(!Number.isFinite(v)||v<b[0]-1e-10||v>b[1]+1e-10)throw Error("sample out of bounds");if(v<b[0])v=b[0];if(v>b[1])v=b[1];row.push(v);}out.push(row);}
+return out;}
+function compile(source,request,sourceHash,G){if(!source||Object.getPrototypeOf(source)!==Object.prototype||Object.keys(source).length!==SRC_KEYS.length||!SRC_KEYS.every(k=>Object.hasOwn(source,k)))throw Error("source must be direct renderer plan");const {fps,frames}=source;
+G.validate(request,sourceHash,fps,frames,source.objects.length);const markers=G.markers(request),plan=JSON.parse(JSON.stringify(source)),report={markerCount:markers.length,markers,affected:[],nonzeroChanges:0,peak:0,untargetedTracks:0},tracks=new Map();
+for(const cue of request.cues){const env=G.envelope(cue,markers,frames);if(!Array.isArray(env)||env.length!==frames||env.some(x=>!Number.isFinite(x)||x<0||x>1))throw Error("bad envelope");const cam=cue.target==="camera",key=cam?"camera":"object:"+cue.index,bounds=cam?CAM_B:OBJ_B,ch=cam?CAM_CH[cue.channel]:OBJ_CH[cue.channel];if(!ch)throw Error("bad cue channel");
+if(!tracks.has(key))tracks.set(key,sampleTrack(cam?source.camera:source.objects[cue.index].keys,frames,bounds));const dense=tracks.get(key);let nz=0,peak=0;
+for(let f=0;f<frames;f++){const add=cue.amount*env[f];if(add!==0){nz++;peak=Math.max(peak,Math.abs(add));dense[f][ch]+=add;}if(dense[f][ch]<bounds[ch-1][0]||dense[f][ch]>bounds[ch-1][1])throw Error("cue pushes out of bounds; no clamp");}
+report.affected.push({target:cue.target,index:cue.index,channel:cue.channel,framesChanged:nz,peak});report.nonzeroChanges+=nz;report.peak=Math.max(report.peak,peak);
+if(cam)plan.camera=dense;else plan.objects[cue.index].keys=dense;}
+report.untargetedTracks=source.objects.length+1-tracks.size;return{plan,report};}
+return{sampleTrack,compile};});

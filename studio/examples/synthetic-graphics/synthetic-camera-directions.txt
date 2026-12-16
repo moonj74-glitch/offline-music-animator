@@ -1,0 +1,10 @@
+pivot x 320 y 180 px; before neutral; after hold
+layer prop-0 depth 1
+layer prop-1 depth 0.6
+layer prop-2 depth 0.3
+layer prop-4 depth 0
+layer prop-5 depth 0.8
+layer prop-6 depth 0.45
+at frame 4 pan x 0 y 0 px zoom 1 roll 0 deg ease smoothstep
+at 0.5 seconds pan x -10 y 6 px zoom 0.85 roll 8 deg ease linear
+at 0.75 seconds pan x 6 y -4 px zoom 0.92 roll -6 deg ease hold
