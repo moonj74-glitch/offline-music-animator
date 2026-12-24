@@ -184,7 +184,7 @@ Remove `--dry-run` to create the plan, review it, then run the `mouth` command o
 
 ### Optional speech-based mouth guide (Rhubarb, local)
 
-Rhubarb Lip Sync 1.14.0 is bundled in `third-party\rhubarb-1.14.0` with its license. It runs locally on the CPU; it does not use API credits. It analyzes a voice recording and suggests different mouth shapes, rather than just open or closed. It is designed for **speech**: singing and long held vowels have not been validated and will need review. Use an isolated vocal if available. Source: <https://github.com/DanielSWolf/rhubarb-lip-sync>.
+Rhubarb Lip Sync 1.14.0 is **not** in this repository (it is 85 MB). To use this guide, download the 1.14.0 release for your system from the source page below and unpack it, with its license, so that its files sit in `third-party\rhubarb-1.14.0`. It runs locally on the CPU; it does not use API credits. It analyzes a voice recording and suggests different mouth shapes, rather than just open or closed. It is designed for **speech**: singing and long held vowels have not been validated and will need review. Use an isolated vocal if available. Source: <https://github.com/DanielSWolf/rhubarb-lip-sync>.
 
 Provide a WAV or OGG vocal excerpt no longer than 15 seconds, a background face, and a JSON file that maps Rhubarb shape letters A–F and X to your approved mouth images. An image can be used for more than one letter if explicitly mapped that way. Example `shapes.json` (replace fictional paths with your approved files):
 
