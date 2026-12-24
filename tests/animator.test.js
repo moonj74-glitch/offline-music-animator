@@ -57,6 +57,46 @@ test('validates frame-aligned timing and constructs independent segments', () =>
   assert.deepEqual(p.segments.map(s => s.frames), [10, 10]);
   assert.match(command(p).join(' '), /concat=n=2/);
 });
+test('supports optional motion-curve easing per segment', () => {
+  const m = manifest();
+  const linear = validate(m, manifestPath);
+  assert.equal(linear.segments[0].ease, 'linear');
+  assert.match(command(linear).join(' '), /min\(in\/9,1\)/);
+  m.segments[0].ease = 'smoothstep';
+  const smooth = validate(m, manifestPath);
+  assert.equal(smooth.segments[0].ease, 'smoothstep');
+  assert.match(command(smooth).join(' '), /3\*\(min\(in\/9,1\)\)/);
+  m.segments[1].ease = 'ease-out';
+  assert.equal(validate(m, manifestPath).segments[1].ease, 'ease-out');
+  const bad = manifest(); bad.segments[0].ease = 'bounce';
+  assert.throws(() => validate(bad, manifestPath), /ease must be one of/);
+});
+test('supports optional crossfade transitions between segments', () => {
+  const m = manifest();
+  m.segments[1].transition = 0.5;
+  const p = validate(m, manifestPath);
+  assert.equal(p.segments[1].transitionFrames, 5);
+  assert.equal(p.outputFrames, 15);
+  const args = command(p).join(' ');
+  assert.match(args, /xfade=transition=fade:duration=0\.5:offset=0\.5/);
+  assert.doesNotMatch(args, /concat=n=2/);
+  const bad = manifest();
+  bad.segments[0].transition = 0.5;
+  assert.throws(() => validate(bad, manifestPath), /needs a previous segment/);
+  const long = manifest(); long.segments[1].transition = 1;
+  assert.throws(() => validate(long, manifestPath), /shorter than both/);
+  const odd = manifest(); odd.segments[1].transition = 0.15;
+  assert.throws(() => validate(odd, manifestPath), /whole frame/);
+});
+test('renders a crossfade between two stills and keeps frame count', () => {
+  const m = manifest(); m.output = 'xfade.mp4'; m.segments[1].transition = 0.5;
+  const file = path.join(temp, 'xfade.json'); fs.writeFileSync(file, JSON.stringify(m));
+  const result = run(process.execPath, [app, file, '--ffmpeg', ffmpeg]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /\(15 frames, 1\.5 seconds\)\nCrossfades overlap the shots, so this is 0\.5 seconds shorter/);
+  const info = JSON.parse(ok(ffprobe, ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,nb_read_frames', '-of', 'json', path.join(temp, m.output)]));
+  assert.equal(info.streams.find(s => s.codec_type === 'video').nb_read_frames, '15');
+});
 test('center-crops wide footage without squashing a square', () => {
   const image = path.join(temp, 'aspect-source.bmp');
   ok(ffmpeg, ['-hide_banner','-loglevel','error','-n','-f','lavfi','-i','color=black:s=320x180,drawbox=x=110:y=40:w=100:h=100:color=white:t=fill','-frames:v','1',image]);
