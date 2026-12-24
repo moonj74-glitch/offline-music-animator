@@ -185,7 +185,7 @@ function main(argv) {
   const plan = loadManifest(filename);
   const args = command(plan);
   if (dryRun) {
-    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.totalFrames / plan.fps, totalFrames: plan.totalFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
+    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
@@ -200,7 +200,8 @@ function main(argv) {
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
-  console.log(`Created ${plan.output} (${plan.totalFrames} frames, ${plan.totalFrames / plan.fps} seconds)`);
+  console.log(`Created ${plan.output} (${plan.outputFrames} frames, ${plan.outputFrames / plan.fps} seconds)`);
+  if (plan.outputFrames < plan.totalFrames) console.log(`Crossfades overlap the shots, so this is ${(plan.totalFrames - plan.outputFrames) / plan.fps} seconds shorter than the plan, and shots after a fade come earlier in the song. To stay on the beat, make the shot before each fade longer by the length of the fade.`);
   return 0;
 }
 if (require.main === module) {

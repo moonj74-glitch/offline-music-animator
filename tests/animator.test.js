@@ -93,6 +93,7 @@ test('renders a crossfade between two stills and keeps frame count', () => {
   const file = path.join(temp, 'xfade.json'); fs.writeFileSync(file, JSON.stringify(m));
   const result = run(process.execPath, [app, file, '--ffmpeg', ffmpeg]);
   assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /\(15 frames, 1\.5 seconds\)\nCrossfades overlap the shots, so this is 0\.5 seconds shorter/);
   const info = JSON.parse(ok(ffprobe, ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,nb_read_frames', '-of', 'json', path.join(temp, m.output)]));
   assert.equal(info.streams.find(s => s.codec_type === 'video').nb_read_frames, '15');
 });
