@@ -16,6 +16,16 @@ function shotNumber(name) {
   const m = /(?:^|[^a-z0-9])(?:shot|s)[\s_-]*0*(\d{1,3})(?!\d)/i.exec(base) || /^0*(\d{1,3})(?!\d)/.exec(base);
   return m ? Number(m[1]) : null;
 }
+// "S10a", "S10b"... are parts of one shot, shown in order; any other repeat of a shot number is an older/newer version.
+function shotPart(name) {
+  const base = path.parse(name).name;
+  const m = /(?:^|[^a-z0-9])(?:shot|s)[\s_-]*0*\d{1,3}([a-z])(?![a-z])/i.exec(base) || /^0*\d{1,3}([a-z])(?![a-z])/i.exec(base);
+  return m ? m[1].toLowerCase() : '';
+}
+function stillsFor(images) { // -> one file, or the ordered parts; the last file by name wins within a part
+  const parts = new Map(); for (const f of images) parts.set(shotPart(path.basename(f)), f);
+  return [...parts.keys()].filter(Boolean).length > 1 ? [...parts.entries()].filter(([k]) => k).sort().map(([, f]) => f) : [images.at(-1)];
+}
 function scanMedia(folder) {
   const found = new Map(); // shot -> { images: [], videos: [] }
   for (const name of fs.readdirSync(folder).sort()) {
@@ -27,17 +37,21 @@ function scanMedia(folder) {
   return found;
 }
 
-const C = { x: 0.5, y: 0.5 }, mk = (zf, zt, pf = C, pt = C) => ({ zoom: { from: zf, to: zt }, pan: { from: pf, to: pt } });
+const C = { x: 0.5, y: 0.5 }, mk = (zf, zt, pf = C, pt = C) => ({ zoom: { from: zf, to: zt }, pan: { from: pf, to: pt }, ease: 'smoothstep' });
 // Pan values pick a spot inside the zoomed area (0 = left/top, 1 = right/bottom).
 function move(shot, index) {
-  const m = `${shot.motion_prompt || ''} ${shot.description || ''}`.toLowerCase();
+  // The motion prompt decides; the description is only a fallback when no move is written.
+  const m = (shot.motion_prompt && shot.motion_prompt.trim() ? shot.motion_prompt : shot.description || '').toLowerCase();
+  const pct = /(\d+(?:\.\d+)?)\s*%/.exec(m), amt = pct ? Math.min(Math.max(1 + Number(pct[1]) / 100, 1.01), 2) : null;
   if (shot.kind === 'title_card') return mk(1, 1);
-  if (/pull[\s-]*(back|out)|zoom[\s-]*out|dolly[\s-]*out|widen/.test(m)) return mk(1.15, 1);
-  if (/pan[\w\s]{0,12}left|drift[\w\s]{0,12}left/.test(m)) return mk(1.12, 1.12, { x: 0.85, y: 0.5 }, { x: 0.15, y: 0.5 });
-  if (/pan[\w\s]{0,12}right|drift[\w\s]{0,12}right/.test(m)) return mk(1.12, 1.12, { x: 0.15, y: 0.5 }, { x: 0.85, y: 0.5 });
-  if (/tilt[\w\s]{0,12}up|rise|crane[\w\s]{0,6}up/.test(m)) return mk(1.12, 1.12, { x: 0.5, y: 0.85 }, { x: 0.5, y: 0.15 });
-  if (/tilt[\w\s]{0,12}down|crane[\w\s]{0,6}down|descend/.test(m)) return mk(1.12, 1.12, { x: 0.5, y: 0.15 }, { x: 0.5, y: 0.85 });
-  if (/push|zoom[\s-]*in|dolly[\s-]*in|move[\s-]*in|creep/.test(m)) return mk(1, 1.15);
+  if (/pull[\s-]*(back|out)|zoom[\s-]*out|dolly[\s-]*out|widen/.test(m)) return mk(amt || 1.15, 1);
+  if (/pan[\w\s]{0,12}left|drift[\w\s]{0,12}left/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.85, y: 0.5 }, { x: 0.15, y: 0.5 });
+  if (/pan[\w\s]{0,12}right|drift[\w\s]{0,12}right/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.15, y: 0.5 }, { x: 0.85, y: 0.5 });
+  if (/tilt[\w\s]{0,12}up|\brise\b|crane[\w\s]{0,6}up/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.5, y: 0.85 }, { x: 0.5, y: 0.15 });
+  if (/tilt[\w\s]{0,12}down|crane[\w\s]{0,6}down|descend/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.5, y: 0.15 }, { x: 0.5, y: 0.85 });
+  if (/push|zoom[\s-]*in|dolly[\s-]*in|move[\s-]*in|creep/.test(m)) return mk(1, amt || 1.15);
+  if (/drift|float/.test(m)) return mk(amt || 1.06, amt || 1.06, { x: 0.4, y: 0.45 }, { x: 0.6, y: 0.55 });
+  if (/\bhold\b|\bstatic\b|locked/.test(m)) return mk(1, amt || 1.03); // near-still, so it doesn't feel frozen
   // No stated move: gentle alternating push and pull so stills never sit dead.
   return index % 2 ? mk(1.08, 1) : mk(1, 1.08);
 }
@@ -46,7 +60,7 @@ function build(exported, folder, opts) {
   if (!exported || !exported.shot_list || !Array.isArray(exported.shot_list.sections)) fail('Not a Shot List Maker JSON export (missing shot_list.sections)');
   const media = scanMedia(folder), shots = exported.shot_list.sections.flatMap(s => Array.isArray(s.shots) ? s.shots : []);
   if (!shots.length) fail('The shot list has no shots');
-  const report = [], images = [], cloned = JSON.parse(JSON.stringify(exported));
+  const report = [], images = [], sequences = new Map(), cloned = JSON.parse(JSON.stringify(exported));
   const pick = n => media.get(n);
   const nearestStill = n => { // previous still first, then the next one
     const nums = shots.map(s => s.shot), i = nums.indexOf(n);
@@ -55,10 +69,12 @@ function build(exported, folder, opts) {
   };
   for (const s of cloned.shot_list.sections) for (const shot of s.shots || []) {
     const f = pick(shot.shot), wantsVideo = ['hero_motion', 'lip_sync'].includes(shot.kind);
-    if (f && f.images.length + f.videos.length > 1) report.push(`Shot ${shot.shot}: several files found; using ${path.basename(wantsVideo && f.videos.length ? f.videos.at(-1) : (f.images.at(-1) || f.videos.at(-1)))} (last by name)`);
+    const seq = f && f.images.length ? stillsFor(f.images) : [];
+    if (seq.length > 1) { sequences.set(shot.shot, seq); report.push(`Shot ${shot.shot}: ${seq.length}-image sequence (${seq.map(x => path.basename(x)).join(', ')})`); }
+    else if (f && f.images.length + f.videos.length > 1) report.push(`Shot ${shot.shot}: several files found; using ${path.basename(wantsVideo && f.videos.length ? f.videos.at(-1) : (f.images.at(-1) || f.videos.at(-1)))} (last by name)`);
     if (f && f.videos.length && (wantsVideo || !f.images.length)) { images.push({ shot: shot.shot, video: f.videos.at(-1), end: 'freeze' }); continue; }
     if (wantsVideo) { report.push(`Shot ${shot.shot} (${shot.kind}): no clip yet; showing the still with a camera move as a stand-in`); shot.kind = 'still_with_moves'; }
-    if (f && f.images.length) { images.push({ shot: shot.shot, image: f.images.at(-1) }); continue; }
+    if (f && f.images.length) { images.push({ shot: shot.shot, image: seq[0] }); continue; }
     const near = nearestStill(shot.shot);
     if (!near) fail(`No usable images found in ${folder}. Name files by shot number, e.g. "S01.png", "Shot 2.jpg" or "003 forest.png".`);
     report.push(`Shot ${shot.shot}: no image yet; holding shot ${near.shot}'s still`);
@@ -68,7 +84,12 @@ function build(exported, folder, opts) {
   const config = { width: opts.width, height: opts.height, fps: opts.fps, audio: opts.audio, output: opts.output, images };
   const manifest = adapter.convert(cloned, config, path.join(folder, 'rough-cut.json'), opts.manifest);
   const flat = cloned.shot_list.sections.flatMap(s => s.shots);
-  manifest.segments = manifest.segments.map((seg, i) => seg.image ? { ...seg, ...move(flat[i], i) } : seg);
+  manifest.segments = manifest.segments.flatMap((seg, i) => {
+    if (!seg.image) return [seg];
+    const seq = sequences.get(flat[i].shot) || [seg.image], frames = Math.round(seg.duration * opts.fps), each = Math.floor(frames / seq.length);
+    if (each < 1) return [{ ...seg, ...move(flat[i], i) }];
+    return seq.map((image, k) => ({ ...seg, image, duration: (k === seq.length - 1 ? frames - each * k : each) / opts.fps, ...move(flat[i], i + k) }));
+  });
   if (opts.encoder) manifest.encoder = opts.encoder;
   animator.validate(manifest, opts.manifest);
   return { manifest, report, matched: shots.filter(s => pick(s.shot)).length, total: shots.length };
@@ -117,4 +138,4 @@ if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
 }
-module.exports = { build, move, shotNumber, scanMedia, main };
+module.exports = { build, move, shotNumber, shotPart, scanMedia, main };

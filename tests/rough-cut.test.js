@@ -23,7 +23,8 @@ test('rough cut: auto-matched media, gaps held, stand-ins reported, renders with
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rough-cut-')), media = path.join(dir, 'media'); fs.mkdirSync(media);
   try {
     ff(['-f', 'lavfi', '-i', 'color=c=red:s=640x360', '-frames:v', '1', path.join(media, 'S01 red.png')]);
-    ff(['-f', 'lavfi', '-i', 'color=c=blue:s=640x360', '-frames:v', '1', path.join(media, 'Shot 3.png')]);
+    ff(['-f', 'lavfi', '-i', 'color=c=blue:s=640x360', '-frames:v', '1', path.join(media, 'Shot 3a.png')]);
+    ff(['-f', 'lavfi', '-i', 'color=c=green:s=640x360', '-frames:v', '1', path.join(media, 'Shot 3b.png')]);
     ff(['-f', 'lavfi', '-i', 'testsrc=s=640x360:r=30', '-t', '1', '-pix_fmt', 'yuv420p', path.join(media, '005 hero.mp4')]);
     const song = path.join(dir, 'song.wav'); ff(['-f', 'lavfi', '-i', 'sine=f=440:d=6', song]);
     const shot = (n, start, end, kind, motion_prompt = '') => ({ shot: n, start, end, kind, framing: '', description: '', lyric_line: '', image_prompt: '', end_frame_prompt: '', motion_prompt, notes: '' });
@@ -36,9 +37,10 @@ test('rough cut: auto-matched media, gaps held, stand-ins reported, renders with
     assert.equal(RC.main([...args, '--dry-run']), 0); assert.ok(!fs.existsSync(out));
     assert.equal(RC.main(args), 0);
     const report = fs.readFileSync(path.join(dir, 'Rough - report.txt'), 'utf8');
-    assert.match(report, /3 of 5 shots/); assert.match(report, /Shot 2: no image yet; holding shot 1/); assert.match(report, /Shot 4 \(lip_sync\): no clip yet/);
+    assert.match(report, /3 of 5 shots/); assert.match(report, /Shot 2: no image yet; holding shot 1/); assert.match(report, /Shot 4 \(lip_sync\): no clip yet/); assert.match(report, /Shot 3: 2-image sequence/);
     const plan = JSON.parse(fs.readFileSync(path.join(dir, 'Rough - plan.json'), 'utf8'));
-    assert.deepEqual(plan.segments[0].zoom, { from: 1, to: 1.15 }); assert.ok(plan.segments[4].video.endsWith('005 hero.mp4'));
+    assert.deepEqual(plan.segments[0].zoom, { from: 1, to: 1.15 }); assert.ok(plan.segments[5].video.endsWith('005 hero.mp4'));
+    assert.deepEqual(plan.segments.slice(2, 4).map(x => [path.basename(x.image), x.duration]), [['Shot 3a.png', 0.5], ['Shot 3b.png', 0.5]]);
     const probe = spawnSync(FP, ['-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', out], { encoding: 'utf8' });
     const j = JSON.parse(probe.stdout); assert.ok(Math.abs(Number(j.format.duration) - 6) < 0.15); assert.deepEqual(j.streams.map(s => s.codec_type).sort(), ['audio', 'video']);
     assert.throws(() => RC.main(args), /already exists/); // never overwrites

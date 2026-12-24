@@ -10,6 +10,16 @@ const VIDEO_TYPES = new Set(['.mp4', '.mov', '.mkv', '.webm']);
 const AUDIO_TYPES = new Set(['.wav', '.mp3', '.m4a', '.aac', '.flac', '.ogg', '.opus']);
 
 function fail(message) { throw new Error(message); }
+const EASES = ['linear', 'smoothstep', 'ease-in', 'ease-out'];
+// Motion curves for camera moves: wrap the raw 0..1 progress u in the chosen curve.
+function easeExpr(ease, u) {
+  switch (ease) {
+    case 'smoothstep': return `((3*(${u})*(${u}))-(2*(${u})*(${u})*(${u})))`;
+    case 'ease-in': return `((${u})*(${u}))`;
+    case 'ease-out': return `(1-((1-(${u}))*(1-(${u}))))`;
+    default: return `(${u})`;
+  }
+}
 function approvedPath(actual, where) {
   if (/^(?:\\\\|\/\/)/.test(actual) || /onedrive/i.test(actual)) fail(`${where} resolves to a prohibited location`);
   if (process.platform === 'win32') {
@@ -62,10 +72,10 @@ function validate(manifest, manifestPath) {
   const output = localPath(manifest.output, base, 'output', false, new Set(['.mp4']));
   if (fs.existsSync(output)) fail(`Output already exists: ${output}`);
   if (!Array.isArray(manifest.segments) || !manifest.segments.length || manifest.segments.length > 200) fail('segments must contain 1 to 200 entries');
-  let totalFrames = 0;
+  let totalFrames = 0, transitionFrames = 0, prevFrames = 0;
   const segments = manifest.segments.map((s, i) => {
     const at = `segments[${i}]`;
-    object(s, at, ['image', 'video', 'duration', 'zoom', 'pan', 'end'], ['duration', 'zoom', 'pan']);
+    object(s, at, ['image', 'video', 'duration', 'zoom', 'pan', 'end', 'ease', 'transition'], ['duration', 'zoom', 'pan']);
     const isImage = Object.hasOwn(s, 'image');
     const isVideo = Object.hasOwn(s, 'video');
     if (isImage === isVideo) fail(`${at} must specify exactly one of image or video`);
@@ -79,10 +89,25 @@ function validate(manifest, manifestPath) {
     totalFrames += frames;
     object(s.zoom, `${at}.zoom`, ['from', 'to'], ['from', 'to']);
     object(s.pan, `${at}.pan`, ['from', 'to'], ['from', 'to']);
-    return { ...(isImage ? { image: media } : { video: media, end: s.end }), frames, zoom: { from: number(s.zoom.from, `${at}.zoom.from`, 1, 3), to: number(s.zoom.to, `${at}.zoom.to`, 1, 3) }, pan: { from: point(s.pan.from, `${at}.pan.from`), to: point(s.pan.to, `${at}.pan.to`) } };
+    const ease = Object.hasOwn(s, 'ease') ? s.ease : 'linear';
+    if (!EASES.includes(ease)) fail(`${at}.ease must be one of: ${EASES.join(', ')}`);
+    // Optional crossfade into this segment from the previous one.
+    const transition = Object.hasOwn(s, 'transition') ? number(s.transition, `${at}.transition`, 0, duration) : 0;
+    let transitionFramesSeg = 0;
+    if (transition > 0) {
+      if (i === 0) fail('segments[0].transition must be 0; a transition needs a previous segment');
+      transitionFramesSeg = Math.round(transition * fps);
+      if (Math.abs(transitionFramesSeg / fps - transition) > 1e-7) fail(`${at}.transition must align to a whole frame at ${fps} fps`);
+      if (transitionFramesSeg >= frames || transitionFramesSeg >= prevFrames) fail(`${at}.transition must be shorter than both adjoining segments`);
+      transitionFrames += transitionFramesSeg;
+    }
+    prevFrames = frames;
+    return { ...(isImage ? { image: media } : { video: media, end: s.end }), frames, ease, transitionFrames: transitionFramesSeg, zoom: { from: number(s.zoom.from, `${at}.zoom.from`, 1, 3), to: number(s.zoom.to, `${at}.zoom.to`, 1, 3) }, pan: { from: point(s.pan.from, `${at}.pan.from`), to: point(s.pan.to, `${at}.pan.to`) } };
   });
   if (totalFrames / fps > 7200) fail('Total duration must not exceed two hours');
-  return { width, height, fps, audio, output, segments, totalFrames, encoder };
+  const outputFrames = totalFrames - transitionFrames;
+  if (outputFrames < 1) fail('Transitions consume the whole timeline');
+  return { width, height, fps, audio, output, segments, totalFrames, outputFrames, encoder };
 }
 function command(plan, output = plan.output) {
   const args = ['-hide_banner', '-loglevel', 'error', '-nostdin', '-n', '-filter_complex_threads', '1'];
@@ -96,16 +121,39 @@ function command(plan, output = plan.output) {
   }
   args.push('-protocol_whitelist', 'file,pipe', '-i', plan.audio);
   const filters = plan.segments.map((s, i) => {
-    const t = s.frames === 1 ? '0' : `min(on/${s.frames - 1},1)`;
+    // Sub-pixel camera: perspective samples the moving crop with cubic interpolation. zoompan rounds to whole pixels, which made slow pushes judder.
+    const u = s.frames === 1 ? '0' : `min(in/${s.frames - 1},1)`;
+    const t = easeExpr(s.ease || 'linear', u);
     const lerp = (a, b) => `(${a}+(${b - a})*${t})`;
-    const z = lerp(s.zoom.from, s.zoom.to);
-    const x = `(iw-iw/zoom)*${lerp(s.pan.from.x, s.pan.to.x)}`;
-    const y = `(ih-ih/zoom)*${lerp(s.pan.from.y, s.pan.to.y)}`;
+    const z = lerp(s.zoom.from, s.zoom.to), w = `(W/${z})`, h = `(H/${z})`;
+    const x = `((W-${w})*${lerp(s.pan.from.x, s.pan.to.x)})`, y = `((H-${h})*${lerp(s.pan.from.y, s.pan.to.y)})`;
+    const camera = s.zoom.from === 1 && s.zoom.to === 1 ? '' // zoom 1 has no room to pan: skip the transform
+      : `perspective=x0='${x}':y0='${y}':x1='${x}+${w}':y1='${y}':x2='${x}':y2='${y}+${h}':x3='${x}+${w}':y3='${y}+${h}':interpolation=cubic:eval=frame,`;
     const timing = s.video ? `setpts=PTS-STARTPTS,fps=${plan.fps},${s.end === 'freeze' ? `tpad=stop_mode=clone:stop_duration=${s.frames / plan.fps},` : ''}` : '';
-    return `[${i}:v:0]${timing}scale=${plan.width}:${plan.height}:force_original_aspect_ratio=increase,crop=${plan.width}:${plan.height}:(iw-ow)/2:(ih-oh)/2,setsar=1,zoompan=z='${z}':x='${x}':y='${y}':d=1:s=${plan.width}x${plan.height}:fps=${plan.fps},trim=end_frame=${s.frames},setpts=PTS-STARTPTS[v${i}]`;
+    return `[${i}:v:0]${timing}scale=${plan.width}:${plan.height}:force_original_aspect_ratio=increase,crop=${plan.width}:${plan.height}:(iw-ow)/2:(ih-oh)/2,setsar=1,${camera}trim=end_frame=${s.frames},setpts=PTS-STARTPTS[v${i}]`;
   });
-  filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0[v]`);
-  const duration = plan.totalFrames / plan.fps;
+  if (plan.segments.some(s => s.transitionFrames > 0)) {
+    // Crossfade chain: each transition overlaps the tail of the accumulated stream with the head of the next segment.
+    const chain = [];
+    let acc = '[v0]', framesBefore = plan.segments[0].frames, spent = 0;
+    for (let i = 1; i < plan.segments.length; i++) {
+      const d = plan.segments[i].transitionFrames;
+      const label = `x${i}`;
+      if (d > 0) {
+        const offset = (framesBefore - spent - d) / plan.fps;
+        chain.push(`${acc}[v${i}]xfade=transition=fade:duration=${d / plan.fps}:offset=${offset}[${label}]`);
+        spent += d;
+      } else {
+        chain.push(`${acc}[v${i}]concat=n=2:v=1:a=0[${label}]`);
+      }
+      acc = `[${label}]`;
+      framesBefore += plan.segments[i].frames;
+    }
+    filters.push(...chain, `${acc}format=yuv420p[v]`);
+  } else {
+    filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0[v]`);
+  }
+  const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
   filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
   args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', String(plan.fps), '-c:a', 'aac', '-movflags', '+faststart', output);
   return args;
