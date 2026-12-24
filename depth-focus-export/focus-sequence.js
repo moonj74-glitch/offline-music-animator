@@ -41,7 +41,8 @@ function pins(){
 }
 const own=()=>Object.fromEntries(OWN.map(n=>[n,sha(fs.readFileSync(path.join(root,n)))]));
 async function launch(){
- const {chromium}=require('C:/Users/jason/Claude-Plugin-Test/node_modules/playwright');
+ const at=process.env.STUDIO_PLAYWRIGHT||'C:/Users/jason/Claude-Plugin-Test/node_modules/playwright';let chromium;
+ try{({chromium}=require(at));}catch{need(false,'Playwright was not found at '+at+'. Set STUDIO_PLAYWRIGHT to its folder.');}
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--disable-gpu','--mute-audio'],timeout:30000});
  try{const ctx=await browser.newContext();const blocked=[];await ctx.route(/^https?:\/\//,r=>{blocked.push(r.request().url());r.abort()});return{browser,ctx,blocked};}catch(e){await browser.close();throw e;}
 }

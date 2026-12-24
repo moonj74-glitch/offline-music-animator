@@ -186,9 +186,9 @@ test('CLI, music-video.js hook and code integrity', () => {
   r = run([CLI, 'intake', '--grid', P.grid]); assert.equal(r.status, 2); assert.match(r.stderr, /Missing required/);
   r = run([CLI, 'features']); assert.equal(r.status, 0); assert.match(r.stdout, /usable +vowel-dynamics/); assert.match(r.stdout, /not-integrated +depth-focus-frames/);
   r = run([CLI, 'pair-verify', '--folder', pairR.directory]); assert.equal(r.status, 0); assert.equal(JSON.parse(r.stdout).verified, true);
-  const app = mk('hooked-app'), H = require('../../build/hook.js');
+  const app = mk('hooked-app'), kit = path.join(STUDIO, '..', 'build', 'hook.js');
   const original = 'C:\\Users\\jason\\api-programs\\offline-music-animator-v2\\music-video.js';
-  let hooked = null; if (fs.existsSync(original)) hooked = H.hook(fs.readFileSync(original));
+  let hooked = fs.readFileSync(path.join(STUDIO, '..', 'music-video.js')); if (fs.existsSync(kit) && fs.existsSync(original)) hooked = require(kit).hook(fs.readFileSync(original)); // the repository copy is already hooked
   if (hooked) {
     fs.writeFileSync(path.join(app, 'music-video.js'), hooked, { flag: 'wx' }); fs.cpSync(STUDIO, path.join(app, 'studio'), { recursive: true });
     const mv = path.join(app, 'music-video.js'); r = run([mv, '--help']); assert.equal(r.status, 0); assert.match(r.stdout, /\n  shotlist .*\n  studio  /); assert.match(r.stdout, /\n  sing  /);
