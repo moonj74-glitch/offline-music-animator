@@ -41,8 +41,14 @@ const C = { x: 0.5, y: 0.5 }, mk = (zf, zt, pf = C, pt = C) => ({ zoom: { from: 
 // Pan values pick a spot inside the zoomed area (0 = left/top, 1 = right/bottom).
 function move(shot, index) {
   // The motion prompt decides; the description is only a fallback when no move is written.
-  const m = (shot.motion_prompt && shot.motion_prompt.trim() ? shot.motion_prompt : shot.description || '').toLowerCase();
-  const pct = /(\d+(?:\.\d+)?)\s*%/.exec(m), amt = pct ? Math.min(Math.max(1 + Number(pct[1]) / 100, 1.01), 2) : null;
+  const text = (shot.motion_prompt && shot.motion_prompt.trim() ? shot.motion_prompt : shot.description || '').toLowerCase();
+  // Read it a phrase at a time: "no push" is not a push, and "at 50% brightness" is not the size of a move.
+  const phrases = text.split(/[;,.\n](?!\d)|\s(?:as|while|but|then)\s/).map(p => p.trim()).filter(p => p && !/^(?:no|not|never|without|don'?t|do not)\b/.test(p));
+  const still = /(?:locked|static|fixed|still)[\s-]*(?:off|down)?[\s-]*camera|camera\s+(?:is |stays |holds |remains )?(?:locked|static|fixed|still)(?:[\s-]*(?:off|down))?\s*(?:[;,.]|$)|(?:no|without) (?:any )?camera (?:move|motion)/.test(text);
+  const m = still ? 'hold' : phrases.map(p => p.replace(/\b(?:no|without)\b.*$/, '')).join('; ');
+  const size = phrases.find(p => /\d\s*%/.test(p) && (/pull|zoom|dolly|widen|\bpan\b|drift|float|tilt|crane|rise|descend|push|move|creep|scale/.test(p) || /^(?:by|about|to|over|at)?\s*\d+(?:\.\d+)?\s*%$/.test(p)));
+  const pct = !still && size ? Number(/(\d+(?:\.\d+)?)\s*%/.exec(size)[1]) : null; // "8%" is 8% closer; "120%" is the finished size
+  const amt = pct === null ? null : Math.min(Math.max(pct > 100 ? pct / 100 : 1 + pct / 100, 1.01), 2);
   if (shot.kind === 'title_card') return mk(1, 1);
   if (/pull[\s-]*(back|out)|zoom[\s-]*out|dolly[\s-]*out|widen/.test(m)) return mk(amt || 1.15, 1);
   if (/pan[\w\s]{0,12}left|drift[\w\s]{0,12}left/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.85, y: 0.5 }, { x: 0.15, y: 0.5 });

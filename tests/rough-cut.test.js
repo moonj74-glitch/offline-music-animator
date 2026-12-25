@@ -11,6 +11,16 @@ test('shot numbers are read from common file names', () => {
   assert.equal(RC.shotNumber('FWM S008 plate.png'), 8); assert.equal(RC.shotNumber('notes.png'), null); assert.equal(RC.shotNumber('cover.png'), null);
 });
 
+test('directions are read by phrase: refusals, a locked camera and other percentages are not moves', () => {
+  const zoom = motion_prompt => RC.move({ kind: 'still_with_moves', motion_prompt }, 0).zoom.to, at = motion_prompt => RC.move({ kind: 'still', motion_prompt }, 0).pan.to.x;
+  assert.equal(zoom('Hold. No push, no zoom in.'), 1.03);
+  assert.equal(zoom('Hold at 50% brightness'), 1.03);
+  assert.equal(zoom('Slow push in as the light falls to 40%'), 1.15);
+  assert.equal(at('Locked-off camera; snow drifts left past the window'), 0.5);
+  assert.equal(zoom('Slow push in 8%'), 1.08); assert.equal(zoom('Slow push in, 8%'), 1.08); assert.equal(zoom('Slow push-in 5.5%.'), 1.055);
+  assert.equal(zoom('Slow push in and up 10%'), 1.1); assert.equal(zoom('Zoom in to 120%'), 1.2);
+  assert.equal(zoom('Hold, then slow push in'), 1.15); assert.equal(at('Camera drifts left'), 0.15);
+});
 test('moves follow motion_prompt', () => {
   assert.deepEqual(RC.move({ kind: 'still_with_moves', motion_prompt: 'Slow push-in on her eyes' }, 0).zoom, { from: 1, to: 1.15 });
   assert.deepEqual(RC.move({ kind: 'still_with_moves', motion_prompt: 'pull back to reveal the town' }, 0).zoom, { from: 1.15, to: 1 });

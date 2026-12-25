@@ -144,7 +144,8 @@ function command(plan, output = plan.output) {
         chain.push(`${acc}[v${i}]xfade=transition=fade:duration=${d / plan.fps}:offset=${offset}[${label}]`);
         spent += d;
       } else {
-        chain.push(`${acc}[v${i}]concat=n=2:v=1:a=0[${label}]`);
+        // concat counts time in millionths of a second; xfade refuses to join that to a shot counted in frames.
+        chain.push(`${acc}[v${i}]concat=n=2:v=1:a=0,settb=1/${plan.fps}[${label}]`);
       }
       acc = `[${label}]`;
       framesBefore += plan.segments[i].frames;

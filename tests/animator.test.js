@@ -97,6 +97,14 @@ test('renders a crossfade between two stills and keeps frame count', () => {
   const info = JSON.parse(ok(ffprobe, ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,nb_read_frames', '-of', 'json', path.join(temp, m.output)]));
   assert.equal(info.streams.find(s => s.codec_type === 'video').nb_read_frames, '15');
 });
+test('renders a crossfade that follows a plain cut', () => {
+  const m = manifest(); m.output = 'cutfade.mp4'; m.segments.push({ ...m.segments[0], transition: 0.5 }, { ...m.segments[1] }, { ...m.segments[0], transition: 0.5 });
+  const file = path.join(temp, 'cutfade.json'); fs.writeFileSync(file, JSON.stringify(m));
+  const result = run(process.execPath, [app, file, '--ffmpeg', ffmpeg]);
+  assert.equal(result.status, 0, result.stderr);
+  const info = JSON.parse(ok(ffprobe, ['-v', 'error', '-count_frames', '-show_entries', 'stream=codec_type,nb_read_frames', '-of', 'json', path.join(temp, m.output)]));
+  assert.equal(info.streams.find(s => s.codec_type === 'video').nb_read_frames, '40');
+});
 test('center-crops wide footage without squashing a square', () => {
   const image = path.join(temp, 'aspect-source.bmp');
   ok(ffmpeg, ['-hide_banner','-loglevel','error','-n','-f','lavfi','-i','color=black:s=320x180,drawbox=x=110:y=40:w=100:h=100:color=white:t=fill','-frames:v','1',image]);
