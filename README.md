@@ -168,7 +168,7 @@ For manually timed mouth animation, make a JSON plan like the example below. The
 }
 ```
 
-Then `node .\music-video.js mouth "C:\Example\Mouth Plan.json" --dry-run`, followed by the same command without `--dry-run` when ready. This does not listen to the vocal or decide which mouth shape fits; gaps in the cues show the background face as supplied. Limit: 50 cues per clip.
+Then `node .\music-video.js mouth "C:\Example\Mouth Plan.json" --dry-run`, followed by the same command without `--dry-run` when ready. This does not listen to the vocal or decide which mouth shape fits; gaps in the cues show the background face as supplied. Limit: 300 cues and 50 different pictures per clip.
 
 ### Optional automatic mouth guide (local, approximate)
 
@@ -198,7 +198,7 @@ Paths in the mapping are relative to the mapping file. Example:
 node .\music-video.js rhubarb-guide --audio "C:\Example\Vocal Excerpt.wav" --background "C:\Example\Face.png" --shapes "C:\Example\shapes.json" --manifest "C:\Example\Speech Guide.json" --output "C:\Example\Speech Clip.mp4" --x 850 --y 600 --mouth-width 220 --mouth-height 120 --dry-run
 ```
 
-Even in a dry run the local recognizer processes the audio into a temporary file; no plan is saved and no API is called. Remove `--dry-run` to save the plan, review it, and render with `node .\music-video.js mouth "C:\Example\Speech Guide.json"`. PocketSphinx is the default for English; `--recognizer phonetic` is the language-independent alternative. An optional `--dialog "C:\Example\Lyrics.txt"` supplies recognized words as guidance. The program stops if it encounters a shape without a mapping or more than 50 cues. The clip is silent and must be placed in the main edit with the song.
+Even in a dry run the local recognizer processes the audio into a temporary file; no plan is saved and no API is called. Remove `--dry-run` to save the plan, review it, and render with `node .\music-video.js mouth "C:\Example\Speech Guide.json"`. PocketSphinx is the default for English; `--recognizer phonetic` is the language-independent alternative. An optional `--dialog "C:\Example\Lyrics.txt"` supplies recognized words as guidance. The program stops if it encounters a shape without a mapping or more than 300 cues. The clip is silent and must be placed in the main edit with the song.
 
 The `shotlist` command can turn a Shot List Maker JSON into an edit plan using a mapping you supply for every shot. You may map a motion or lip-sync shot to an already-made clip, including a mouth clip. It never chooses media or fabricates motion. See [SHOTLIST-ADAPTER-USAGE.md](SHOTLIST-ADAPTER-USAGE.md).
 
