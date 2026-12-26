@@ -61,6 +61,7 @@ function main(argv) {
     else if (argv[i] === '--ffmpeg' && !seenFfmpeg && i + 1 < argv.length) { seenFfmpeg = true; ffmpeg = argv[++i]; }
     else throw Error(`Unknown or incomplete option: ${argv[i]}`);
   }
+  if (/[\\/]/.test(ffmpeg)) ffmpeg = path.resolve(ffmpeg); // FFmpeg is started from another folder below
   const cues = parseSrt(fs.readFileSync(lyrics, 'utf8'));
   if (dry) { console.log(JSON.stringify({ mode: 'dry-run', cues: cues.length, video, lyrics, output, apiCalls: 0 }, null, 2)); return 0; }
   const temp = fs.mkdtempSync(path.join(path.dirname(output), '.captions-'));

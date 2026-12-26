@@ -30,6 +30,12 @@ test('renders changing mouth shapes at the specified times without altering inpu
   assert.ok(first[p0]>first[p0+1]+50,'first mouth is red');assert.ok(second[p0+1]>second[p0]+50,'second mouth is green');
   const saved=fs.readFileSync(out),again=run(process.execPath,[app,planFile,'--ffmpeg',ffmpeg]);assert.notEqual(again.status,0);assert.deepEqual(fs.readFileSync(out),saved);
 });
+test('a long line can use a few mouth pictures many times',()=>{
+  const m=plan();m.output='many.mp4';m.duration=6;m.cues=Array.from({length:60},(_,i)=>({start:i/10,end:(i+1)/10,image:i%2?'closed.bmp':'open.bmp'}));const f=path.join(temp,'many.json');fs.writeFileSync(f,JSON.stringify(m));
+  const p=run(process.execPath,[app,f,'--ffmpeg',ffmpeg]);assert.equal(p.status,0,p.stderr);
+  const r=spawnSync(ffmpeg,['-v','error','-i',path.join(temp,'many.mp4'),'-f','rawvideo','-pix_fmt','rgb24','-'],{windowsHide:true,maxBuffer:4e6}),size=64*64*3,p0=(40*64+30)*3;assert.equal(r.stdout.length,60*size);
+  for(let i=0;i<60;i++){const red=r.stdout[i*size+p0],green=r.stdout[i*size+p0+1];assert.ok(i%2?green>red+50:red>green+50,`frame ${i}: ${red},${green}`);}
+});
 test('rejects overlapping cues and does not create a file',()=>{
   const m=plan();m.output='bad.mp4';m.cues[1].start=0.5;const f=path.join(temp,'bad.json');fs.writeFileSync(f,JSON.stringify(m));
   const p=run(process.execPath,[app,f,'--dry-run']);assert.notEqual(p.status,0);assert.match(p.stderr,/overlap/);assert.equal(fs.existsSync(path.join(temp,'bad.mp4')),false);

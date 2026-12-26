@@ -45,6 +45,7 @@ async function connectAudio() {
     controls(true); seekTo(0);
   } catch (err) { if (e === aEpoch) { dropAudio(); text('wavIdentity', ''); text('audioStatus', 'Audio rejected: ' + err.message); } }
 }
+$('folder').addEventListener('click', () => { $('folder').value = ''; }); // so the same folder can be chosen again
 $('folder').addEventListener('input', async () => {
   fEpoch++; token = null; dropAudio(); const e = fEpoch; text('identity', ''); text('wavIdentity', ''); $('changed').replaceChildren(); text('status', 'Verifying manifest, all PNG bytes and decoded pixels…');
   try {

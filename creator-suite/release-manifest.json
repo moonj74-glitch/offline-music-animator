@@ -113,8 +113,8 @@
     },
     {
       "path": "Moon 3D Asset Foundry - TEST/ui.js",
-      "bytes": 6838,
-      "sha256": "551015436e269a2a03ae3f16611597c7f641f316a04588c9ac71918ebc66d550"
+      "bytes": 6848,
+      "sha256": "1625b75a250ccb37353b2c1d47f0f8066bac2e9e85e58789b5d2682ec55dc338"
     },
     {
       "path": "Moon 3D Beat Choreographer - TEST/beat-core.js",
@@ -143,8 +143,8 @@
     },
     {
       "path": "Moon 3D Beat Choreographer - TEST/ui.js",
-      "bytes": 8497,
-      "sha256": "448b3a6c19adf4c97312a630033bd089cf785078b2b6604ebf108d8ef587f244"
+      "bytes": 8505,
+      "sha256": "a9e6b95ab57e624d947358fe6db1f38b18b86220c56206dec7f927d35269c1bc"
     },
     {
       "path": "Moon 3D Graphic Director - TEST/build-scene.js",
@@ -173,8 +173,8 @@
     },
     {
       "path": "Moon 3D Graphic Director - TEST/ui.js",
-      "bytes": 3931,
-      "sha256": "7059c836784a73201f19ec303a3a4c202bd2024902440ed9bdf5c3dba2fc5c15"
+      "bytes": 3941,
+      "sha256": "e33851819b2ddb57dc16ce7320ce86c0197bc4eecbb25f15c2fadf127a649f61"
     },
     {
       "path": "Moon 3D Graphic Director - TEST/validate-intent.js",
@@ -198,8 +198,8 @@
     },
     {
       "path": "Moon Foundry Music Motif Extension - TEST/foundry-ui.js",
-      "bytes": 13106,
-      "sha256": "cde11876cd0d74cb3bc904b3ff1efdcaa3ae05378eef372acff2d95b1f4a571c"
+      "bytes": 13276,
+      "sha256": "ea921d2d3ba675c43373316404609eee261342f8dd959617de47feee1df1a3ed"
     },
     {
       "path": "Moon Foundry Music Motif Extension - TEST/index.html",
@@ -328,8 +328,8 @@
     },
     {
       "path": "Moon Graphic Director - TEST/ui.js",
-      "bytes": 5498,
-      "sha256": "1183a30f6d577f989d7d3eb8af0b3e5a70766cc47d2f17d5228351dd1523a772"
+      "bytes": 5507,
+      "sha256": "beefad1f27aeadc78980edf04a2e9936741520a38c019d9759ae27b57dc95159"
     },
     {
       "path": "Moon Graphic Focus Direction - TEST/focus-direction-core.js",
@@ -363,8 +363,8 @@
     },
     {
       "path": "Moon Graphic Foundry v2 - TEST/foundry-ui.js",
-      "bytes": 12878,
-      "sha256": "0cd167d18e5457c1022f90edd302865ad05249c1130929be696dcaf2bd127e3d"
+      "bytes": 13048,
+      "sha256": "2c88924f90ea1a257376807bb5f2dd978ce0afb861c59eba7df9de2c7eb9e42d"
     },
     {
       "path": "Moon Graphic Foundry v2 - TEST/index.html",
@@ -418,8 +418,8 @@
     },
     {
       "path": "Moon Graphic Group Direction Studio - TEST/ui.js",
-      "bytes": 4500,
-      "sha256": "372c62cd5a034570da03ad8615beb85ccce1eebfddec83fcea47b02f0c00ba48"
+      "bytes": 4570,
+      "sha256": "55e2a7e4cdf285939d4bc8c2c60f9c6daead18f96383e4eede8d91be939cd60f"
     },
     {
       "path": "Moon Graphic Group Motion Studio - TEST/bridge-after.js",
@@ -468,8 +468,8 @@
     },
     {
       "path": "Moon Graphic Look Continuity - TEST/ui.js",
-      "bytes": 7620,
-      "sha256": "ad3df12983cc3fd1e678c842ebe65c7d4b0841b8019e636ecbd8cc384cea55b1"
+      "bytes": 7643,
+      "sha256": "ce180ef627038266063c5444c744badbd87c561174df42d6fca3e30761ab7586"
     },
     {
       "path": "Moon Graphic Look Templates - TEST/index.html",
@@ -493,8 +493,8 @@
     },
     {
       "path": "Moon Graphic Look Templates - TEST/ui.js",
-      "bytes": 8519,
-      "sha256": "7ff3d5bc21c5abf4666427160c8201e3592d21fd81d4f487db5a01760155df94"
+      "bytes": 8556,
+      "sha256": "5276ee6f6658c916649a7cfb5f1c749048e8fcff8737ac55867d643b93eb9d83"
     },
     {
       "path": "Moon Graphic Motion Renderer - TEST/frame-engine.js",
@@ -523,8 +523,8 @@
     },
     {
       "path": "Moon Graphic Overlay Timeline - TEST/overlay-plan.js",
-      "bytes": 4604,
-      "sha256": "e622054388dd068fbcfe016f03991e1fae938c5f6a07a493dac3f7ea413dc680"
+      "bytes": 4828,
+      "sha256": "d2ddaa14947fa03a394ba323adfe665eb5123f0abe509fd7fb5cc5e4de3e40a2"
     },
     {
       "path": "Moon Graphic Overlay Timeline - TEST/overlay-view.js",
@@ -538,8 +538,8 @@
     },
     {
       "path": "Moon Graphic Overlay Timeline - TEST/ui.js",
-      "bytes": 10891,
-      "sha256": "c65005872406d204c59b107bbfd70820be3a3e5eb09d138f8d10035eb4a2b648"
+      "bytes": 10918,
+      "sha256": "c20a8ce10f985e474ac0556df4dad3d190732e3056f6b2465eddc492def52a77"
     },
     {
       "path": "Moon Graphic Parallax Studio - TEST/index.html",
@@ -608,8 +608,8 @@
     },
     {
       "path": "Moon Music Graphics Director Extension - TEST/ui.js",
-      "bytes": 5782,
-      "sha256": "65f3840361fe9b89ab257162c4a1ed7b281b11700398069aa2bb8f72b229f665"
+      "bytes": 5791,
+      "sha256": "ccb1ce837ea395e4a6d741e0286969c325882ccae6a14d0c5fcc42a1242b69a3"
     },
     {
       "path": "Moon Music Props Animation Studio - TEST/beat-shared.js",
@@ -683,8 +683,8 @@
     },
     {
       "path": "Moon Scene Forge - 3D TEST/index.html",
-      "bytes": 7955,
-      "sha256": "235c7342f32360a5252ea0863d6e8ba84847564afdd1ba84aba55b9273c805ef"
+      "bytes": 8061,
+      "sha256": "40cd9214ba7451aaca3d80d5eed3361e812a0b5aeae122973623f6db5c7d3594"
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/index.html",
@@ -753,8 +753,8 @@
     },
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/ui.js",
-      "bytes": 7376,
-      "sha256": "6e78c9b0f25da0f58ff31c0a763ee4bf208b82ace9cde5a897a6c9f00e26c069"
+      "bytes": 7869,
+      "sha256": "fec88ee678e852f188d4e2f55f56e6357ff18da0adbfcd55cc98af01cceee189"
     },
     {
       "path": "Moon Still Transition Review - TEST/index.html",
@@ -803,8 +803,8 @@
     },
     {
       "path": "Moon Still Transition Window Studio - TEST/window-studio.js",
-      "bytes": 5781,
-      "sha256": "a73114f2f042f3a2a9fa49642c153b02b44ef6f71ddd1efb22fafbe59c20f6f1"
+      "bytes": 5846,
+      "sha256": "983437aa3d2d341f5f617db8f1deaae35722f7fa55f9f485e6a693fb265abbfb"
     },
     {
       "path": "Moon Written Rhythm Director - TEST/index.html",
@@ -823,8 +823,8 @@
     },
     {
       "path": "Moon Written Rhythm Director - TEST/ui.js",
-      "bytes": 5134,
-      "sha256": "293c02cf8f63c07e151d3019a4a415599b146b6cf34a4ef6a55f52aff7c86099"
+      "bytes": 5110,
+      "sha256": "934a4d16426d61c0aad9a762e462c1c4218344e52530e11b6e551d231d1cc1d2"
     },
     {
       "path": "Motion Studio - TEST/index.html",
@@ -843,8 +843,8 @@
     },
     {
       "path": "Motion Studio - TEST/motion-ui.js",
-      "bytes": 11388,
-      "sha256": "5aec0ffc6481991ca53a83399d5b71f7ee71d3c0ecff4baf5ec56bd3b2f1917f"
+      "bytes": 11398,
+      "sha256": "faf1a5986f80d8a035e1d3a8f35b24802326670a895179a0d67a07764f5f7cc8"
     },
     {
       "path": "Motion Studio - TEST/music-beats.js",

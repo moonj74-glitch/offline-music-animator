@@ -38,7 +38,7 @@ function validate(doc, file) {
   const base = path.dirname(file), images = new Set(['.png','.jpg','.jpeg','.webp','.bmp']);
   const background = safePath(doc.background,base,'background',true,images);
   const output = safePath(doc.output,base,'output',false,new Set(['.mp4']));
-  if (!Array.isArray(doc.cues) || doc.cues.length < 1 || doc.cues.length > 50) throw Error('Provide between 1 and 50 explicitly timed mouth cues');
+  if (!Array.isArray(doc.cues) || doc.cues.length < 1 || doc.cues.length > 300) throw Error('Provide between 1 and 300 explicitly timed mouth cues');
   let last = 0;
   const cues = doc.cues.map((cue,i) => {
     object(cue, `cues[${i}]`, ['start','end','image']);
@@ -47,17 +47,20 @@ function validate(doc, file) {
     last = end;
     return { start,end,image:safePath(cue.image,base,`cues[${i}].image`,true,images) };
   });
+  if (new Set(cues.map(c => c.image)).size > 50) throw Error('Use at most 50 different mouth images');
   return { width,height,fps,duration,frames,background,output,mouth:{x,y,width:mw,height:mh},cues };
 }
 function command(p, output) {
   const args = ['-hide_banner','-loglevel','error','-nostdin','-n','-filter_complex_threads','1','-protocol_whitelist','file,pipe','-loop','1','-framerate',String(p.fps),'-i',p.background];
-  for (const c of p.cues) args.push('-protocol_whitelist','file,pipe','-loop','1','-framerate',String(p.fps),'-i',c.image);
+  const images = [...new Set(p.cues.map(c => c.image))]; // each picture once, however often it is shown
+  for (const image of images) args.push('-protocol_whitelist','file,pipe','-loop','1','-framerate',String(p.fps),'-i',image);
   const filters = [`[0:v]scale=${p.width}:${p.height}:force_original_aspect_ratio=increase,crop=${p.width}:${p.height},setsar=1[base]`];
-  p.cues.forEach((c,i) => {
+  images.forEach((image,i) => {
+    const when = p.cues.filter(c => c.image === image).map(c => `gte(t,${c.start})*lt(t,${c.end})`).join('+');
     filters.push(`[${i+1}:v]scale=${p.mouth.width}:${p.mouth.height},format=rgba[m${i}]`);
-    filters.push(`[${i === 0 ? 'base' : `v${i-1}`}][m${i}]overlay=${p.mouth.x}:${p.mouth.y}:enable='gte(t,${c.start})*lt(t,${c.end})'[v${i}]`);
+    filters.push(`[${i === 0 ? 'base' : `v${i-1}`}][m${i}]overlay=${p.mouth.x}:${p.mouth.y}:enable='${when}'[v${i}]`);
   });
-  args.push('-filter_complex',filters.join(';'),'-map',`[v${p.cues.length-1}]`,'-frames:v',String(p.frames),'-an','-map_metadata','-1','-c:v','libx264','-pix_fmt','yuv420p','-r',String(p.fps),'-movflags','+faststart',output);
+  args.push('-filter_complex',filters.join(';'),'-map',`[v${images.length-1}]`,'-frames:v',String(p.frames),'-an','-map_metadata','-1','-c:v','libx264','-pix_fmt','yuv420p','-r',String(p.fps),'-movflags','+faststart',output);
   return args;
 }
 function main(argv) {

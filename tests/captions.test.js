@@ -34,6 +34,11 @@ test('dry run sends nothing and does not produce a video', () => {
   const report = JSON.parse(p.stdout); assert.equal(report.cues, 2); assert.equal(report.apiCalls, 0);
   assert.equal(fs.existsSync(out), false);
 });
+test('FFmpeg can be named by a path from the folder the command is run in', () => {
+  const found = path.isAbsolute(ffmpeg) ? ffmpeg : run('where.exe', [ffmpeg]).stdout.split(/\r?\n/)[0], output = path.join(tmp,'relative.mp4');
+  const p = spawnSync(process.execPath, [app,path.join(tmp,'input.mp4'),path.join(tmp,'lyrics.srt'),output,'--ffmpeg','.\\' + path.basename(found)], { cwd: path.dirname(found), encoding: 'utf8', windowsHide: true });
+  assert.equal(p.status, 0, p.stderr); assert.ok(fs.statSync(output).size > 0);
+});
 test('renders timed captions locally and preserves original files', () => {
   const input = path.join(tmp,'input.mp4'), lyrics = path.join(tmp,'lyrics.srt'), output = path.join(tmp,'captioned.mp4');
   const before = fs.readFileSync(input), beforeLyrics = fs.readFileSync(lyrics);

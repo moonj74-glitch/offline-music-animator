@@ -103,6 +103,8 @@ def validate(plan):
             approved(s['video'])
             if not finite(s.get('at',0),0,7200):
                 raise ValueError('Invalid clip offset')
+            if s.get('protect'):
+                raise ValueError(f"{s['id']}: protected areas are for still images only")
         if 'overlay' in s:
             approved(s['overlay'])
         if not finite(s.get('camera',.5),0,1.4) or not finite(s.get('fade',0),0,180):
