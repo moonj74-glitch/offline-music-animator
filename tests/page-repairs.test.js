@@ -102,10 +102,29 @@ test('Studio player: the picture keeps up when a pair loads slower than one fram
     verifyFolder: async () => ({ width: 8, height: 8, totalFrames: 90, fps: 30, changedFrames: [], checkedPairs: 90, checkedPngFiles: 180, manifestSHA256: 'x', audioBinding: { sha256: 'x' }, sources: { wav: { name: 'a.wav' } } }),
     verifyWav: async f => ({ blob: f, sha256: 'x', info: {} }),
     loadPair: async () => { await new Promise(r => setTimeout(r, 60)); const c = document.createElement('canvas'); c.width = c.height = 8; return { a: c, b: c, row: { diffPixels: 0, maxAbsDiff: 0, baselineControls: [], candidateControls: [] }, close() { } }; } })`) +
-    swap('CuePlayback', `()=>({ createCuePlayback: o => { let f = 0, timer; return { loadLocal: async () => true, seekFrame(n) { o.onFrame(f = n); }, async play() { timer = setInterval(() => o.onFrame(++f), 33); }, pause() { clearInterval(timer); }, dispose() { clearInterval(timer); } }; } })`));
+    swap('CuePlayback', `()=>({ createCuePlayback: o => { let f = 0, timer; return { loadLocal: async () => true, seekFrame(n) { o.onFrame(f = n); }, async play() { Object.defineProperty(o.audio, 'paused', { value: false }); timer = setInterval(() => o.onFrame(++f), 33); }, pause() { clearInterval(timer); }, dispose() { clearInterval(timer); } }; } })`));
   await page.locator('#wav').setInputFiles(file('a.wav', 'x')); await page.locator('#folder').dispatchEvent('input'); await page.waitForFunction(() => !document.getElementById('play').disabled);
   await page.locator('#play').click(); await page.waitForTimeout(900);
   assert.ok(Number(/frame (\d+)/.exec(await page.locator('#display').textContent())?.[1]) > 3, await page.locator('#display').textContent());
+});
+test('Pair player: going back while a frame loads does not show the frame that was left', { skip }, async t => {
+  const page = await open(t, 'animation-pair-player/index.html', swap('PairReviewSource', `()=>({
+    verifyFileSet: async () => ({ frames: { width: 8, height: 8, first: 0, last: 90, fps: 30, count: 91, changedFrames: [], unchangedFrames: [], totalBytes: 1 }, checkedPairs: 91, checkedPngFiles: 182, manifestSHA256: 'x' }),
+    loadPair: async (_, f) => { (window.asked ||= []).push(f); if (f === 20) await new Promise(r => { window.finish = r; }); const c = document.createElement('canvas'); c.width = c.height = 8; return { a: c, b: c, row: { changedPixels: 0, maxAbsDiff: 0 }, close() { } }; } })`));
+  await page.locator('#verify').click(); await page.waitForFunction(() => /frame 0/.test(document.getElementById('display').textContent));
+  const shown = await page.evaluate(async () => { const seen = [], d = document.getElementById('display'); new MutationObserver(() => seen.push(d.textContent)).observe(d, { childList: true, characterData: true, subtree: true });
+    const s = document.getElementById('scrub'); for (const v of [20, 0]) { s.value = v; s.dispatchEvent(new Event('input')); await new Promise(r => setTimeout(r, 50)); } window.finish(); await new Promise(r => setTimeout(r, 100)); return seen; });
+  assert.deepEqual(shown.filter(x => /frame 20/.test(x)), []); assert.match(await page.locator('#display').textContent(), /frame 0/);
+});
+test('Cutout Choreography: a plan still being read is not put into a recipe chosen meanwhile', { skip }, async t => {
+  const page = await open(t, suite('Moon Still Cutout Choreography Studio'), swap('StillRig', '()=>({validateRecipe(){},order:[],world:()=>({})})') + swap('Choreo', 'C=>({validatePlan(){}})') +
+    'window.Image=function(){return Object.defineProperties(document.createElement("canvas"),{decode:{value:async()=>{}},naturalWidth:{get:()=>StillRig.W},naturalHeight:{get:()=>StillRig.H}})};');
+  const recipe = JSON.stringify({ schemaVersion: 2, sourceSHA256: '', assets: {}, partition: {}, report: {} }), ready = () => page.waitForFunction(() => !document.getElementById('build').disabled);
+  await page.locator('#recipe').setInputFiles(file('a.json', recipe)); await ready(); const sha = /[0-9a-f]{64}/.exec(await page.locator('#recipeStatus').textContent())[0];
+  await page.evaluate(() => { const real = File.prototype.text; File.prototype.text = async function () { if (this.name === 'plan.json') await new Promise(r => { window.finish = r; }); return real.call(this); }; });
+  await page.locator('#importPlan').setInputFiles(file('plan.json', JSON.stringify({ source: { recipeSHA256: sha }, fps: 24, blend: 0, directions: 'old words', clips: [] }))); await page.waitForFunction(() => window.finish);
+  await page.evaluate(() => { const i = document.getElementById('recipe'), d = new DataTransfer(); d.items.add(new File(['{'], 'b.json')); i.files = d.files; i.dispatchEvent(new Event('change')); window.finish(); });
+  await page.waitForFunction(() => document.getElementById('parseStatus').textContent); assert.match(await page.locator('#parseStatus').textContent(), /Another recipe was chosen/); assert.notEqual(await page.locator('#directions').inputValue(), 'old words');
 });
 test('Studio player: the same folder can be chosen again', { skip }, async t => {
   const page = await open(t, 'studio/player/index.html'); await page.locator('#folder').evaluate(e => { window.cleared = 0; const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'); Object.defineProperty(e, 'value', { get: d.get, set(v) { if (v === '') window.cleared++; d.set.call(this, v); } }); e.addEventListener('click', x => x.preventDefault()); e.click(); });

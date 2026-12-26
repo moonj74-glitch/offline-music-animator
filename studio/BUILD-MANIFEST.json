@@ -22,7 +22,7 @@
     "lib/png.js": "8ae76f0d39d2b38589acb405929202b4cbf89a4914ddbcd0b1695570d40f2ca3",
     "player/index.html": "a0c62fab532efbb89800a20592293527bcbf7625917cd3ebd7344c4d3e51ced8",
     "player/pair-source.js": "5336abcfd3e5b73db83352334d2a6107b12c4da897c5f7ae50c0c0445be7c586",
-    "player/ui.js": "cd75cdbcc941e16300f418581dc9228ae099674aa114eb5fcac9fff4226a564f",
+    "player/ui.js": "7611b968ccaadb3ba334e16c22741fdbb9a55f6018cba429feec8a6362db97ae",
     "registry.js": "8464e2d3aaba6d3d4944b2f8af5a1619fb25850003cda5d40177b12b2a7b99aa",
     "studio.js": "ac1758d40b62082f46f2e26412f935e86de107e2635324a855c0704dcbea0189",
     "tests/studio.test.js": "8d1f449adf790935bea039793fefd7612e08e57b01d4d6aaa4d8de30e35172c5",

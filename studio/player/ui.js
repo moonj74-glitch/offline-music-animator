@@ -14,6 +14,7 @@ async function pump() {
   if (inflight || !token || !ctl || wanted === null || wanted === shown) return; const e = aEpoch, t = token; inflight = true;
   try { while (e === aEpoch && wanted !== null && wanted !== shown) { const f = wanted, p = await S.loadPair(t, f, () => e === aEpoch);
       try { if (e !== aEpoch) return;
+        if (f !== wanted && audio.paused) continue; // a newer seek is wanted; only while it plays is a late frame better than none
         for (const [id, b] of [['before', p.a], ['after', p.b]]) { const g = $(id).getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'copy'; g.drawImage(b, 0, 0); }
         shown = f; const r = p.row; text('display', 'Displayed exact frame ' + f + ' · ' + (r.diffPixels ? 'changed' : 'unchanged (pixel-identical pair)'));
         text('metrics', r.diffPixels + ' differing pixels · largest channel difference ' + r.maxAbsDiff + ' · mouth controls original ' + r.baselineControls.join(' / ') + ' → candidate ' + r.candidateControls.join(' / '));
