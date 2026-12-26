@@ -60,6 +60,7 @@ test('Group Direction keeps written directions when the placement is verified ag
   const verify = async () => { await page.locator('#verify').click(); await page.waitForFunction(() => /Verified/.test(document.getElementById('verifyStatus').textContent)); return page.locator('#direction').inputValue(); };
   assert.match(await verify(), /at frame 59 /); assert.match(await verify(), /at frame 79 /, 'an untouched example follows the new length');
   await page.locator('#direction').fill('my own words'); assert.equal(await verify(), 'my own words');
+  await page.locator('#example').click(); assert.match(await verify(), /at frame 119 /, 'so does an example put in with the button');
 });
 test('Cutout Choreography refuses to build over directions that were not read, and plays at the set speed', { skip }, async t => {
   const page = await open(t, suite('Moon Still Cutout Choreography Studio'), swap('StillRig', '()=>({validateRecipe(){},order:[],world:()=>({})})') + // a stand-in recipe and plan: 480 frames at 24 a second
@@ -68,6 +69,10 @@ test('Cutout Choreography refuses to build over directions that were not read, a
   await page.locator('#recipe').setInputFiles(file('recipe.json', JSON.stringify({ schemaVersion: 2, sourceSHA256: '', assets: {}, partition: {}, report: {} }))); await page.waitForFunction(() => !document.getElementById('build').disabled);
   const say = () => page.locator('#planStatus').textContent(); await page.locator('#add').click(); await page.locator('#fps').selectOption('24');
   await page.locator('#directions').fill('something new'); await page.locator('#build').click(); assert.match(await say(), /written directions were changed/);
+  await page.locator('#directions').fill(''); await page.locator('#build').click(); assert.match(await say(), /Built 480 frames/);
+  await page.locator('#directions').fill('walk for 2 seconds'); await page.locator('#parse').click(); assert.match(await page.locator('#parseStatus').textContent(), /Read 1 clip/);
+  await page.locator('#recipe').setInputFiles(file('recipe2.json', JSON.stringify({ schemaVersion: 2, sourceSHA256: 'b', assets: {}, partition: {}, report: {} }))); await page.waitForFunction(() => !document.getElementById('build').disabled);
+  await page.locator('#add').click(); await page.locator('#build').click(); assert.match(await say(), /written directions were changed/, 'another recipe has not read them');
   await page.locator('#directions').fill(''); await page.locator('#build').click(); assert.match(await say(), /Built 480 frames/);
   const f = await page.evaluate(async () => { document.getElementById('play').click(); const a = performance.now(); await new Promise(r => setTimeout(r, 2000)); return [Number(document.getElementById('scrub').value), (performance.now() - a) * 24 / 1000]; });
   assert.ok(Math.abs(f[0] - f[1]) <= 3, 'frame ' + f[0] + ', expected about ' + f[1]);
@@ -88,6 +93,16 @@ test('Pair player: a frame older than the click does not stop playback, and the 
     loadPair: async () => { await new Promise(r => setTimeout(r, 60)); const c = document.createElement('canvas'); c.width = c.height = 8; return { a: c, b: c, row: { changedPixels: 0, maxAbsDiff: 0 }, close() { } }; } })`));
   await page.locator('#verify').click(); await page.waitForFunction(() => !document.getElementById('play').disabled); await page.locator('#play').click(); await page.waitForTimeout(900);
   assert.doesNotMatch(await page.locator('#status').textContent(), /rejected/); assert.match(await page.locator('#clockStatus').textContent(), /Playing/);
+  assert.ok(Number(/frame (\d+)/.exec(await page.locator('#display').textContent())?.[1]) > 3, await page.locator('#display').textContent());
+});
+test('Studio player: the picture keeps up when a pair loads slower than one frame lasts', { skip }, async t => {
+  const page = await open(t, 'studio/player/index.html', swap('StudioPairSource', `()=>({
+    verifyFolder: async () => ({ width: 8, height: 8, totalFrames: 90, fps: 30, changedFrames: [], checkedPairs: 90, checkedPngFiles: 180, manifestSHA256: 'x', audioBinding: { sha256: 'x' }, sources: { wav: { name: 'a.wav' } } }),
+    verifyWav: async f => ({ blob: f, sha256: 'x', info: {} }),
+    loadPair: async () => { await new Promise(r => setTimeout(r, 60)); const c = document.createElement('canvas'); c.width = c.height = 8; return { a: c, b: c, row: { diffPixels: 0, maxAbsDiff: 0, baselineControls: [], candidateControls: [] }, close() { } }; } })`) +
+    swap('CuePlayback', `()=>({ createCuePlayback: o => { let f = 0, timer; return { loadLocal: async () => true, seekFrame(n) { o.onFrame(f = n); }, async play() { timer = setInterval(() => o.onFrame(++f), 33); }, pause() { clearInterval(timer); }, dispose() { clearInterval(timer); } }; } })`));
+  await page.locator('#wav').setInputFiles(file('a.wav', 'x')); await page.locator('#folder').dispatchEvent('input'); await page.waitForFunction(() => !document.getElementById('play').disabled);
+  await page.locator('#play').click(); await page.waitForTimeout(900);
   assert.ok(Number(/frame (\d+)/.exec(await page.locator('#display').textContent())?.[1]) > 3, await page.locator('#display').textContent());
 });
 test('Studio player: the same folder can be chosen again', { skip }, async t => {

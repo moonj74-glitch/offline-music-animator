@@ -418,8 +418,8 @@
     },
     {
       "path": "Moon Graphic Group Direction Studio - TEST/ui.js",
-      "bytes": 4570,
-      "sha256": "55e2a7e4cdf285939d4bc8c2c60f9c6daead18f96383e4eede8d91be939cd60f"
+      "bytes": 4577,
+      "sha256": "34660e5ae5d7ece4ea354a39ccd8292b5b7be24fdff92a2b2ec179f52c9e8408"
     },
     {
       "path": "Moon Graphic Group Motion Studio - TEST/bridge-after.js",
@@ -753,8 +753,8 @@
     },
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/ui.js",
-      "bytes": 7869,
-      "sha256": "fec88ee678e852f188d4e2f55f56e6357ff18da0adbfcd55cc98af01cceee189"
+      "bytes": 7906,
+      "sha256": "6f746bfd217dddf295ca9c141d0ebde4c601da06416b1d069796c1ecb6fd98d4"
     },
     {
       "path": "Moon Still Transition Review - TEST/index.html",
