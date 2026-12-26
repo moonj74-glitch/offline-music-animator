@@ -198,8 +198,8 @@
     },
     {
       "path": "Moon Foundry Music Motif Extension - TEST/foundry-ui.js",
-      "bytes": 13276,
-      "sha256": "ea921d2d3ba675c43373316404609eee261342f8dd959617de47feee1df1a3ed"
+      "bytes": 13312,
+      "sha256": "1da23204f3891e5efed35314d222f1150ad2e468884dde0a58380df602973b6b"
     },
     {
       "path": "Moon Foundry Music Motif Extension - TEST/index.html",
@@ -363,8 +363,8 @@
     },
     {
       "path": "Moon Graphic Foundry v2 - TEST/foundry-ui.js",
-      "bytes": 13048,
-      "sha256": "2c88924f90ea1a257376807bb5f2dd978ce0afb861c59eba7df9de2c7eb9e42d"
+      "bytes": 13084,
+      "sha256": "ed77116e535fa535674f64692c8d498efa45a671029f9f8c954d035381e92a3a"
     },
     {
       "path": "Moon Graphic Foundry v2 - TEST/index.html",
@@ -468,8 +468,8 @@
     },
     {
       "path": "Moon Graphic Look Continuity - TEST/ui.js",
-      "bytes": 7643,
-      "sha256": "ce180ef627038266063c5444c744badbd87c561174df42d6fca3e30761ab7586"
+      "bytes": 7680,
+      "sha256": "ef26667c5efe0e3b82ec7c9651428a7edba44a30b026230c82836b6489623218"
     },
     {
       "path": "Moon Graphic Look Templates - TEST/index.html",

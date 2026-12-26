@@ -40,6 +40,8 @@ for (const name of ['Moon Graphic Foundry v2', 'Moon Foundry Music Motif Extensi
   await id('count').evaluate(e => { e.value = ''; }); await id('generate').click();
   assert.match(await id('editorStatus').textContent(), /Blocked/); await id('hide').click();
   assert.match(await id('editorStatus').textContent(), /updated/, 'the picked layer is still picked after a refused Generate'); assert.ok(picked);
+  await id('seed').evaluate(e => { e.value = ''; }); await id('add').click(); assert.match(await id('editorStatus').textContent(), /Blocked/);
+  await id('hide').click(); assert.match(await id('editorStatus').textContent(), /updated/, 'and after a refused Add');
   await id('import').setInputFiles(file('bad.json', '{')); await page.waitForFunction(() => /rejected/.test(document.getElementById('exportStatus').textContent));
   assert.equal(await id('import').inputValue(), '', 'the same file can be chosen again');
 });
@@ -47,7 +49,7 @@ test('Look pages let the same template be chosen again', { skip }, async t => {
   const MOTION = await motion(t), a = await open(t, suite('Moon Graphic Look Templates')); await a.locator('#source').setInputFiles(MOTION); await a.waitForFunction(() => !document.getElementById('importTemplate').disabled);
   await a.locator('#importTemplate').setInputFiles(file('t.json', '{}')); await a.waitForFunction(() => /rejected/.test(document.getElementById('templateStatus').textContent)); assert.equal(await a.locator('#importTemplate').inputValue(), '');
   const b = await open(t, suite('Moon Graphic Look Continuity')); await b.locator('#source').setInputFiles(MOTION); await b.waitForFunction(() => !document.getElementById('template').disabled);
-  await b.locator('#template').setInputFiles(file('t2.json', '{}')); await b.waitForFunction(() => /rejected/.test(document.getElementById('templateInfo').textContent));
+  await b.locator('#template').setInputFiles(file('t2.json', '{}')); await b.waitForFunction(() => /rejected/.test(document.getElementById('templateInfo').textContent)); assert.equal(await b.locator('#template').inputValue(), '');
   await b.locator('#source').setInputFiles(file('copy.json', fs.readFileSync(MOTION, 'utf8'))); await b.waitForFunction(() => !document.getElementById('template').disabled); assert.equal(await b.locator('#template').inputValue(), '');
 });
 test('Written Rhythm keeps the written directions when a source is chosen', { skip }, async t => {
