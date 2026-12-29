@@ -118,6 +118,8 @@ test('pair-verify: genuine exports pass, forgeries fail (structure before any PN
   const pngReads = fnc => { const o = fs.readFileSync; let n = 0; fs.readFileSync = function (p, ...r) { if (/\.png$/i.test(String(p))) n++; return o.call(this, p, ...r); }; try { fnc(); } finally { fs.readFileSync = o; } return n; };
   const structural = { approved: m => { m.approved = true; }, traversal: m => { m.pairs[0].original.name = 'original/../x.png'; }, count: m => { m.range.count = 49; },
     diffPixels: m => { m.pairs[dynR.changedFrames[0]].diffPixels += 1; }, fps: m => { m.fps = 12; }, wav: m => { m.sources.wav.sha256 = 'f'.repeat(64); }, extraKey: m => { m.pairs[3].note = 'x'; } };
+  // The manifest may not tell another story than the row file beside it.
+  for (const [k, fn] of Object.entries({ 'row-control': m => { m.pairs[1].candidateControls[0] = .123; }, 'row-baseline': m => { m.pairs[1].baselineControls[1] = .456; } })) assert.throws(() => L.pairVerify({ folder: editManifest(k, fn) }), /sequence-rows.jsonl disagrees/, k);
   for (const [k, fn] of Object.entries(structural)) { const d = editManifest(k, fn); assert.equal(pngReads(() => assert.throws(() => L.pairVerify({ folder: d }))), 0, k); }
   const dup = copy('dupkey'); fs.writeFileSync(path.join(dup, MAN), fs.readFileSync(path.join(dup, MAN), 'utf8').replace('{', '{"kind":"x",'));
   assert.equal(pngReads(() => assert.throws(() => L.pairVerify({ folder: dup }), /duplicate/i)), 0);
