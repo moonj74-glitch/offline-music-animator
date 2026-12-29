@@ -162,9 +162,19 @@ function command(plan, output = plan.output) {
     filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0,settb=expr=1/(${rate}),setpts=N[v]`);
   }
   const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
-  filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
-  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', 'aac', '-movflags', '+faststart', output);
+  const samples = Math.round(duration*48000);
+  if (plan.preserve) filters.push(`[${plan.segments.length}:a:0]aresample=48000,apad=whole_len=${samples},atrim=end_sample=${samples},asetpts=N/SR/TB[a]`);
+  else filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
+  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', plan.preserve?'alac':'aac', '-movie_timescale','240000', '-movflags', '+faststart', output);
   return args;
+}
+function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
+  const probe=path.join(path.dirname(ffmpeg),process.platform==='win32'?'ffprobe.exe':'ffprobe');
+  const rate=fps===30000/1001?'30000/1001':String(fps);
+  const r=spawnSync(process.platform==='win32'?'py':'python3',
+    ['-B',path.join(__dirname,'movie_check.py'),file,probe,String(frames),rate,String(width),String(height),...(silent?['silent']:[])],
+    {encoding:'utf8',windowsHide:true});
+  if(r.error||r.status!==0)fail('Movie verification failed: '+(r.error?.message||r.stderr||r.signal));
 }
 function publish(tempFile, destination) {
   // COPYFILE_EXCL creates the destination only if it does not already exist.
@@ -203,7 +213,8 @@ function main(argv) {
     const result = spawnSync(ffmpeg, command(plan, tempFile), { stdio: 'inherit', windowsHide: true });
     if (result.error) fail(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
-    if (!fs.existsSync(tempFile) || !fs.statSync(tempFile).size) fail('FFmpeg did not produce a video');
+    if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
+    verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {
@@ -217,4 +228,4 @@ if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
 }
-module.exports = { validate, command, loadManifest, publish, main };
+module.exports = { validate, command, loadManifest, publish, main, verifyMovie };
