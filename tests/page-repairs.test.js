@@ -161,3 +161,33 @@ test('protected areas on a video scene are refused before rendering', () => {
   const code = 'import sys;sys.path.insert(0,sys.argv[1]);import scene_stage as s;s.approved=lambda *a,**k:a[0];s.check_clip_lengths=lambda p:None\nb=dict(width=64,height=64,fps=12,frames=12,audio="a",boundaries=[],scenes=[dict(id="one",video="v")])\ns.validate(b);b["scenes"][0]["protect"]=[[0,0,.5,.5]]\ntry:\n s.validate(b);print("accepted")\nexcept ValueError as e:print(e)';
   const r = spawnSync('py', ['-B', '-c', code, ROOT], { encoding: 'utf8', windowsHide: true }); assert.match(r.stdout, /still images only/, r.stdout + r.stderr);
 });
+test('Still Character Workshop: the pink marks are the exact pixels an outline takes, never go stale and never reach the export', { skip }, async t => {
+  const D = 'Moon Still Character Workshop v2', L = require(path.join(SUITE, D + ' - TEST', 'layer-partition')), tight = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'copper-finch-tight-outlines.json')));
+  // Keep what the page hands to its own partition call, so the marks can be checked against taken().
+  const page = await open(t, suite(D), swap('LayerPartition', 'v=>({partition:(s,w,h,r,...x)=>{const o=v.partition(s,w,h,r,...x);window.cut=[o,w,h,r];return o}})')), id = s => page.locator('#' + s), role = n => id('roles').locator('button', { hasText: new RegExp('^' + n) }).click();
+  const pink = c => id(c).evaluate(e => { const d = e.getContext('2d').getImageData(0, 0, 640, 360).data, o = []; for (let i = 0; i < d.length; i += 4) if (d[i] === 255 && d[i + 1] === 47 && d[i + 2] === 208) o.push(i / 4); return o; });
+  const save = async () => { await id('review').check(); const [d] = await Promise.all([page.waitForEvent('download'), id('export').click()]), to = path.join(tmp, 'still.json'); await d.saveAs(to); return fs.readFileSync(to, 'utf8'); };
+  const at = async ([x, y]) => { const [a, b] = await id('editor').evaluate((e, [x, y]) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + e.clientLeft + x * e.clientWidth / 640, r.top + e.clientTop + y * e.clientHeight / 360]; }, [x, y]); await page.mouse.click(Math.round(a), Math.round(b)); };
+  const ready = () => page.waitForFunction(() => !document.getElementById('build').disabled), said = () => id('takenStatus').textContent();
+  await id('demo').click(); await ready(); await id('ownership').selectOption('frontmost'); await role('armR'); await id('build').click();
+  assert.equal(await id('showTaken').isChecked(), false); assert.deepEqual([(await pink('editor')).length, (await pink('preview')).length, await said()], [0, 0, 'Off.']);
+  const plain = await save(); await id('showTaken').check();
+  const [marks, taken] = await page.evaluate(() => { const [o, w, h, r] = window.cut; return [Object.fromEntries(r.map(q => [q.name, LayerPartition.takenPixels(o, w, h, r, q.name).pixels])), LayerPartition.taken(o, w, h, r)]; });
+  assert.deepEqual(Object.fromEntries(Object.entries(marks).map(([n, p]) => [n, p.length]).filter(([, c]) => c)), taken); assert.equal(taken.armR, 725);
+  for (const n of ['head', 'body', 'foreL', 'armR']) { await role(n); assert.deepEqual(await pink('editor'), marks[n], n); }
+  await id('scrub').fill('24'); assert.match(await said(), /^armR takes 725 pixels .*\nPose 25: carried up to 51\.0 px away\. Farthest in pose 31/); const moved = await pink('preview'); assert.ok(moved.length > 300); // turned edges blend
+  const S = require(path.join(SUITE, D + ' - TEST', 'still-core')), m = S.world(S.build(S.demo(), JSON.parse(plain).settings).poses[24], S.demo()).armR, mean = a => a.reduce((s, q) => [s[0] + q[0] / a.length, s[1] + q[1] / a.length], [0, 0]);
+  const want = mean(marks.armR.map(q => [q % 640, q / 640 | 0]).map(([x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]])), got = mean(moved.map(q => [q % 640, q / 640 | 0])); assert.ok(Math.hypot(want[0] - got[0], want[1] - got[1]) < 2, 'the marks travel with the piece: ' + want + ' / ' + got);
+  assert.equal(await save(), plain, 'the export is the same with the marks showing');
+  const gone = async why => { assert.equal((await pink('editor')).length + (await pink('preview')).length, 0, why); assert.equal(await said(), 'Build to see the pixels.', why); };
+  for (const [why, act] of [['outline point', () => id('undo').click()], ['ownership', () => id('ownership').selectOption('nearest')], ['padding', () => id('padRadius').fill('3')], ['invalid padding', () => id('padRadius').fill('99')], ['underlap', () => id('underlap').check()], ['pivot', async () => { await id('pivot').check(); await at([358, 134]); }], ['mask', () => id('mask').click()], ['threshold', () => id('threshold').fill('40')], ['cleared outline', () => id('empty').click()], ['new picture', () => id('demo').click()]]) {
+    if (why !== 'outline point') { await id('demo').click(); await ready(); await id('ownership').selectOption('frontmost'); await role('armR'); await id('build').click(); assert.ok((await pink('editor')).length, 'marks before: ' + why); }
+    await act(); if (why === 'new picture') await ready(); await gone(why);
+    if (why === 'invalid padding' || why === 'cleared outline') { if (why === 'cleared outline') await id('build').click(); assert.match(await id(why === 'cleared outline' ? 'report' : 'editStatus').textContent(), /Blocked|must be an integer/); await gone(why + ', refused'); } }
+  await id('ownership').selectOption('frontmost'); await role('armR'); await id('build').click(); assert.doesNotMatch(await said(), /Build before this/, 'a new picture has no build before it'); await id('scrub').fill('24');
+  for (const [n, v] of Object.entries(tight)) { await role(n); await id('empty').click(); await id('contour').check(); for (const q of v.polygon) await at(q); if (v.pivot) { await id('pivot').check(); await at(v.pivot); } }
+  await role('armR'); await id('build').click(); assert.match(await said(), /^armR takes 7 pixels .*Build before this: 725\.\nPose 25:/); assert.match(await id('frame').textContent(), /^25 /); assert.equal((await pink('editor')).length, 7); assert.match(await id('report').textContent(), /\n0 of 30452 source pixels unassigned/);
+  const after = JSON.parse(await save()); for (const [n, v] of Object.entries(tight)) assert.deepEqual(after.regions[n].polygon, v.polygon, n);
+  assert.equal(after.sourceSHA256, JSON.parse(plain).sourceSHA256); assert.deepEqual(after.assets.still, JSON.parse(plain).assets.still);
+  assert.throws(() => L.takenPixels({ owner: [] }, 1, 1, [], 'armR'), /Unknown region/);
+});
