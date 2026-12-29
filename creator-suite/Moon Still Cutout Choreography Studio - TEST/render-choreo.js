@@ -3,7 +3,7 @@
 // Numbered PNG pictures of a folder made by prepare-choreo.js. No movie, no sound. The Seam Review page does the drawing, unchanged.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { pathToFileURL } = require('node:url');
 const S = require('../Moon Still Character Workshop v2 - TEST/still-core'), C = require('./choreo-core'), { prepare } = require('./prepare-choreo');
-const G = require('../../studio/lib/guard'), PNG = require('../../studio/lib/png'), Lg = require('../../depth-focus-export/frame-ledger'), { launch } = require('../../depth-focus-export/focus-sequence');
+const G = require('../../studio/lib/guard'), PNG = require('../../studio/lib/png'), Lg = require('../../depth-focus-export/frame-ledger'), { launch } = require('../../depth-focus-export/focus-sequence'), { stageVideo } = require('../../stage-video');
 const SUITE = path.join(__dirname, '..'), SEAM = 'Moon Still Choreography Seam Review - TEST';
 const CODE = ['Motion Studio - TEST/motion-core.js', 'Moon Still Character Workshop v2 - TEST/still-core.js', 'Moon Still Character Workshop v2 - TEST/layer-partition.js',
   ...['choreo-core.js', 'prepare-choreo.js', 'render-choreo.js'].map(n => path.basename(__dirname) + '/' + n), ...['index.html', 'seam-shared.js', 'seam-timeline.js', 'ui.js'].map(n => SEAM + '/' + n)];
@@ -58,16 +58,17 @@ async function render(from, to) {
     need(!errors.length && !l.blocked.length, 'The page reported an error or tried to go online: ' + errors[0]);
     need(check(at.src.path).receipt === input.receipt && JSON.stringify(code()) === JSON.stringify(used), 'The prepared folder or the code changed meanwhile');
     for (const s of seen.seams) if (s.worstUncovered.count) warnings.push(s.joint + ': up to ' + s.worstUncovered.count + ' uncovered joint samples (worst at frame ' + s.worstUncovered.frame + '), in ' + s.framesWithUncovered + ' of ' + count + ' frames. Look for a gap.');
-    fs.writeFileSync(path.join(dest, DONE), json({ schemaVersion: 1, kind: 'moon-still-choreography-picture-sequence-test', approved: false, requiresReview: true, complete: true, movie: false,
+    const manifest = json({ schemaVersion: 1, kind: 'moon-still-choreography-picture-sequence-test', approved: false, requiresReview: true, complete: true, movie: false,
       recipeSHA256: input.report.recipeSHA256, planSHA256: input.report.planSHA256, preparedReceiptSHA256: input.receipt, codeSHA256: used, directions: input.report.directions,
       width: S.W, height: S.H, clock: { fps, frames: count, seconds: count / fps, rule: 'picture i is shown from i / fps to (i + 1) / fps' },
-      distinctPictures: distinct, totalBytes: sealed.totalBytes, segments: done.segments, transitions: done.transitions, seams: { radius: RADIUS, note: 'Approximate counts, not proof of a visible gap', joints: seen.seams }, warnings, frames }), { flag: 'wx' });
-    fs.unlinkSync(mark);
+      distinctPictures: distinct, totalBytes: sealed.totalBytes, segments: done.segments, transitions: done.transitions, seams: { radius: RADIUS, note: 'Approximate counts, not proof of a visible gap', joints: seen.seams }, warnings, frames });
+    // Written aside first, then the mark goes, then the manifest appears in one step. If any of that fails, the mark is there and the manifest is not.
+    await stageVideo(path.join(dest, DONE), part => { fs.writeFileSync(part, manifest, { flag: 'wx' }); fs.unlinkSync(mark); });
     return { dest, count, fps, distinct, warnings };
   } catch (e) {
     try { fs.writeFileSync(mark, json({ complete: false, approved: false, planned: count, written: frames.length, error: e.message })); } catch {}
     throw e;
-  } finally { if (browser) await browser.close(); }
+  } finally { if (browser) await browser.close().catch(() => {}); } // too late to change the result
 }
 
 if (require.main === module) {

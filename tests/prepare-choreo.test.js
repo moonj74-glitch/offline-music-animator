@@ -117,5 +117,18 @@ test('a prepared folder becomes one picture a frame, each showing its own pose',
   fs.writeFileSync(at('full.js'),`const fs=require('fs'),w=fs.writeFileSync;fs.writeFileSync=(p,...a)=>{if(/frame-000005/.test(p))throw Error('disk full');return w(p,...a)};`);
   const full = run('-r',at('full.js'),draw,'prep','half'); assert.equal(full.status,1); assert.match(full.stderr,/NOT COMPLETE: disk full/);
   assert.deepEqual(fs.readdirSync(at('half')).sort(),['INCOMPLETE - NOT FOR USE.json','frames']); assert.equal(JSON.parse(fs.readFileSync(at('half/INCOMPLETE - NOT FOR USE.json'))).written,5);
+  // The finished list and the incomplete mark never stand together, whatever fails at the very end.
+  const MARK = 'INCOMPLETE - NOT FOR USE.json', LIST = 'Picture Sequence Manifest TEST.json'; fs.writeFileSync(at('short.json'),planFor(RECIPE,'wave for 0.5 seconds')); assert.equal(run(cli,'r.json','short.json','prep3').status,0);
+  const fault = (name,code) => { fs.writeFileSync(at(name+'.js'),`const fs=require('fs');${code}`); const q = run('-r',at(name+'.js'),draw,'prep3',name); return {...q,files:fs.readdirSync(at(name)).sort()}; };
+  for (const [name,code,left] of [
+    ['mark-stays',`const u=fs.unlinkSync;fs.unlinkSync=p=>{if(/INCOMPLETE/.test(p))throw Error('EPERM');return u(p)};`,[MARK,'frames']],
+    ['list-cut-short',`const w=fs.writeFileSync;fs.writeFileSync=(p,d,o)=>{if(/incomplete\\.mp4/.test(p)){w(p,d.slice(0,99),o);throw Error('cut short')}return w(p,d,o)};`,[MARK,'frames']],
+    ['name-taken',`const l=fs.linkSync;fs.linkSync=(a,b)=>{fs.writeFileSync(b,'someone else');return l(a,b)};`,[MARK,LIST,'frames']]]) {
+    const q = fault(name,code); assert.equal(q.status,1,name); assert.match(q.stderr,/NOT COMPLETE: /); assert.deepEqual(q.files,left,name); const k = JSON.parse(fs.readFileSync(at(name+'/'+MARK))); assert.equal(k.complete,false); assert.equal(k.written,12); assert.ok(k.error,name);
+  }
+  assert.equal(fs.readFileSync(at('name-taken/'+LIST),'utf8'),'someone else');
+  // Once the list is out, trouble while tidying up does not turn success into failure.
+  const late = fault('late',`const r=fs.rmSync;fs.rmSync=(p,o)=>{if(/animator-TEST/.test(p))throw Error('busy');return r(p,o)};const c=require(process.env.STUDIO_PLAYWRIGHT||'C:/Users/jason/Claude-Plugin-Test/node_modules/playwright').chromium,g=c.launch;c.launch=async(...a)=>{const b=await g.apply(c,a),x=b.close.bind(b);b.close=async()=>{await x();throw Error('close failed')};return b};`);
+  assert.equal(late.status,0,late.stderr); assert.match(late.stderr,/Check staging folder/); assert.ok(late.files.includes(LIST) && !late.files.includes(MARK)); assert.equal(JSON.parse(fs.readFileSync(at('late/'+LIST))).frames.length,12);
   fs.writeFileSync(at('long.json'),planFor(RECIPE,'walk for 8 seconds; run for 4 seconds')); assert.equal(run(cli,'r.json','long.json','prep2').status,0); no(['prep2','x'],/288 frames is over the limit of 240/);
 });
