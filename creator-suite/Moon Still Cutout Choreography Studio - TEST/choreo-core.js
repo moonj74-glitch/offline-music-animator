@@ -49,11 +49,11 @@ function compile(recipe,recipeSHA,plan){
  const program={version:1,fps:plan.fps,loop:false,blend:plan.blend,clips:plan.clips,overrides:[],art:M.defaultProgram().art};
  const r=M.build(program),regions=recipe.regions;
  for(const n of ids){const p=regions[n].pivot;r.rig.nodes[n].pivot=[p[0]/W,p[1]/H];}// artist pivots, exactly as StillRig.build does
- // Conservative per-layer extent: artist contour vertices, plus a circle (pad radius + 1px antialias) about the pivot for joint-copy pixels.
- const pad=recipe.partition.padRadii,perFrame=[],outside=[];let worst=Infinity,worstFrame=0;
+ // Conservative per-layer extent: artist contour vertices (+1px antialias, +1px if tucked under), plus a circle (pad radius + 1px antialias) about the pivot for joint-copy pixels.
+ const pad=recipe.partition.padRadii,rim=1+(recipe.partition.underlap||0),perFrame=[],outside=[];let worst=Infinity,worstFrame=0;
  r.poses.forEach((pose,f)=>{const m=S.world(pose,regions);let lo=[Infinity,Infinity],hi=[-Infinity,-Infinity];
   const add=(x,y,e)=>{lo=[Math.min(lo[0],x-e),Math.min(lo[1],y-e)];hi=[Math.max(hi[0],x+e),Math.max(hi[1],y+e)]};
-  for(const n of ids){for(const v of regions[n].polygon)add(...M.transform(m[n],...v),1);if(pad[n])add(...M.transform(m[n],...regions[n].pivot),pad[n]+1);}
+  for(const n of ids){for(const v of regions[n].polygon)add(...M.transform(m[n],...v),rim);if(pad[n])add(...M.transform(m[n],...regions[n].pivot),pad[n]+1);}
   const margin=Math.min(lo[0],lo[1],W-hi[0],H-hi[1]);perFrame.push(margin);if(margin<0)outside.push(f);if(margin<worst){worst=margin;worstFrame=f;}});
  const cap=Math.round(plan.blend*plan.fps),transitions=r.segments.slice(1).map((s,i)=>({from:r.segments[i].action,to:s.action,frame:s.start,blendFrames:Math.min(cap,s.end-s.start-1)}));
  const warnings=r.warnings.filter(w=>!w.includes('stage edge'));// MotionCore's edge check uses its sample bounds; replaced by artist-contour bounds below

@@ -11,7 +11,7 @@ function verify(recipe,rh,plan,ph){
 }
 function candidateEnvelope(v,windows){need(verified.has(v),'Verify exact inputs first');return {schemaVersion:1,kind:KIND,approved:false,source:{recipeSHA256:v.recipeSHA256,originalPlanSHA256:v.originalPlanSHA256,stillSHA256:v.stillSHA256},fps:v.original.fps,frames:v.original.frames,windows};}
 function poseMargin(recipe,p){const world=S.world(p,recipe.regions);let margin=Infinity;const add=(x,y,e)=>{need(Number.isFinite(x)&&Number.isFinite(y),'Invalid rig projection');margin=Math.min(margin,x-e,y-e,S.W-x-e,S.H-y-e)};
- for(const n of S.ids){const r=recipe.regions[n];for(const p of r.polygon)add(...M.transform(world[n],...p),1);const rad=recipe.partition.padRadii[n];if(rad)add(...M.transform(world[n],...r.pivot),rad+1);}return margin;}
+ for(const n of S.ids){const r=recipe.regions[n];for(const p of r.polygon)add(...M.transform(world[n],...p),1+(recipe.partition.underlap||0));const rad=recipe.partition.padRadii[n];if(rad)add(...M.transform(world[n],...r.pivot),rad+1);}return margin;}
 function evaluate(v,plan){
  need(verified.has(v),'Verify exact inputs first');
  need(exact(plan,['schemaVersion','kind','approved','source','fps','frames','windows'])&&plan.schemaVersion===1&&plan.kind===KIND&&plan.approved===false,'Expected separate unapproved window plan');

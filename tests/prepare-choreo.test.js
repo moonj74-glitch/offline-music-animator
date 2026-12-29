@@ -90,6 +90,34 @@ test('the command writes one finished folder, replaces nothing and cannot pass f
 
 const draw = path.join(path.dirname(cli),'render-choreo.js'), edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const noPage = skip || !fs.existsSync(edge) && 'needs Microsoft Edge' || !fs.existsSync(process.env.STUDIO_PLAYWRIGHT || 'C:/Users/jason/Claude-Plugin-Test/node_modules/playwright') && 'needs Playwright';
+// Two pieces with a soft outer edge and see-through pixels right on their shared edge.
+test('tucking under copies only solid pixels a higher piece hides, and the still stays exact', () => {
+  const w = 40, h = 30, source = new Uint8ClampedArray(w*h*4), alpha = (x,y) => x < 2 || x > 37 || y < 2 || y > 27 ? 0 : x === 2 || x === 37 || y === 2 || y === 27 ? 90 : x === 20 && y > 9 && y < 14 ? 128 : 255;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) source.set([x*6,y*8,40,alpha(x,y)],(y*w+x)*4);
+  const role = (name,parent,x0,x1,padRadius) => ({name,parent,pivot:[20,15],padRadius,coverage:Uint8ClampedArray.from({length:w*h},(_,p) => p%w >= x0 && p%w < x1 ? 255 : 0)});
+  const roles = (pad = 0) => [role('low','high',0,20,pad),role('high',null,20,40,0)], cut = (u,pad) => L.partition(source,w,h,roles(pad),'frontmost',u), off = cut(0), on = cut(1);
+  assert.deepEqual(off,L.partition(source,w,h,roles(),'frontmost'),'off is what it always was'); assert.ok(!('underPixels' in off.report));
+  assert.deepEqual(on.report.underByRole,{low:20,high:0}); assert.equal(on.report.underPixels,20); assert.equal(on.report.distinctUnder,20); // rows 3-26 are solid, less the four see-through ones
+  assert.deepEqual(on.layers.high,off.layers.high); assert.equal(on.report.restMismatches,0); assert.equal(on.report.alphaOutsideSource,0);
+  for (let p = 0; p < w*h; p++) { const a = on.layers.low[p*4+3], b = off.layers.low[p*4+3], x = p%w, y = p/w|0; if (a === b) continue; assert.equal(x,20); assert.ok(y > 2 && y < 27 && (y < 10 || y > 13)); assert.deepEqual([...on.layers.low.slice(p*4,p*4+4)],[...source.slice(p*4,p*4+4)]); assert.equal(on.layers.high[p*4+3],255); }
+  const both = cut(1,6), n = both.layers.low.filter((v,i) => i%4 === 3 && v).length; assert.ok(both.report.padPixels > 0); assert.equal(n,both.report.primaryByRole.low+both.report.padByRole.low+both.report.underByRole.low,'no pixel is counted twice');
+  assert.throws(() => cut(2),/Underlap must be 0 or 1/);
+  const tall = 1000, wide = new Uint8ClampedArray(40*tall*4).fill(255), comb = odd => ({name:odd ? 'b' : 'a',parent:null,pivot:[1,1],padRadius:0,coverage:Uint8ClampedArray.from({length:40*tall},(_,p) => (p%40)%2 === odd ? 255 : 0)});
+  assert.throws(() => L.partition(wide,40,tall,[comb(0),comb(1)],'frontmost',1),/more than 4096 underlap pixels/);
+  assert.deepEqual(L.taken(off,w,h,roles()),{}); const wideHigh = roles(); wideHigh[0].parent = null; wideHigh[1].parent = 'low'; wideHigh[1].coverage = wideHigh[1].coverage.map((_,p) => p%w >= 8 ? 255 : 0); assert.ok(L.taken(L.partition(source,w,h,wideHigh,'frontmost'),w,h,wideHigh).high > 0,'an outline that takes the neighbor is named');
+});
+
+test('a tucked recipe prepares on the same clock and poses; a wrong one is refused', () => {
+  const r = copy(RECIPE), source = new Uint8ClampedArray(W*H*4), roles = S.order.map(name => { const coverage = new Uint8ClampedArray(W*H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(r.regions[name].polygon,x+.5,y+.5)) { const i = y*W+x; coverage[i] = 255; source.set([x&255,y&255,90,255],i*4); } return {name,parent:S.nodes[name].parent||null,pivot:r.regions[name].pivot,coverage,padRadius:name === 'armL' ? 8 : 0}; });
+  const cut = L.partition(source,W,H,roles,'nearest',1); S.order.forEach(n => { r.assets[n] = rgbaPng(cut.layers[n]).toString('base64'); }); r.partition.underlap = 1; r.report = cut.report; assert.ok(cut.report.underPixels > 100);
+  const old = prepare(...both()), now = prepare(bytes(r),planFor(r)), rig = f => JSON.parse(f.files['scene-project.json']).scenes[0].rig;
+  assert.deepEqual(rig(now),rig(old)); assert.deepEqual(now.report.clock,old.report.clock); assert.deepEqual(now.files['still.png'],old.files['still.png']);
+  const bad = (change,why) => { const q = copy(r); change(q); assert.throws(() => prepare(bytes(q),planFor(q)),why); };
+  for (const change of [q => { q.partition.underlap = 0; },q => { q.partition.underlap = 2; },q => { delete q.partition.underlap; },q => { delete q.report.underByRole; },q => { q.report.underByRole.body++; },q => { q.report.underByRole.foreR++; q.report.underPixels++; }]) bad(change,/partition|padding|underlap/i);
+  const q = copy(r); q.report.underByRole.body++; q.report.underPixels++; assert.throws(() => prepare(bytes(q),planFor(q)),/body: the piece has .* visible pixels, but the recipe reports/);
+  const plain = copy(RECIPE); plain.report.underPixels = 0; assert.throws(() => prepare(bytes(plain),planFor(RECIPE)),/partition report/);
+});
+
 test('a prepared folder becomes one picture a frame, each showing its own pose',{skip:noPage},t => {
   const dir = fs.mkdtempSync(path.join(root,'prepare-test-')); t.after(() => fs.rmSync(dir,{recursive:true,force:true,maxRetries:5}));
   const at = n => path.join(dir,n), run = (...a) => spawnSync(process.execPath,a,{windowsHide:true,encoding:'utf8',cwd:dir,timeout:120000}), [r,p] = both();

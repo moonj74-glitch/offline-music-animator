@@ -23,7 +23,7 @@ function prepare(recipeBytes, planBytes) {
   need(distinct > 1, 'No joint moves in this plan, so there is no choreography to prepare. Raise the energy or choose another action.');
   const files = { 'recipe.json': recipeBytes, 'plan.json': planBytes, 'plate.png': picture(recipe.assets, 'plate').bytes, 'still.png': picture(recipe.assets, 'still').bytes };
   const layers = S.order.map((name, i) => {
-    const { bytes, rgba } = picture(recipe.assets, name, true), want = recipe.report.primaryByRole[name] + recipe.report.padByRole[name];
+    const { bytes, rgba } = picture(recipe.assets, name, true), want = recipe.report.primaryByRole[name] + recipe.report.padByRole[name] + (recipe.partition.underlap ? recipe.report.underByRole[name] : 0);
     let pixels = 0; for (let a = 3; a < rgba.length; a += 4) if (rgba[a]) pixels++;
     need(pixels > 0 && pixels === want, name + ': the piece has ' + pixels + ' visible pixels, but the recipe reports ' + want);
     const file = 'layer-' + String(i + 1).padStart(2, '0') + '-' + name + '.png'; files[file] = bytes;
