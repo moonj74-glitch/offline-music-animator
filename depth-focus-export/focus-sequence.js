@@ -34,7 +34,7 @@ function paths(src,cam,foc,out){
 }
 function pins(){
  const mp=path.join(CREATOR,'release-manifest.json');need(fs.realpathSync.native(mp).toLowerCase()===mp.toLowerCase(),'Redirected creator manifest');
- const raw=fs.readFileSync(mp);need(sha(raw)==='8d649e3a3c4f13e2221151c548947f7f02a687ee4dbf1546a533d64080d68444','Creator suite revision differs; use its matching installed version');
+ const raw=fs.readFileSync(mp);need(sha(raw)==='d87a57c28e41d2f8b1ba202e8ff112a090e1c47fdbddfc6afb8b76c0eb3b5e02','Creator suite revision differs; use its matching installed version');
  const m=JSON.parse(raw),result={creatorManifest:sha(raw)};
  for(const item of m.files){need(typeof item.path==='string'&&item.path.split('/').every(x=>/^[A-Za-z0-9_(). -]+$/.test(x)&&x!=='.'&&x!=='..'&&!x.endsWith('.')&&!x.endsWith(' ')),'Unsafe package member');const f=path.join(CREATOR,...item.path.split('/'));need(fs.realpathSync.native(f).toLowerCase()===f.toLowerCase()&&!fs.lstatSync(f).isSymbolicLink(),'Redirected package member');const bytes=fs.readFileSync(f);need(bytes.length===item.bytes&&sha(bytes)===item.sha256,'Creator dependency changed: '+item.path);result[item.path]=item.sha256;}
  return result;

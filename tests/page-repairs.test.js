@@ -191,3 +191,53 @@ test('Still Character Workshop: the pink marks are the exact pixels an outline t
   assert.equal(after.sourceSHA256, JSON.parse(plain).sourceSHA256); assert.deepEqual(after.assets.still, JSON.parse(plain).assets.still);
   assert.throws(() => L.takenPixels({ owner: [] }, 1, 1, [], 'armR'), /Unknown region/);
 });
+test('Still Character Workshop: one outline point moves by mouse, touch or number, and nothing else does', { skip }, async t => {
+  const page = await open(t, suite('Moon Still Character Workshop v2')), id = s => page.locator('#' + s), role = n => id('roles').locator('button', { hasText: new RegExp('^' + n) }).click(), ready = () => page.waitForFunction(() => !document.getElementById('build').disabled);
+  const S = require(path.join(SUITE, 'Moon Still Character Workshop v2 - TEST', 'still-core')), demo = S.demo();
+  const css = ([x, y]) => id('editor').evaluate((e, [x, y]) => { const r = e.getBoundingClientRect(); return [r.left + e.clientLeft + x * e.clientWidth / 640, r.top + e.clientTop + y * e.clientHeight / 360].map(Math.round); }, [x, y]);
+  const drag = async (a, b, end = () => page.mouse.up()) => { await id('editor').scrollIntoViewIfNeeded(); await page.mouse.move(...await css(a)); await page.mouse.down(); await page.mouse.move(...await css([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])); await page.mouse.move(...await css(b)); await end(); };
+  const point = async () => [await id('pointNo').inputValue(), await id('pointX').inputValue(), await id('pointY').inputValue()].map(Number), says = () => id('editStatus').textContent();
+  const save = async () => { await id('build').click(); await id('review').check(); const [d] = await Promise.all([page.waitForEvent('download'), id('export').click()]), to = path.join(tmp, 'edit.json'); await d.saveAs(to); return fs.readFileSync(to, 'utf8'); };
+  const built = async why => assert.deepEqual([await id('scrub').isEnabled(), await id('review').isEnabled()], [true, true], why), stale = async why => assert.deepEqual([await id('scrub').isDisabled(), await id('review').isDisabled(), await id('export').isDisabled(), await id('takenStatus').textContent()], [true, true, true, 'Build to see the pixels.'], why);
+  await id('editor').evaluate(e => { e.style.width = '642px'; e.style.height = '362px'; }); // one screen pixel a picture pixel
+  await id('demo').click(); await ready(); await id('ownership').selectOption('frontmost'); await role('armR'); await id('showTaken').check(); const plain = await save(); await id('scrub').fill('24'); await id('move').check();
+  assert.deepEqual(await point(), [0, 0, 0]); assert.equal(await id('undoMove').isDisabled(), true);
+  // Picking a point, or missing every point, is not an edit.
+  await drag([340, 120], [340, 120]); assert.deepEqual(await point(), [1, 340, 120]); await built('picked'); await drag([300, 300], [310, 310]); assert.deepEqual(await point(), [0, 0, 0]); await built('missed');
+  await drag([410, 165], [420, 165]); assert.deepEqual(await point(), [0, 0, 0], 'a corner of another outline is out of reach'); await built('other outline');
+  // Interrupted drags leave everything as it was.
+  const letGo = async () => { await page.mouse.up(); };
+  for (const [why, stop] of [['Escape', () => page.keyboard.press('Escape')], ['cancelled pointer', () => id('editor').evaluate(e => e.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1 })))], ['window left', () => page.evaluate(() => window.dispatchEvent(new Event('blur')))], ['other tool', () => page.evaluate(() => { const p = document.getElementById('contour'); p.click(); document.getElementById('move').click(); })]]) {
+    await drag([340, 120], [360, 150], async () => { assert.deepEqual(await point(), [1, 360, 150], 'live numbers'); await stop(); assert.deepEqual(await point(), [1, 340, 120], why); await letGo(); }); await built(why); assert.equal(await id('undoMove').isDisabled(), true, why); }
+  await drag([340, 120], [360, 150], async () => { await page.evaluate(() => [...document.querySelectorAll('#roles button')].find(b => /^foreR/.test(b.textContent)).click()); await letGo(); }); await built('other piece'); await role('armR');
+  await drag([340, 120], [360, 150], async () => { await page.evaluate(() => document.getElementById('demo').click()); await ready(); await letGo(); }); assert.equal(await id('undoMove').isDisabled(), true, 'new picture'); await role('armR'); await id('ownership').selectOption('frontmost'); assert.equal(await save(), plain, 'not one interrupted drag changed the export'); await id('scrub').fill('24');
+  // Refused: flat, crossing itself, or not a place on the stage.
+  await drag([405, 190], [330, 130]); assert.match(await says(), /cross itself.*stays at 405, 190/); await built('crossing'); await id('pointNo').fill('2'); await id('pointNo').blur(); assert.deepEqual(await point(), [2, 403, 120]);
+  for (const v of ['640', '-1', '3.5', '']) { await id('pointX').fill(v); await id('pointX').blur(); assert.match(await says(), /whole number 0–639/, v); assert.deepEqual(await point(), [2, 403, 120]); await built('X ' + v); }
+  // Past the edge the point stops at the edge. One undo puts exactly it back.
+  await drag([403, 120], [700, -40]); assert.deepEqual(await point(), [2, 639, 0]); await stale('moved'); await id('undoMove').click(); assert.deepEqual(await point(), [2, 403, 120]); assert.equal(await id('undoMove').isDisabled(), true); assert.equal(await save(), plain, 'undone: the same export');
+  // Keyboard only: each arrow press is one step and one undo.
+  await id('pointNo').focus(); await page.keyboard.press('ArrowUp'); await page.keyboard.press('Tab'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown'); assert.deepEqual(await point(), [3, 407, 189]); await stale('nudged');
+  for (const want of [[3, 407, 190], [3, 406, 190], [3, 405, 190]]) { await id('undoMove').click(); assert.deepEqual(await point(), want); }
+  // The correction itself: only the right arm, one corner at a time, and the build opens at the same pose.
+  await save(); await id('scrub').fill('24'); await drag([340, 120], [367, 124]); await drag([340, 145], [367, 170]); const [one, was] = [JSON.parse(await save()), JSON.parse(plain)];
+  assert.match(await id('takenStatus').textContent(), /^armR takes (\d+) .*Build before this: 725\.\nPose 25:/); assert.ok(Number((await id('takenStatus').textContent()).match(/takes (\d+)/)[1]) < 200);
+  assert.deepEqual(one.regions, { ...demo, armR: { ...demo.armR, polygon: [[367, 124], [403, 120], [405, 190], [366, 194], [367, 170]] } }); assert.deepEqual([one.sourceSHA256, one.assets.still, Object.keys(one)], [was.sourceSHA256, was.assets.still, Object.keys(was)]);
+  // Undo outlives a change of piece; adding or removing a point ends it, since the numbers no longer match.
+  await role('head'); await id('undoMove').click(); assert.match(await says(), /^armR • 5/); assert.deepEqual(await point(), [5, 340, 145]); await id('undo').click(); assert.equal(await id('undoMove').isDisabled(), true); assert.match(await says(), /^armR • 4/);
+  // The other two tools still do what they did, and only that.
+  await id('contour').check(); await page.mouse.click(...await css([340, 145])); assert.match(await says(), /5 contour points • pivot 358, 134/); await id('pivot').check(); await page.mouse.click(...await css([360, 136])); assert.match(await says(), /5 contour points • pivot 360, 136/);
+  await id('empty').click(); assert.equal(await id('pointNo').isDisabled(), true); await id('move').check(); await drag([340, 145], [350, 150]); assert.match(await says(), /^armR • 0/);
+  await id('contour').check(); for (const q of [[300, 100], [400, 100], [350, 160]]) await page.mouse.click(...await css(q)); await id('move').check(); await drag([350, 160], [350, 100]); assert.match(await says(), /flatten.*stays at 350, 160/);
+});
+test('Still Character Workshop: a finger moves a point, and scrolls everywhere else', { skip }, async t => {
+  const ctx = await browser.newContext({ viewport: { width: 700, height: 500 }, hasTouch: true, isMobile: true }), page = await ctx.newPage(); t.after(() => ctx.close());
+  await page.goto(pathToFileURL(path.join(ROOT, suite('Moon Still Character Workshop v2'))).href); const id = s => page.locator('#' + s), cdp = await ctx.newCDPSession(page);
+  await id('demo').tap(); await page.waitForFunction(() => !document.getElementById('build').disabled); await id('roles').locator('button', { hasText: /^shinR/ }).tap(); await id('move').check(); await id('editor').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  const css = q => id('editor').evaluate((e, [x, y]) => { const r = e.getBoundingClientRect(); return { x: r.left + e.clientLeft + x * e.clientWidth / 640, y: r.top + e.clientTop + y * e.clientHeight / 360 }; }, q), top = () => page.evaluate(() => scrollY);
+  const swipe = async (a, dx, dy, end = 'touchEnd') => { const p = await css(a); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] }); for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: p.x + dx * i / 8, y: p.y + dy * i / 8 }] }); await cdp.send('Input.dispatchTouchEvent', { type: end, touchPoints: [] }); await page.waitForTimeout(400); };
+  const s = await id('editor').evaluate(e => e.clientHeight / 360); let y = await top();
+  await swipe([376, 247], 0, -40 * s); assert.equal(await id('pointY').inputValue(), '207'); assert.equal(await top(), y, 'the page holds still under a point');
+  await swipe([376, 207], 0, 30 * s, 'touchCancel'); assert.equal(await id('pointY').inputValue(), '207', 'an interrupted finger'); y = await top();
+  await swipe([150, 200], 0, -80); assert.ok(await top() > y + 30, 'beside the points the page scrolls'); assert.match(await id('editStatus').textContent(), /^shinR • 4/);
+});

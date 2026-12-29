@@ -708,8 +708,8 @@
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/index.html",
-      "bytes": 7317,
-      "sha256": "ae68b7e6eaa4494bffff18d10f08c6a94f9b43d60d3a5c30966a5187cec6acc0"
+      "bytes": 7689,
+      "sha256": "1a4bca4fcb20643d0627f5ace03149ad79b94ba996c1504ef66f2266158de8fd"
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/layer-partition.js",
@@ -718,8 +718,8 @@
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/README.md",
-      "bytes": 4751,
-      "sha256": "f5344b541362de3827063785aa2cfd09b750f639a563ee89d9240d344e273352"
+      "bytes": 5390,
+      "sha256": "26533b530b87a0f44317277db773a208aab9f21fc1523964d2224cbdc7cab945"
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/still-core.js",
@@ -733,8 +733,8 @@
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/still-ui.js",
-      "bytes": 13688,
-      "sha256": "c2c9631902d1e47a73ffba056cc0c5152394252051f6e9577c663c8319f0b774"
+      "bytes": 17224,
+      "sha256": "5a049f6fbe26fa5b1e97dc2366c50c8957cd22c06e737f21c1e3cf2c54616833"
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/synthetic-data.js",
