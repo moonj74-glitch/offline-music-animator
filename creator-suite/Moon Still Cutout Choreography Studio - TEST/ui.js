@@ -3,8 +3,9 @@ let recipe=null,recipeSHA='',layers=null,clips=[],compiled=null,plan=null,playin
 const status=(id,t,bad=false)=>{$(id).textContent=t;$(id).className='status'+(bad?' bad':'')};
 const hex=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 $('actions').textContent=Object.keys(M.actions).join(', ');
-let revision=0;
-function dirty(){revision++;compiled=plan=null;playing=false;$('reviewed').checked=false;$('reviewed').disabled=$('export').disabled=$('play').disabled=$('scrub').disabled=true;status('planStatus','Plan changed — build and review again.');}
+let revision=0,playId=0,raf=null;
+function stop(){playing=false;playId++;if(raf!==null&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=null;}
+function dirty(){revision++;compiled=plan=null;stop();$('reviewed').checked=false;$('reviewed').disabled=$('export').disabled=$('play').disabled=$('scrub').disabled=true;status('planStatus','Plan changed — build and review again.');}
 // Same layer order and per-layer world transform as the v2 workshop preview (plate, then StillRig order).
 function paint(g,pose){g.resetTransform();g.drawImage(layers.plate,0,0);const w=S.world(pose,recipe.regions);for(const n of S.order){g.setTransform(...w[n]);g.drawImage(layers[n],0,0);}g.resetTransform();}
 const rest=()=>({x:0,y:0,...Object.fromEntries(S.ids.map(n=>[n,0]))});
@@ -30,8 +31,10 @@ $('build').onclick=()=>{dirty();try{if(typed)throw Error('The written directions
  catch(x){status('planStatus','Not built: '+x.message,true);}};
 function show(f){paint($('after').getContext('2d'),compiled.poses[f]);const s=compiled.segments.find(s=>f>=s.start&&f<s.end);$('frame').textContent=(f+1)+' / '+compiled.frames+' · '+s.action;$('afterCap').textContent='After: frame '+f+' ('+s.action+')';}
 $('scrub').oninput=e=>{if(compiled){begin=performance.now();from=+e.target.value;show(from);}};
-$('play').onclick=()=>{playing=!playing;begin=performance.now();from=+$('scrub').value;if(playing)requestAnimationFrame(tick)};
-function tick(now){if(!playing||!compiled)return;const f=(from+Math.floor(Math.max(0,now-begin)*compiled.fps/1000))%compiled.frames;if(f!==+$('scrub').value){$('scrub').value=f;show(f);}requestAnimationFrame(tick);}
+$('play').onclick=()=>{if(playing){stop();return;}if(!compiled)return;
+ playing=true;begin=performance.now();from=+$('scrub').value;const id=++playId;
+ raf=requestAnimationFrame(now=>tick(now,id));};
+function tick(now,id){if(id!==playId||!playing||!compiled)return;const f=(from+Math.floor(Math.max(0,now-begin)*compiled.fps/1000))%compiled.frames;if(f!==+$('scrub').value){$('scrub').value=f;show(f);}raf=requestAnimationFrame(t=>tick(t,id));}
 $('reviewed').onchange=e=>{$('export').disabled=!(e.target.checked&&plan)};
 $('export').onclick=async()=>{if(!plan||!$('reviewed').checked)return;const text=JSON.stringify(plan,null,2)+'\n',bytes=new TextEncoder().encode(text),a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([bytes],{type:'application/json'})),download:'Choreography Plan TEST.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);status('exportStatus','Downloaded plan SHA-256 '+await hex(bytes)+' (unapproved TEST).');};
 })();
