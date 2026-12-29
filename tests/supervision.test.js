@@ -40,7 +40,7 @@ for(const mode of ['wrapper','supervisor','temperature','timeout','orphan','stal
     const code=tree.replace('ROOT_SLEEP',mode==='orphan'?'0.4':'40');
     const c=config(d,code);
     const ready=path.join(d,'ready');
-    let done, wrapper;
+    let done, wrapper, hot=false; // hot: the alarm waits until every process was seen alive
     if(mode==='wrapper'||mode==='supervisor'){
       wrapper=spawn(process.execPath,['-e',
         "require('./supervise').supervise({...JSON.parse(process.argv[1]),env:require('./gpu-face').safeEnv(),checkTemperature(){}}).catch(()=>process.exitCode=1)",
@@ -52,12 +52,13 @@ for(const mode of ['wrapper','supervisor','temperature','timeout','orphan','stal
       // The test still requires every PID alive before the timeout and dead after.
       if(mode==='timeout')c.timeout=8000;
       if(mode==='stalled'){ c.interval=30000; c.timeout=25000; }
-      if(mode==='temperature')c.checkTemperature=()=>{if(fs.existsSync(ready))throw Error('synthetic thermal stop');};
+      if(mode==='temperature')c.checkTemperature=()=>{if(hot)throw Error('synthetic thermal stop');};
       done=assert.rejects(supervise(c),mode==='temperature'?/thermal stop/:mode==='timeout'?/time limit/:mode==='stalled'?/stopped: 1/:/stopped/);
     }
     await until(()=>fs.existsSync(ready));
     const [owner,root,child,grandchild]=fs.readFileSync(ready,'utf8').trim().split(' ').map(Number);
     assert.ok([owner,root,child,grandchild].every(pid=>Number.isInteger(pid)&&pid>1&&alive(pid)));
+    hot=true;
     if(mode==='wrapper'){
       await assert.rejects(supervise(config(d,'pass','collision')));
       wrapper.kill();
