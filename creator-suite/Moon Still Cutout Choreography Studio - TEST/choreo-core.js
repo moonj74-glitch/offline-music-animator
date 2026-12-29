@@ -58,7 +58,7 @@ function compile(recipe,recipeSHA,plan){
  const cap=Math.round(plan.blend*plan.fps),transitions=r.segments.slice(1).map((s,i)=>({from:r.segments[i].action,to:s.action,frame:s.start,blendFrames:Math.min(cap,s.end-s.start-1)}));
  const warnings=r.warnings.filter(w=>!w.includes('stage edge'));// MotionCore's edge check uses its sample bounds; replaced by artist-contour bounds below
  if(outside.length)warnings.push(outside.length+' frames place artwork beyond the stage (first frame '+outside[0]+', worst margin '+worst.toFixed(2)+'px). Reduce travel/energy.');
- if(recipe.report.uncovered)warnings.push(recipe.report.uncovered+' foreground pixels in the recipe belong to no region and will not move.');
+ if(recipe.report.uncovered)warnings.push(recipe.report.uncovered+' foreground pixels in the recipe belong to no region and are omitted from cut-out layers.');
  warnings.push('Flat cutout motion only: pieces rotate about artist pivots; overlaps or gaps at joints must be reviewed visually.');
  return {frames:r.frames,fps:r.fps,poses:r.poses,segments:r.segments,transitions,clamps:r.clamps,rig:r.rig,bounds:{worstMargin:+worst.toFixed(4),worstFrame,framesOutside:outside,perFrame},warnings};}
 
