@@ -60,13 +60,15 @@ function point(value, where) {
   return { x: number(value.x, `${where}.x`, 0, 1), y: number(value.y, `${where}.y`, 0, 1) };
 }
 function validate(manifest, manifestPath) {
-  object(manifest, 'manifest', ['width', 'height', 'fps', 'audio', 'output', 'segments', 'encoder'], ['width', 'height', 'fps', 'audio', 'output', 'segments']);
+  object(manifest, 'manifest', ['width', 'height', 'fps', 'audio', 'output', 'segments', 'encoder', 'timing'], ['width', 'height', 'fps', 'audio', 'output', 'segments']);
   const encoder = Object.hasOwn(manifest, 'encoder') ? manifest.encoder : 'libx264';
   if (!['libx264', 'h264_nvenc'].includes(encoder)) fail('encoder must be libx264 or h264_nvenc');
   const width = number(manifest.width, 'width', 16, 3840, true);
   const height = number(manifest.height, 'height', 16, 2160, true);
   if (width % 2 || height % 2) fail('width and height must be even');
-  const fps = number(manifest.fps, 'fps', 1, 60, true);
+  if ('timing' in manifest && manifest.timing !== 'preserve') fail('Use timing: preserve');
+  const preserve = manifest.timing === 'preserve';
+  const fps = [29.97,'30000/1001'].includes(manifest.fps) ? 30000/1001 : number(manifest.fps, 'fps', 1, 60, true);
   const base = path.dirname(manifestPath);
   const audio = localPath(manifest.audio, base, 'audio', true, AUDIO_TYPES);
   const output = localPath(manifest.output, base, 'output', false, new Set(['.mp4']));
@@ -105,15 +107,16 @@ function validate(manifest, manifestPath) {
     return { ...(isImage ? { image: media } : { video: media, end: s.end }), frames, ease, transitionFrames: transitionFramesSeg, zoom: { from: number(s.zoom.from, `${at}.zoom.from`, 1, 3), to: number(s.zoom.to, `${at}.zoom.to`, 1, 3) }, pan: { from: point(s.pan.from, `${at}.pan.from`), to: point(s.pan.to, `${at}.pan.to`) } };
   });
   if (totalFrames / fps > 7200) fail('Total duration must not exceed two hours');
-  const outputFrames = totalFrames - transitionFrames;
+  const outputFrames = preserve ? totalFrames : totalFrames - transitionFrames;
   if (outputFrames < 1) fail('Transitions consume the whole timeline');
-  return { width, height, fps, audio, output, segments, totalFrames, outputFrames, encoder };
+  return { width, height, fps, audio, output, segments, totalFrames, outputFrames, encoder, preserve };
 }
 function command(plan, output = plan.output) {
+  const rate = plan.fps===30000/1001 ? '30000/1001' : String(plan.fps);
   const args = ['-hide_banner', '-loglevel', 'error', '-nostdin', '-n', '-filter_complex_threads', '1'];
   for (const s of plan.segments) {
     args.push('-protocol_whitelist', 'file,pipe');
-    if (s.image) args.push('-loop', '1', '-framerate', String(plan.fps), '-i', s.image);
+    if (s.image) args.push('-loop', '1', '-framerate', rate, '-i', s.image);
     else {
       if (s.end === 'loop') args.push('-stream_loop', '-1');
       args.push('-i', s.video);
@@ -129,7 +132,7 @@ function command(plan, output = plan.output) {
     const x = `((W-${w})*${lerp(s.pan.from.x, s.pan.to.x)})`, y = `((H-${h})*${lerp(s.pan.from.y, s.pan.to.y)})`;
     const camera = s.zoom.from === 1 && s.zoom.to === 1 ? '' // zoom 1 has no room to pan: skip the transform
       : `perspective=x0='${x}':y0='${y}':x1='${x}+${w}':y1='${y}':x2='${x}':y2='${y}+${h}':x3='${x}+${w}':y3='${y}+${h}':interpolation=cubic:eval=frame,`;
-    const timing = s.video ? `setpts=PTS-STARTPTS,fps=${plan.fps},${s.end === 'freeze' ? `tpad=stop_mode=clone:stop_duration=${s.frames / plan.fps},` : ''}` : '';
+    const timing = s.video ? `setpts=PTS-STARTPTS,fps=${rate},${s.end === 'freeze' ? `tpad=stop_mode=clone:stop_duration=${s.frames / plan.fps},` : ''}` : '';
     return `[${i}:v:0]${timing}scale=${plan.width}:${plan.height}:force_original_aspect_ratio=increase,crop=${plan.width}:${plan.height}:(iw-ow)/2:(ih-oh)/2,setsar=1,${camera}trim=end_frame=${s.frames},setpts=PTS-STARTPTS[v${i}]`;
   });
   if (plan.segments.some(s => s.transitionFrames > 0)) {
@@ -140,23 +143,27 @@ function command(plan, output = plan.output) {
       const d = plan.segments[i].transitionFrames;
       const label = `x${i}`;
       if (d > 0) {
-        const offset = (framesBefore - spent - d) / plan.fps;
+        const offset = (plan.preserve ? framesBefore : framesBefore - spent - d) / plan.fps;
+        if (plan.preserve) {
+          chain.push(`${acc}tpad=stop_mode=clone:stop=${d}[tail${i}]`);
+          acc = `[tail${i}]`;
+        }
         chain.push(`${acc}[v${i}]xfade=transition=fade:duration=${d / plan.fps}:offset=${offset}[${label}]`);
         spent += d;
       } else {
         // concat counts time in millionths of a second; xfade refuses to join that to a shot counted in frames.
-        chain.push(`${acc}[v${i}]concat=n=2:v=1:a=0,settb=1/${plan.fps}[${label}]`);
+        chain.push(`${acc}[v${i}]concat=n=2:v=1:a=0,settb=expr=1/(${rate}),setpts=N,fps=${rate}[${label}]`);
       }
       acc = `[${label}]`;
       framesBefore += plan.segments[i].frames;
     }
     filters.push(...chain, `${acc}format=yuv420p[v]`);
   } else {
-    filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0[v]`);
+    filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0,settb=expr=1/(${rate}),setpts=N[v]`);
   }
   const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
   filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
-  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', String(plan.fps), '-c:a', 'aac', '-movflags', '+faststart', output);
+  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', 'aac', '-movflags', '+faststart', output);
   return args;
 }
 function publish(tempFile, destination) {
@@ -172,6 +179,7 @@ function loadManifest(filename) {
 function main(argv) {
   if (argv.length === 1 && ['--help', '-h'].includes(argv[0])) {
     console.log('Usage: node animator.js <manifest.json> [--dry-run] [--ffmpeg <executable>]');
+    console.log('Set "timing":"preserve" to keep every frame through crossfades. Legacy overlap shortens the film.');
     console.log('Optional manifest encoder: libx264 (default) or h264_nvenc (requires supported NVIDIA hardware and FFmpeg).');
     return 0;
   }
