@@ -15,8 +15,8 @@ async function stageVideo(output, produce) {
     fs.linkSync(part,output);
     return result;
   } finally {
-    try { fs.unlinkSync(part); } catch (e) { if (e.code !== 'ENOENT') console.warn('Check staging file:', part); }
-    try { fs.rmdirSync(dir); } catch { console.warn('Check staging folder:', dir); }
+    // After a cancel the encoder can hold the file a moment longer, so try again for a few seconds.
+    try { fs.rmSync(dir, {recursive:true, force:true, maxRetries:10, retryDelay:200}); } catch { console.warn('Check staging folder:', dir); }
   }
 }
 module.exports = {stageVideo};
