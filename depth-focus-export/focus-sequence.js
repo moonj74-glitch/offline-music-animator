@@ -117,6 +117,7 @@ async function render(req, opt = {}) {
     }
     need(!errors.length && !l.blocked.length, 'Headless page errors or attempted external requests');
     await browser.close(); browser = null;
+    need(sha(fs.readFileSync(path.join(dir,'Exact Focus Plan TEST.json')))===c.hash.foc,'Exported focus plan changed');
     need(['src', 'cam', 'foc'].every(k => sha(fs.readFileSync(c.P[k])) === c.hash[k]) && JSON.stringify(pins()) === JSON.stringify(c.pinned) && JSON.stringify(own()) === JSON.stringify(c.code), 'Input or code changed during rendering');
     const manifest = { schemaVersion: 1, kind: 'moon-graphic-depth-focus-frame-sequence-test', approved: false, requiresReview:true, complete: true, externalCalls:0,
       source: { sha256: c.hash.src, revisionSha256: v.revisionSha256 }, cameraPlanSha256: c.hash.cam, focusPlanSha256: c.hash.foc, codeSHA256: c.code, dependencySHA256: c.pinned,
