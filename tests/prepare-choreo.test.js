@@ -168,3 +168,52 @@ test('a prepared folder becomes one picture a frame, each showing its own pose',
   const room = n.frames.slice(0,260).reduce((a,x) => a+x.bytes,0); // room for 260 pictures: the first batch fits, the second does not
   stop('too-big',`const L=require(${JSON.stringify(path.join(app,'depth-focus-export','frame-ledger.js'))}),c=L.createLedger;L.createLedger=s=>c({...s,maxBytes:s.maxBytes-300000000+${room}});`,/aggregate maxBytes exceeded/,260);
 });
+
+const movie = path.join(path.dirname(cli),'preview-choreo.js'), BIN = 'C:/Users/jason/scoop/apps/ffmpeg-shared/current/bin/', noMovie = noPage || !fs.existsSync(BIN+'ffmpeg.exe') && 'needs FFmpeg';
+test('finished pictures become a silent movie of the same frames, or no movie at all',{skip:noMovie},t => {
+  const dir = fs.mkdtempSync(path.join(root,'prepare-test-')); t.after(() => fs.rmSync(dir,{recursive:true,force:true,maxRetries:5}));
+  const at = n => path.join(dir,n), run = (...a) => spawnSync(process.execPath,a,{windowsHide:true,encoding:'utf8',cwd:dir,timeout:120000}), r = bytes(RECIPE), read = n => JSON.parse(fs.readFileSync(at(n)));
+  const LIST = 'Picture Sequence Manifest TEST.json', NOTE = 'Preview Receipt TEST.json', FILM = 'UNAPPROVED silent preview TEST.mp4'; fs.writeFileSync(at('r.json'),r);
+  for (const fps of [24,25,30]) {
+    fs.writeFileSync(at('p.json'),bytes(C.makePlan(sha(r),RECIPE,C.parseDirections('wave for 1 second'),fps,.25))); assert.equal(run(cli,'r.json','p.json','prep'+fps).status,0); assert.equal(run(draw,'prep'+fps,'pics'+fps).status,0);
+    const q = run(movie,'prep'+fps,'pics'+fps,'film'+fps); assert.equal(q.status,0,q.stderr); assert.deepEqual(fs.readdirSync(at('film'+fps)).sort(),[NOTE,FILM]);
+    const n = read(`film${fps}/${NOTE}`), list = read(`pics${fps}/${LIST}`), film = at(`film${fps}/${FILM}`);
+    assert.deepEqual([n.approved,n.requiresReview,n.sound,n.movie.fps,n.movie.frames,n.movie.seconds],[false,true,false,fps,fps,1]); assert.equal(n.movie.sha256,sha(fs.readFileSync(film))); assert.equal(n.pictureListSHA256,sha(fs.readFileSync(at(`pics${fps}/${LIST}`))));
+    assert.deepEqual(n.warnings,list.warnings); assert.ok(n.distinctPictures > fps/2); assert.equal(n.comparedWithPictures.framesCompared,fps); assert.equal(n.underlapPixels,0);
+    const s = JSON.parse(spawnSync(BIN+'ffprobe.exe',['-v','error','-count_frames','-show_entries','stream=codec_type,codec_name,avg_frame_rate,nb_read_frames,width,height,duration','-of','json',film],{encoding:'utf8',windowsHide:true}).stdout).streams;
+    assert.deepEqual(s,[{codec_name:'h264',codec_type:'video',width:W,height:H,avg_frame_rate:fps+'/1',duration:'1.000000',nb_read_frames:String(fps)}]);
+  }
+  const all = () => ['prep24','pics24','pics24/frames'].flatMap(d => fs.readdirSync(at(d)).filter(n => n !== 'frames').map(n => n+sha(fs.readFileSync(at(d+'/'+n))))).join(), before = all(), here = fs.readdirSync(dir).length;
+  const refused = (q,why) => { assert.equal(q.status,1,String(why)); assert.match(q.stderr,why); assert.ok(!fs.existsSync(at('x'))); assert.ok(!fs.readdirSync(dir).some(n => n.startsWith('.animator')),'nothing is left behind'); }, no = why => refused(run(movie,'prep24','pics24','x'),why);
+  refused(run(movie,'prep24','pics24','film24'),/already exists/); refused(run(movie,'prep24','pics24','r.json'),/already exists/); assert.ok(fs.readFileSync(at('r.json')).equals(r)); refused(run(movie,'prep24','pics24','pics24/x'),/outside the other two/); refused(run(movie,'prep25','pics24','x'),/missing or extra|not the picture|wrong about/);
+  // Whatever is wrong with the pictures or their list, there is no movie.
+  const frame = n => at('pics24/frames/frame-0000'+n+'.png'), a = fs.readFileSync(frame('03')), b = fs.readFileSync(frame('09')), listed = fs.readFileSync(at('pics24/'+LIST)); assert.ok(!a.equals(b));
+  fs.renameSync(frame('03'),at('aside')); no(/missing or extra/); fs.renameSync(at('aside'),frame('03'));
+  fs.writeFileSync(frame('03'),b); no(/frame-000003.png is not the picture in the list/); fs.writeFileSync(frame('09'),a); no(/frame-000003/); fs.writeFileSync(frame('03'),a); fs.writeFileSync(frame('09'),b);
+  fs.writeFileSync(at('pics24/frames/frame-000024.png'),a); no(/missing or extra/); fs.unlinkSync(at('pics24/frames/frame-000024.png'));
+  fs.writeFileSync(at('pics24/INCOMPLETE - NOT FOR USE.json'),'{}'); no(/not finished/); fs.unlinkSync(at('pics24/INCOMPLETE - NOT FOR USE.json')); fs.renameSync(at('pics24/'+LIST),at('aside')); no(/not finished/); fs.renameSync(at('aside'),at('pics24/'+LIST));
+  for (const [change,why] of [[m => { m.approved = true; },/about approved/],[m => { m.complete = false; },/about complete/],[m => { m.clock.fps = 30; },/about clock/],[m => { m.preparedReceiptSHA256 = sha(a); },/about preparedReceipt/],[m => { m.distinctPictures++; },/about distinct/],
+    [m => { m.frames[4].seconds = .5; },/frame-000004/],[m => { m.frames[4].pose.armR++; },/frame-000004/],[m => { m.frames.reverse(); },/frame-000000/],[m => { m.frames.push(m.frames[0]); },/lost a frame/],[m => { m.warnings = []; },/lost a frame or a warning/],[m => { m.seams.joints[0].worstUncovered.count = 9; m.warnings = m.warnings.filter(w => !w.startsWith(m.seams.joints[0].joint+': ')); },/gap warning/]]) {
+    const m = JSON.parse(listed); change(m); fs.writeFileSync(at('pics24/'+LIST),bytes(m)); no(why); }
+  // A picture and its entry changed together still has to be a whole, opaque 640 x 360 picture.
+  for (const png of [a.subarray(0,a.length-30),rgbaPng(new Uint8Array(W*H*4)),PNG.encodeRgb(320,320,Buffer.alloc(320*320*3))]) { const m = JSON.parse(listed); Object.assign(m.frames[3],{bytes:png.length,sha256:sha(png)}); m.frames[3].sameAsPrevious = false; fs.writeFileSync(at('pics24/'+LIST),bytes(m)); fs.writeFileSync(frame('03'),png); no(/PNG: |wrong size/); }
+  fs.writeFileSync(frame('03'),a); fs.writeFileSync(at('pics24/'+LIST),listed); assert.equal(all(),before);
+  // Trouble on the way: reading, encoding, a movie that is not the pictures, pictures that change meanwhile, and the very last step.
+  const spawn = body => `const c=require('child_process'),s=c.spawnSync;c.spawnSync=(e,a,o)=>{const enc=a.includes('libx264');${body};return s(e,a,o)};`, cut = `const cut=b=>{const l=[];let i=0;for(;;){const n=b.indexOf(Buffer.from([137,80,78,71]),i+4);if(n<0){l.push(b.subarray(i));return l}l.push(b.subarray(i,n));i=n}};`;
+  const fault = (code,why) => { fs.writeFileSync(at('fault.js'),`const fs=require('fs');${code}`); refused(run('-r',at('fault.js'),movie,'prep24','pics24','x'),why); fs.unlinkSync(at('fault.js')); };
+  fault(`const f=fs.readFileSync;fs.readFileSync=(p,...a)=>{if(/frame-000007/.test(p))throw Error('read failed');return f(p,...a)};`,/read failed/);
+  fault(spawn(`if(enc)a[a.indexOf('libx264')]='no-such-codec'`),/ffmpeg.exe failed/);
+  fault(spawn(`if(enc)return {status:null,signal:'SIGTERM',stderr:'',stdout:''}`),/ffmpeg.exe failed: SIGTERM/);
+  fault(cut+spawn(`if(enc)o.input=Buffer.concat(cut(o.input).slice(1))`),/py failed: [^]*frame count|py failed: [^]*length differs/);
+  fault(cut+spawn(`if(enc){const l=cut(o.input);l[8]=l[7];o.input=Buffer.concat(l)}`),/Movie frame 8 /);
+  fault(cut+spawn(`if(enc){const l=cut(o.input);[l[2],l[12]]=[l[12],l[2]];o.input=Buffer.concat(l)}`),/Movie frame \d+ /);
+  fault(spawn(`if(enc)a[a.indexOf('-framerate')+1]='30'`),/py failed: /);
+  fault(spawn(`if(enc)a.splice(a.indexOf('-an'),1,'-f','lavfi','-i','anullsrc','-t','1')`),/py failed: [^]*sound/);
+  fault(spawn(`if(enc)fs.appendFileSync(${JSON.stringify(at('pics24/'+LIST))},' ')`),/changed meanwhile/); fs.writeFileSync(at('pics24/'+LIST),listed);
+  fault(`const w=fs.writeFileSync;fs.writeFileSync=(p,...a)=>{if(/Preview Receipt/.test(p))throw Error('disk full');return w(p,...a)};`,/disk full/);
+  fault(`const m=fs.renameSync;fs.renameSync=(a,b)=>{if(/x$/.test(b))throw Error('rename failed');return m(a,b)};`,/rename failed/);
+  assert.equal(all(),before,'the sources are only read'); assert.equal(fs.readdirSync(dir).length,here);
+  // Someone else takes the name at the last moment: theirs stays, ours goes.
+  fs.writeFileSync(at('taken.js'),`const fs=require('fs'),m=fs.renameSync;fs.renameSync=(a,b)=>{if(/y$/.test(b)&&!fs.existsSync(b)){fs.mkdirSync(b);fs.writeFileSync(b+'/theirs','1')}return m(a,b)};`);
+  assert.equal(run('-r',at('taken.js'),movie,'prep24','pics24','y').status,1); assert.deepEqual(fs.readdirSync(at('y')),['theirs']); assert.ok(!fs.readdirSync(dir).some(n => n.startsWith('.animator')));
+});

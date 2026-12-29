@@ -21,6 +21,9 @@ function check(dir) {
   for (const n of names) need(read(n, 12000000).equals(files[n]), n + ' is not what the recipe and plan produce. Prepare again.');
   return { recipe, plan, report, receipt: sha(files['Receipt.json']) };
 }
+// One line of the picture list. preview-choreo.js rebuilds it from the files and must get the same.
+const entry = (done, fps, f, bytes, sha256, before) => ({ index: f, name: Lg.frameName(f), seconds: f / fps, action: done.segments.find(s => f >= s.start && f < s.end).action, pose: done.poses[f], bytes, sha256,
+  artworkOutsideStage: done.bounds.framesOutside.includes(f), sameAsPrevious: before?.sha256 === sha256 });
 
 async function render(from, to) {
   const src = G.lexical(from, 'Prepared folder'), dest = G.lexical(to, 'Output folder');
@@ -52,8 +55,7 @@ async function render(from, to) {
       const e = ledger.record(f - start, png, 255, 255), name = Lg.frameName(f), pose = done.poses[f], key = JSON.stringify(pose);
       need(!byPose.has(key) || byPose.get(key) === e.sha256, 'Frame ' + f + ': the same pose gave a different picture'); byPose.set(key, e.sha256);
       fs.writeFileSync(path.join(pictures, name), png, { flag: 'wx' }); totalBytes += e.bytes;
-      frames.push({ index: f, name, seconds: f / fps, action: done.segments.find(s => f >= s.start && f < s.end).action, pose, bytes: e.bytes, sha256: e.sha256,
-        artworkOutsideStage: done.bounds.framesOutside.includes(f), sameAsPrevious: f > 0 && frames[f - 1].sha256 === e.sha256 });
+      frames.push(entry(done, fps, f, e.bytes, e.sha256, frames[f - 1]));
     }
     ledger.seal(); const distinct = new Set(frames.map(x => x.sha256)).size;
     need(distinct > 1, 'Every picture came out the same');
@@ -81,4 +83,4 @@ if (require.main === module) {
     .then(r => console.log(r.count + ' pictures at ' + r.fps + ' fps, ' + r.distinct + ' different, in ' + r.dest + '\nUnapproved TEST. No movie was made.\n' + r.warnings.map(w => 'WARNING: ' + w).join('\n')))
     .catch(e => { console.error('NOT COMPLETE: ' + e.message); process.exitCode = 1; });
 }
-module.exports = { render };
+module.exports = { render, check, entry, DONE, MAX_BYTES };
