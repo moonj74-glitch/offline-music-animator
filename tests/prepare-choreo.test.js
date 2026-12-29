@@ -87,3 +87,35 @@ test('the command writes one finished folder, replaces nothing and cannot pass f
   const film = run(path.join(app,'music-video.js'),'scene',at('scene.json'),at('film.mp4'),'--run');
   assert.notEqual(film.status,0); assert.match(film.stderr+film.stdout,/needs one image or video/); assert.ok(!fs.existsSync(at('film.mp4')));
 });
+
+const draw = path.join(path.dirname(cli),'render-choreo.js'), edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const noPage = skip || !fs.existsSync(edge) && 'needs Microsoft Edge' || !fs.existsSync(process.env.STUDIO_PLAYWRIGHT || 'C:/Users/jason/Claude-Plugin-Test/node_modules/playwright') && 'needs Playwright';
+test('a prepared folder becomes one picture a frame, each showing its own pose',{skip:noPage},t => {
+  const dir = fs.mkdtempSync(path.join(root,'prepare-test-')); t.after(() => fs.rmSync(dir,{recursive:true,force:true,maxRetries:5}));
+  const at = n => path.join(dir,n), run = (...a) => spawnSync(process.execPath,a,{windowsHide:true,encoding:'utf8',cwd:dir,timeout:120000}), [r,p] = both();
+  const no = (args,why) => { const q = run(draw,...args); assert.equal(q.status,1); assert.match(q.stderr,why); assert.ok(!fs.existsSync(at('x')),'nothing is left'); };
+  fs.writeFileSync(at('r.json'),r); fs.writeFileSync(at('p.json'),p); assert.equal(run(cli,'r.json','p.json','prep').status,0);
+  const all = () => fs.readdirSync(at('prep')).map(n => n+sha(fs.readFileSync(at('prep/'+n)))).join(), before = all();
+  const ok = run(draw,'prep','pics'); assert.equal(ok.status,0,ok.stderr); assert.equal(all(),before,'the prepared folder is only read');
+  assert.deepEqual(fs.readdirSync(at('pics')).sort(),['Picture Sequence Manifest TEST.json','frames']);
+  const m = JSON.parse(fs.readFileSync(at('pics/Picture Sequence Manifest TEST.json'))), poses = C.compile(JSON.parse(r),sha(r),JSON.parse(p)).poses;
+  assert.equal(m.frames.length,48); assert.equal(fs.readdirSync(at('pics/frames')).length,48); assert.deepEqual([m.approved,m.requiresReview,m.complete,m.movie],[false,true,true,false]);
+  assert.deepEqual(m.clock,{fps:24,frames:48,seconds:2,rule:'picture i is shown from i / fps to (i + 1) / fps'}); assert.ok(m.distinctPictures > 20);
+  // The right hand is drawn last, so nothing covers it. Its made-up colour says where in the still each point came from.
+  for (const f of [0,12,18,30,47]) {
+    const png = fs.readFileSync(at('pics/frames/'+m.frames[f].name)), {bgr} = PNG.decode(png), a = S.world(poses[f],RECIPE.regions).foreR; assert.equal(sha(png),m.frames[f].sha256); assert.equal(m.frames[f].seconds,f/24);
+    for (const [x,y] of [[380,200],[390,215],[398,205]]) { const i = (Math.round(a[1]*x+a[3]*y+a[5])*W+Math.round(a[0]*x+a[2]*y+a[4]))*3; assert.ok(Math.abs(bgr[i+2]-(x&255)) < 4 && Math.abs(bgr[i+1]-y) < 4 && Math.abs(bgr[i]-90) < 4,`frame ${f}: the hand is where its pose puts it`); }
+  }
+  const again = run(draw,'prep','pics'); assert.equal(again.status,1); assert.match(again.stderr,/exist/i);
+  no(['prep','prep/x'],/outside the prepared one/);
+  // Anything changed in the prepared folder is refused.
+  const put = (n,b) => { const old = fs.existsSync(at('prep/'+n)) && fs.readFileSync(at('prep/'+n)); fs.writeFileSync(at('prep/'+n),b); no(['prep','x'],/not what the recipe and plan produce|missing or extra|SHA mismatch/); if (old) fs.writeFileSync(at('prep/'+n),old); else fs.unlinkSync(at('prep/'+n)); };
+  put('layer-08-head.png',fs.readFileSync(at('prep/layer-07-body.png'))); put('extra.png',r); put('recipe.json',bytes({...RECIPE,sourceSHA256:sha(r)}));
+  const s = JSON.parse(fs.readFileSync(at('prep/scene-project.json'))); s.scenes[0].rig.nodes.head.keys[5][3] += 1; put('scene-project.json',bytes(s));
+  const c = JSON.parse(fs.readFileSync(at('prep/Receipt.json'))); c.approved = true; put('Receipt.json',bytes(c)); assert.equal(all(),before);
+  // Stopped half way: no manifest, and the folder says so.
+  fs.writeFileSync(at('full.js'),`const fs=require('fs'),w=fs.writeFileSync;fs.writeFileSync=(p,...a)=>{if(/frame-000005/.test(p))throw Error('disk full');return w(p,...a)};`);
+  const full = run('-r',at('full.js'),draw,'prep','half'); assert.equal(full.status,1); assert.match(full.stderr,/NOT COMPLETE: disk full/);
+  assert.deepEqual(fs.readdirSync(at('half')).sort(),['INCOMPLETE - NOT FOR USE.json','frames']); assert.equal(JSON.parse(fs.readFileSync(at('half/INCOMPLETE - NOT FOR USE.json'))).written,5);
+  fs.writeFileSync(at('long.json'),planFor(RECIPE,'walk for 8 seconds; run for 4 seconds')); assert.equal(run(cli,'r.json','long.json','prep2').status,0); no(['prep2','x'],/288 frames is over the limit of 240/);
+});

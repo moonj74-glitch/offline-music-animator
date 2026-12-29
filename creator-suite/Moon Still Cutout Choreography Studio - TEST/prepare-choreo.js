@@ -37,7 +37,7 @@ function prepare(recipeBytes, planBytes) {
     clock: { fps: done.fps, frames: done.frames, seconds: done.frames / done.fps, key: 'frame i is at (i + 0.5) / frames of the scene' },
     distinctPoses: distinct, segments: done.segments, transitions: done.transitions, jointLimitClamps: done.clamps.length,
     worstStageMarginPx: done.bounds.worstMargin, framesOutsideStage: done.bounds.framesOutside,
-    warnings: [...done.warnings, 'No renderer in this version reads this scene yet. Preview the motion in the Choreography Studio page.',
+    warnings: [...done.warnings, 'Only render-choreo.js reads this scene. It makes numbered pictures, not a movie.',
       'The recipe names its source picture only by SHA-256; that picture was not opened or compared.'],
     files: Object.fromEntries(Object.entries(files).map(([n, b]) => [n, sha(b)])) };
   files['Receipt.json'] = json(report);

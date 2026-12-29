@@ -3,13 +3,18 @@
   "files": [
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/README.md",
-      "bytes": 1876,
-      "sha256": "41db01889c60d8b70bdc254a566491857e7c4a1e1fdbd1e762ed81aab25319a1"
+      "bytes": 2691,
+      "sha256": "12e3faf47e5780c920ebfb6013dd1ff04a7fe7c5e1cf7125bc0464d185d6b3cb"
     },
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/prepare-choreo.js",
-      "bytes": 5435,
-      "sha256": "9c77e77cdadfb4284d6e20c159ef7b7aed4682612b0a9b532fa7f6d1c030bed1"
+      "bytes": 5414,
+      "sha256": "be39d2ed32a1437aec2616c6200cd95144e34e8614aafc2fea6cfa17353e7262"
+    },
+    {
+      "path": "Moon Still Cutout Choreography Studio - TEST/render-choreo.js",
+      "bytes": 8403,
+      "sha256": "d603c98fd24f990b3b3003faf0a62f963ffef307c68ddc1c3717634c05ad06cd"
     },
     {
       "path": "index.html",
@@ -708,8 +713,8 @@
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/README.md",
-      "bytes": 3032,
-      "sha256": "e7530e92e883f08ee0aa177a469d03eb3fb8abc45b3813d3b14efed8cf7b3f9e"
+      "bytes": 3192,
+      "sha256": "da15ac17754c1d1726b2ab77a60610a11c53d7a0133dbb83df94b69722ba80cc"
     },
     {
       "path": "Moon Still Character Workshop v2 - TEST/still-core.js",
