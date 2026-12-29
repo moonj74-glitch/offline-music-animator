@@ -19,7 +19,7 @@
     "lib/lipsync.js": "59607b777605528fd60c37160baa063d0609009ec00eaa5355a1514e67caf89a",
     "lib/pair-manifest.js": "e4e7d5eb3232cafd7091832cff9a6c0081616b1fc6a87026cc1a605d31f4ee86",
     "lib/pair-pixels.py": "4aaf6c2ee1a7c15496504cc0ac0d103cd1f9672cba36064eac6a95e146668b56",
-    "lib/png.js": "8ae76f0d39d2b38589acb405929202b4cbf89a4914ddbcd0b1695570d40f2ca3",
+    "lib/png.js": "0e71b7f45ed39a36b20ea04cab21b541810334d4d5cb0a557ce43b03c96ed2f8",
     "player/index.html": "a0c62fab532efbb89800a20592293527bcbf7625917cd3ebd7344c4d3e51ced8",
     "player/pair-source.js": "5336abcfd3e5b73db83352334d2a6107b12c4da897c5f7ae50c0c0445be7c586",
     "player/ui.js": "7611b968ccaadb3ba334e16c22741fdbb9a55f6018cba429feec8a6362db97ae",

@@ -2,6 +2,7 @@
 // Independent PNG decoder (derived from the Moon Vocal Character Frame Sequence TEST decoder) hardened for UNTRUSTED files:
 // IHDR first and once, bounded dimensions, chunk bounds, CRC check, no interlace, inflate output capped at the exact expected size.
 // 8-bit RGB (type 2) or RGBA (type 6) only. Returns BGR bytes (alpha must be opaque when present) to match OpenCV renderer hashes.
+// With limits.rgba the picture must be RGBA, and its pixels are returned as they are, transparency included.
 // encodeRgb() is a tiny writer used only to make synthetic test images (filter 0, no metadata).
 const zlib = require('node:zlib');
 const SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), MAX_W = 3840, MAX_H = 2160;
@@ -32,6 +33,7 @@ function decode(b, limits = {}) {
       let v; if (f === 0) v = r; else if (f === 1) v = r + a; else if (f === 2) v = r + up; else if (f === 3) v = r + ((a + up) >> 1);
       else { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); v = r + (pa <= pb && pa <= pc ? a : pb <= pc ? up : c); }
       px[dst + x] = v & 255; } }
+  if (limits.rgba) { need(bpp === 4, 'an alpha channel is required'); return { width: W, height: H, rgba: px }; }
   const bgr = Buffer.alloc(W * H * 3);
   for (let i = 0, j = 0; i < px.length; i += bpp, j += 3) { if (bpp === 4) need(px[i + 3] === 255, 'transparent pixels are not supported'); bgr[j] = px[i + 2]; bgr[j + 1] = px[i + 1]; bgr[j + 2] = px[i]; }
   return { width: W, height: H, bgr };

@@ -1,0 +1,89 @@
+'use strict';
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path'), zlib = require('node:zlib'), crypto = require('node:crypto');
+const {spawnSync} = require('node:child_process');
+const root = String.raw`C:\Users\jason`, app = path.join(__dirname,'..'), suite = path.join(app,'creator-suite');
+const S = require(path.join(suite,'Moon Still Character Workshop v2 - TEST','still-core'));
+const L = require(path.join(suite,'Moon Still Character Workshop v2 - TEST','layer-partition'));
+const C = require(path.join(suite,'Moon Still Cutout Choreography Studio - TEST','choreo-core'));
+const PNG = require('../studio/lib/png');
+const cli = path.join(suite,'Moon Still Cutout Choreography Studio - TEST','prepare-choreo.js'), {prepare} = require(cli);
+const sha = b => crypto.createHash('sha256').update(b).digest('hex'), skip = !fs.existsSync(root) && 'needs the local folder';
+const {W,H} = S, copy = o => JSON.parse(JSON.stringify(o)), bytes = o => Buffer.from(JSON.stringify(o,null,2)+'\n');
+
+function rgbaPng(px,w=W,h=H) {
+  const part = (t,d) => { const b = Buffer.concat([Buffer.from(t,'latin1'),d]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(d.length); c.writeUInt32BE(zlib.crc32(b)); return Buffer.concat([n,b,c]); };
+  const head = Buffer.alloc(13), raw = Buffer.alloc(h*(w*4+1)); head.writeUInt32BE(w); head.writeUInt32BE(h,4); head[8] = 8; head[9] = 6;
+  for (let y = 0; y < h; y++) raw.set(px.subarray(y*w*4,(y+1)*w*4),y*(w*4+1)+1);
+  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),part('IHDR',head),part('IDAT',zlib.deflateSync(raw)),part('IEND',Buffer.alloc(0))]);
+}
+const inside = (p,x,y) => { let on = false; for (let i = 0, j = p.length-1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0]) on = !on; return on; };
+// A made-up character: every pixel inside the workshop's own sample contours, cut up by the workshop's own code.
+const RECIPE = (() => {
+  const regions = S.demo(), source = new Uint8ClampedArray(W*H*4), plate = Buffer.alloc(W*H*3,60), still = Buffer.from(plate);
+  const roles = S.order.map(name => { const coverage = new Uint8ClampedArray(W*H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(regions[name].polygon,x+.5,y+.5)) { const i = y*W+x; coverage[i] = 255; source.set([x&255,y&255,90,255],i*4); still.set([x&255,y&255,90],i*3); }
+    return {name,parent:S.nodes[name].parent||null,pivot:regions[name].pivot,coverage,padRadius:name === 'armL' ? 8 : 0}; });
+  const cut = L.partition(source,W,H,roles,'nearest'), assets = {plate:PNG.encodeRgb(W,H,plate).toString('base64'),still:PNG.encodeRgb(W,H,still).toString('base64')};
+  S.order.forEach((n,i) => { assets[n] = rgbaPng(cut.layers[i] || cut.layers[n]).toString('base64'); });
+  return {schemaVersion:2,kind:'moon-still-rig-v2-test-recipe',approved:false,sourceSHA256:sha(Buffer.from('made up')),settings:S.defaults(),regions,assets,
+    partition:{method:'nearest',padRadii:Object.fromEntries(S.ids.map(n => [n,n === 'armL' ? 8 : 0]))},report:cut.report};
+})();
+const planFor = (recipe,words = 'wave for 1 second; nod for 1 second') => bytes(C.makePlan(sha(bytes(recipe)),recipe,C.parseDirections(words),24,.25));
+const both = (change = () => {},words) => { const r = copy(RECIPE); change(r); return [bytes(r),planFor(r,words)]; };
+
+test('every frame of the prepared scene is the pose the studio compiles, on the same clock', () => {
+  const [r,p] = both(), {files,report} = prepare(r,p), scene = JSON.parse(files['scene-project.json']), rig = scene.scenes[0].rig;
+  const done = C.compile(JSON.parse(r),sha(r),JSON.parse(p));
+  assert.equal(scene.frames,48); assert.equal(scene.fps,24); assert.equal(rig.nodes.armR.keys.length,50); // one key a frame and one at each end
+  done.poses.forEach((pose,f) => { for (const n of S.ids) assert.deepEqual(rig.nodes[n].keys[f+1],[(f+.5)/48,n === 'body' ? pose.x+0 : 0,n === 'body' ? pose.y+0 : 0,pose[n]+0]); });
+  for (const n of S.ids) assert.deepEqual(rig.nodes[n].pivot,[RECIPE.regions[n].pivot[0]/W,RECIPE.regions[n].pivot[1]/H]);
+  const hand = f => { const m = S.world(done.poses[f],RECIPE.regions).foreR; return [m[0]*387+m[2]*229+m[4],m[1]*387+m[3]*229+m[5]]; };
+  assert.ok(Math.hypot(hand(0)[0]-hand(18)[0],hand(0)[1]-hand(18)[1]) > 20,'the waving hand travels');
+  assert.ok(report.distinctPoses > 20); assert.equal(report.approved,false); assert.equal(report.movie,false);
+  assert.equal(report.recipeSHA256,sha(r)); assert.equal(report.planSHA256,sha(p));
+  for (const [n,h] of Object.entries(report.files)) assert.equal(sha(files[n]),h,n);
+  for (const l of scene.scenes[0].layers) assert.equal(files[l.image].toString('base64'),RECIPE.assets[l.name]);
+  assert.deepEqual(scene.scenes[0].layers.map(l => l.name),S.order);
+});
+
+test('nothing is prepared from a wrong, damaged or motionless input', () => {
+  const [r,p] = both(), edited = Buffer.concat([r,Buffer.from(' ')]);
+  assert.throws(() => prepare(edited,p),/SHA mismatch/);
+  assert.throws(() => prepare(r,Buffer.from('{')),/JSON/);
+  assert.throws(() => prepare(r,Buffer.from([255,254])),/encoded|valid/);
+  const plan = JSON.parse(p); plan.clips[0].seconds = 2; assert.throws(() => prepare(r,bytes(plan)),/does not match the clip list/);
+  assert.throws(() => prepare(...both(() => {},Array(3).fill('walk for 8 seconds').join('; '))),/480 frames/);
+  assert.throws(() => prepare(...both(() => {},'wave for 1 second, energy 0, travel 0.1')),/No joint moves/);
+  assert.throws(() => prepare(...both(x => { x.assets.head = rgbaPng(new Uint8Array(64*64*4).fill(9),64,64).toString('base64'); })),/head: picture must be 640 x 360/);
+  assert.throws(() => prepare(...both(x => { x.assets.head = x.assets.body; })),/head: the piece has \d+ visible pixels/);
+  assert.throws(() => prepare(...both(x => { x.assets.head = x.assets.still; })),/head: PNG: an alpha channel is required/);
+  assert.throws(() => prepare(...both(x => { x.assets.plate = x.assets.head; })),/plate: PNG: transparent/);
+  assert.throws(() => prepare(...both(x => { const b = Buffer.from(x.assets.foreL,'base64'); b[b.length-20] ^= 1; x.assets.foreL = b.toString('base64'); })),/foreL: PNG: CRC/);
+  assert.throws(() => prepare(...both(x => { x.assets.foreL += '\n'; })),/foreL: not a plain base64/);
+});
+
+test('the command writes one finished folder, replaces nothing and cannot pass for a still',{skip},t => {
+  const dir = fs.mkdtempSync(path.join(root,'prepare-test-')); t.after(() => fs.rmSync(dir,{recursive:true,force:true,maxRetries:5}));
+  const at = n => path.join(dir,n), run = (...a) => spawnSync(process.execPath,a,{windowsHide:true,encoding:'utf8',cwd:dir,timeout:60000}), [r,p] = both();
+  fs.writeFileSync(at('r.json'),r); fs.writeFileSync(at('p.json'),p);
+  const ok = run(cli,'r.json','p.json','out'); assert.equal(ok.status,0,ok.stderr); assert.match(ok.stdout,/Prepared 48 frames.*\nUnapproved TEST\. No movie/);
+  const listed = JSON.parse(fs.readFileSync(at('out/Receipt.json'))).files;
+  assert.deepEqual(fs.readdirSync(at('out')).sort(),[...Object.keys(listed),'Receipt.json'].sort());
+  for (const [n,h] of Object.entries(listed)) assert.equal(sha(fs.readFileSync(at('out/'+n))),h);
+  const before = sha(fs.readFileSync(at('out/Receipt.json'))), again = run(cli,'r.json','p.json','out');
+  assert.equal(again.status,1); assert.match(again.stderr,/NOT PREPARED: .*already exists/); assert.equal(sha(fs.readFileSync(at('out/Receipt.json'))),before);
+  fs.writeFileSync(at('bad.json'),p.toString().replace('"approved": false','"approved": true')); fs.writeFileSync(at('big.json'),Buffer.alloc(64001,32));
+  for (const a of [['r.json','bad.json','x'],['r.json','big.json','x'],['r.json','none.json','x'],['r.json','p.json','OneDrive'],['r.json','p.json']]) { const q = run(cli,...a); assert.equal(q.status,1); assert.match(q.stderr,/^NOT PREPARED: /); }
+  // A write that fails half way leaves nothing.
+  fs.writeFileSync(at('full.js'),`const fs=require('fs'),w=fs.writeFileSync;let n=0;fs.writeFileSync=(...a)=>{if(++n>5)throw Error('disk full');return w(...a)};`);
+  const full = run('-r',at('full.js'),cli,'r.json','p.json','x'); assert.equal(full.status,1); assert.match(full.stderr,/disk full/);
+  assert.deepEqual(fs.readdirSync(dir).sort(),['bad.json','big.json','full.js','out','p.json','r.json']);
+  assert.ok(fs.readFileSync(at('r.json')).equals(r) && fs.readFileSync(at('p.json')).equals(p));
+  // Even with a song added, the scene renderer says no.
+  const scene = JSON.parse(fs.readFileSync(at('out/scene-project.json'))), wav = Buffer.alloc(44+96000); wav.write('RIFF'); wav.writeUInt32LE(96036,4); wav.write('WAVEfmt ',8); wav.writeUInt32LE(16,16); wav.writeUInt16LE(1,20); wav.writeUInt16LE(1,22); wav.writeUInt32LE(24000,24); wav.writeUInt32LE(48000,28); wav.writeUInt16LE(2,32); wav.writeUInt16LE(16,34); wav.write('data',36); wav.writeUInt32LE(96000,40);
+  fs.writeFileSync(at('s.wav'),wav); fs.writeFileSync(at('scene.json'),bytes({...scene,audio:at('s.wav')}));
+  const film = run(path.join(app,'music-video.js'),'scene',at('scene.json'),at('film.mp4'),'--run');
+  assert.notEqual(film.status,0); assert.match(film.stderr+film.stdout,/needs one image or video/); assert.ok(!fs.existsSync(at('film.mp4')));
+});
