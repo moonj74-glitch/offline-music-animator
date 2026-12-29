@@ -54,6 +54,10 @@ def read_image(path,w,h,alpha=False):
     img=cv.imdecode(np.fromfile(path,dtype=np.uint8),flags)
     if img is None or (alpha and (img.ndim!=3 or img.shape[2]!=4)):
         raise ValueError(f'Cannot load required image channels from {path}')
+    if img.dtype==np.uint16:
+        img=((img.astype(np.uint32)+128)//257).astype(np.uint8)
+    if img.dtype!=np.uint8:raise ValueError('Unsupported image depth')
+    if img.shape[1]*h!=img.shape[0]*w:raise ValueError('Provide a matching aspect ratio; no stretching')
     return cv.resize(img,(w,h),interpolation=cv.INTER_AREA if img.shape[1]>w else cv.INTER_CUBIC)
 
 def finite(v,lo,hi):
@@ -171,6 +175,7 @@ class Scene:
             self.field=[Field(d,w,h,ordinal*473+i*71) for i,d in enumerate(desc.get('effects',[]))]
             self.overlay=read_image(approved(desc['overlay']),w,h,True) if desc.get('overlay') else None
             self.boxes=[tuple(round(v*n) for v,n in zip(a,(w,h,w,h))) for a in desc.get('protect',[])]
+            if self.overlay is not None and self.overlay.dtype!=np.uint8:raise ValueError('Expected normalized overlay')
             self.alpha=None if self.overlay is None else self.overlay[:,:,3].astype(np.float32)/255.
             self.last_small=None
             self.stats=dict(frames=0,changed=0,rgb_change=0.,independent_layers=len(self.layers),
