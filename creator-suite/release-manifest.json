@@ -838,8 +838,8 @@
     },
     {
       "path": "Motion Studio - TEST/motion-core.js",
-      "bytes": 10057,
-      "sha256": "40ced87d632b9828a95b1e3ef638959eba7ddf58d23a875fb5d0ea824fcd216b"
+      "bytes": 10126,
+      "sha256": "a6e7c66f4f6bbaf193d8d69ddfb225ab6f5e4e72857635fae0a5399688f05308"
     },
     {
       "path": "Motion Studio - TEST/motion-ui.js",
