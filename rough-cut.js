@@ -49,7 +49,7 @@ function move(shot, index) {
   const size = phrases.find(p => /\d\s*%/.test(p) && (/pull|zoom|dolly|widen|\bpan\b|drift|float|tilt|crane|rise|descend|push|move|creep|scale/.test(p) || /^(?:by|about|to|over|at)?\s*\d+(?:\.\d+)?\s*%$/.test(p)));
   const pct = !still && size ? Number(/(\d+(?:\.\d+)?)\s*%/.exec(size)[1]) : null; // "8%" is 8% closer; "120%" is the finished size
   const amt = pct === null ? null : Math.min(Math.max(pct > 100 ? pct / 100 : 1 + pct / 100, 1.01), 2);
-  if (shot.kind === 'title_card') return mk(1, 1);
+  if (still || shot.kind === 'title_card') return mk(1, 1);
   if (/pull[\s-]*(back|out)|zoom[\s-]*out|dolly[\s-]*out|widen/.test(m)) return mk(amt || 1.15, 1);
   if (/pan[\w\s]{0,12}left|drift[\w\s]{0,12}left/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.85, y: 0.5 }, { x: 0.15, y: 0.5 });
   if (/pan[\w\s]{0,12}right|drift[\w\s]{0,12}right/.test(m)) return mk(amt || 1.12, amt || 1.12, { x: 0.15, y: 0.5 }, { x: 0.85, y: 0.5 });
