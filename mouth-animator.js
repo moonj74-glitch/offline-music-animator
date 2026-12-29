@@ -82,7 +82,7 @@ function main(argv) {
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0 || !fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg did not produce a clip');
     require('./animator').verifyMovie(rendered,ffmpeg,p.frames,p.fps,p.width,p.height,true);
-    fs.copyFileSync(rendered,p.output,fs.constants.COPYFILE_EXCL);
+    fs.linkSync(rendered,p.output);
   } finally { fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200}); }
   console.log(`Created silent mouth-animation clip ${p.output}. Add it to a video project with the song separately.`);
   return 0;

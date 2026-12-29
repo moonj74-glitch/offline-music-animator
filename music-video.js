@@ -46,6 +46,7 @@ function main(argv) {
   if (!Object.hasOwn(tools, command)) throw Error(`Unknown command: ${command}`);
   // Keep the safety pipe in the actual CLI process, including when invoked via the dispatcher.
   if(command==='gpu-face') return require('./gpu-face').main(argv.slice(1));
+  if(command==='scene') return require('./scene').main(argv.slice(1));
   const result = spawnSync(process.execPath, [path.join(__dirname,tools[command]),...argv.slice(1)], {stdio:'inherit',windowsHide:true});
   if (result.error) throw Error(`Could not start ${command}: ${result.error.message}`);
   return result.status === null ? 1 : result.status;

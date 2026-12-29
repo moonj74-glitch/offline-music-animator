@@ -177,8 +177,8 @@ function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   if(r.error||r.status!==0)fail('Movie verification failed: '+(r.error?.message||r.stderr||r.signal));
 }
 function publish(tempFile, destination) {
-  // COPYFILE_EXCL creates the destination only if it does not already exist.
-  fs.copyFileSync(tempFile, destination, fs.constants.COPYFILE_EXCL);
+  // A hard link appears whole or not at all, and never replaces an existing file.
+  fs.linkSync(tempFile, destination);
 }
 function loadManifest(filename) {
   if (/^(?:\\\\|\/\/)/.test(filename)) fail('Manifest must not be on a network path');

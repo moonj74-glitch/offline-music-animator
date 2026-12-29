@@ -251,8 +251,9 @@ def render(plan,output,begin,end):
             visible=active(boundaries,index)
             for key in list(scenes_live):
                 if key not in visible:
-                    old=scenes_live.pop(key)
+                    old=scenes_live[key]
                     old.close(True)
+                    del scenes_live[key]
                     summary[scenes[key]['id']]=old.summary()
             for key in visible:
                 if key not in scenes_live:
@@ -275,11 +276,12 @@ def render(plan,output,begin,end):
         verify(part,FFP,count,rate,w,h,begin==0 and end==n,FLAGS)
         print('SCENE_REPORT '+json.dumps(dict(frame_count=count,coverage=summary,external_calls=0)),flush=True)
     finally:
-        for scene in scenes_live.values():
-            scene.close()
-        if encoder.poll() is None:
-            encoder.kill()
-            encoder.wait(timeout=30)
+        from contextlib import ExitStack
+        with ExitStack() as cleanup:
+            for scene in scenes_live.values():cleanup.callback(scene.close)
+            if encoder.poll() is None:
+                encoder.kill()
+                encoder.wait(timeout=30)
 
 def main():
     p=ArgumentParser()
