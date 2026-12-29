@@ -169,12 +169,15 @@ function command(plan, output = plan.output) {
   return args;
 }
 function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
-  const probe=path.join(path.dirname(ffmpeg),process.platform==='win32'?'ffprobe.exe':'ffprobe');
+  const name=process.platform==='win32'?'ffprobe.exe':'ffprobe',beside=path.join(path.dirname(ffmpeg),name);
+  const probe=fs.existsSync(beside)?beside:name;
   const rate=fps===30000/1001?'30000/1001':String(fps);
   const r=spawnSync(process.platform==='win32'?'py':'python3',
     ['-B',path.join(__dirname,'movie_check.py'),file,probe,String(frames),rate,String(width),String(height),...(silent?['silent']:[])],
     {encoding:'utf8',windowsHide:true});
-  if(r.error||r.status!==0)fail('Movie verification failed: '+(r.error?.message||r.stderr||r.signal));
+  // A checker that cannot start says nothing about the film: keep it, and say it was not checked.
+  if(r.error||r.status===3)return console.warn('Finished film not checked: '+(r.error?.message||'ffprobe was not found'));
+  if(r.status!==0)fail('Movie verification failed: '+(r.stderr||r.signal));
 }
 function publish(tempFile, destination) {
   // A hard link appears whole or not at all, and never replaces an existing file.

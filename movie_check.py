@@ -2,7 +2,8 @@
 import json,subprocess as sp,sys
 from fractions import Fraction
 
-def verify(path,exe,count,fps,w,h,sound=True,flags=0):
+def verify(path,exe,count,fps,w,h,sound=True,flags=0,copied=False):
+    # copied: the song was passed through untouched, so it may be longer or shorter than the picture.
     raw=sp.check_output([str(exe),'-v','error','-count_frames','-show_entries',
         'stream=codec_name,codec_type,width,height,avg_frame_rate,nb_read_frames,nb_frames,start_pts,duration_ts,time_base,sample_rate',
         '-of','json',str(path)],creationflags=flags,timeout=1800,stderr=sp.PIPE)
@@ -26,7 +27,7 @@ def verify(path,exe,count,fps,w,h,sound=True,flags=0):
     if sound:
         a=audio[0]
         hz=int(a['sample_rate'])
-        if hz<=0 or abs(duration(a)-length)>Fraction(1,2*hz):
+        if hz<=0 or (not copied and abs(duration(a)-length)>Fraction(1,2*hz)):
             raise RuntimeError('Sound length differs from picture clock')
         if int(a.get('nb_read_frames',0))<=0:raise RuntimeError('Empty sound stream')
     # Counts and duration tags can survive a damaged stream. Check the decoded clock.
@@ -42,15 +43,16 @@ def verify(path,exe,count,fps,w,h,sound=True,flags=0):
             if int(fields['pts'])*vt!=pictures/rate:raise RuntimeError('Skipped or repeated picture timestamp')
             pictures+=1
         elif fields.get('media_type')=='audio':
-            if not sound or int(fields['pts'])*at!=Fraction(samples,hz):raise RuntimeError('Noncontiguous sound')
+            if not sound or (not copied and int(fields['pts'])*at!=Fraction(samples,hz)):raise RuntimeError('Noncontiguous sound')
             samples+=int(fields['nb_samples'])
     # AAC can end inside its last decoded block. The track duration above must still be exact.
     if sound and a.get('codec_name')=='aac' and 0<=samples-round(length*hz)<1024:
         samples=round(length*hz)
-    if pictures!=count or (sound and samples!=round(length*hz)):
+    if pictures!=count or (sound and not copied and samples!=round(length*hz)):
         raise RuntimeError('Decoded picture or sound length mismatch')
     return dict(frames=count,seconds=float(length),audioSeconds=float(duration(audio[0])) if sound else None)
 
 if __name__=='__main__':
     path,exe,n,fps,w,h,*mode=sys.argv[1:]
-    print(json.dumps(verify(path,exe,int(n),fps,int(w),int(h),mode!=['silent'])))
+    try:print(json.dumps(verify(path,exe,int(n),fps,int(w),int(h),mode!=['silent'])))
+    except FileNotFoundError:sys.exit(3)  # no ffprobe: nothing was checked

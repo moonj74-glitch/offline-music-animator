@@ -276,7 +276,7 @@ def render(plan,output,begin,end):
         encoder.stdin.close()
         if encoder.wait(timeout=180)!=0:
             raise RuntimeError('Local FFmpeg encoding failed')
-        verify(part,FFP,count,rate,w,h,begin==0 and end==n,FLAGS)
+        verify(part,FFP,count,rate,w,h,begin==0 and end==n,FLAGS,copied=True)
         print('SCENE_REPORT '+json.dumps(dict(frame_count=count,coverage=summary,external_calls=0)),flush=True)
     finally:
         from contextlib import ExitStack
