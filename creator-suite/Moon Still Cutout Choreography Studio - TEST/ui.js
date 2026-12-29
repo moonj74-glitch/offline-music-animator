@@ -6,8 +6,8 @@ $('actions').textContent=Object.keys(M.actions).join(', ');
 let revision=0,playId=0,raf=null;
 function stop(){playing=false;playId++;if(raf!==null&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=null;}
 function dirty(){revision++;compiled=plan=null;stop();$('reviewed').checked=false;$('reviewed').disabled=$('export').disabled=$('play').disabled=$('scrub').disabled=true;status('planStatus','Plan changed — build and review again.');}
-// Same layer order and per-layer world transform as the v2 workshop preview (plate, then StillRig order).
-function paint(g,pose){g.resetTransform();g.drawImage(layers.plate,0,0);const w=S.world(pose,recipe.regions);for(const n of S.order){g.setTransform(...w[n]);g.drawImage(layers[n],0,0);}g.resetTransform();}
+// Match prepare-choreo: one drawing, no pose transforms.
+function paint(g){g.resetTransform();g.drawImage(layers.still,0,0);}
 const rest=()=>({x:0,y:0,...Object.fromEntries(S.ids.map(n=>[n,0]))});
 function row(c,i){const tr=document.createElement('tr'),cell=el=>{const td=document.createElement('td');td.append(el);tr.append(td);return el},inp=(k,attrs)=>{const e=Object.assign(document.createElement('input'),attrs);e.setAttribute('aria-label','Clip '+(i+1)+' '+k);e.addEventListener('input',()=>{clips[i][k]=e.type==='checkbox'?e.checked:e.value===''?NaN:Number(e.value);dirty()});return e},sel=(k,opts)=>{const e=document.createElement('select');e.setAttribute('aria-label','Clip '+(i+1)+' '+k);for(const o of opts)e.append(new Option(o,o,false,o===c[k]));e.addEventListener('change',()=>{clips[i][k]=e.value;dirty()});return e},btn=(t,f,dis)=>{const b=Object.assign(document.createElement('button'),{textContent:t,disabled:dis});b.setAttribute('aria-label',t+' clip '+(i+1));b.onclick=()=>{f();renderClips();dirty()};return b};
  cell(document.createTextNode(i+1));cell(sel('action',Object.keys(M.actions)));cell(inp('seconds',{type:'number',min:.5,max:8,step:.5,value:c.seconds}));cell(inp('strength',{type:'number',min:0,max:1.4,step:.05,value:c.strength}));cell(inp('repeats',{type:'number',min:1,max:8,step:1,value:c.repeats}));cell(sel('style',M.styles));cell(inp('mirror',{type:'checkbox',checked:c.mirror}));cell(inp('travel',{type:'number',min:-.18,max:.18,step:.01,value:c.travel}));
@@ -15,7 +15,7 @@ function row(c,i){const tr=document.createElement('tr'),cell=el=>{const td=docum
 function renderClips(){$('clips').replaceChildren(...clips.map(row));$('add').disabled=!recipe||clips.length>=8;}
 $('recipe').onchange=async e=>{const f=e.target.files[0],load=++loads;recipe=layers=null;clips=[];typed=!!$('directions').value.trim();renderClips();dirty();$('parse').disabled=$('build').disabled=$('importPlan').disabled=true;if(!f)return;
  try{if(f.size>12_000_000)throw Error('Recipe exceeds 12 MB');const raw=await f.arrayBuffer(),j=JSON.parse(new TextDecoder().decode(raw));if(j?.schemaVersion!==2)throw Error('Only exact Still Workshop v2 recipes are accepted');S.validateRecipe(j);const sha=await hex(raw);
-  const imgs={};for(const n of ['plate',...S.order]){const im=new Image();im.src='data:image/png;base64,'+j.assets[n];await im.decode();if(im.naturalWidth!==S.W||im.naturalHeight!==S.H)throw Error('Registered asset has wrong size: '+n);imgs[n]=im;}
+  const imgs={};for(const n of ['still']){const im=new Image();im.src='data:image/png;base64,'+j.assets[n];await im.decode();if(im.naturalWidth!==S.W||im.naturalHeight!==S.H)throw Error('Registered asset has wrong size: '+n);imgs[n]=im;}
   if(load!==loads)return;recipe=j;recipeSHA=sha;layers=imgs;paint($('before').getContext('2d'),rest());$('parse').disabled=$('build').disabled=$('importPlan').disabled=false;renderClips();
   status('recipeStatus','Recipe SHA-256 '+recipeSHA+'\nStill SHA-256 '+j.sourceSHA256+'\n'+S.order.length+' registered layers, ownership '+j.partition.method+', '+j.report.uncovered+' unassigned foreground pixels.');}
  catch(x){if(load===loads)status('recipeStatus','Not loaded: '+x.message,true);}};
@@ -29,7 +29,7 @@ $('build').onclick=()=>{dirty();try{if(typed)throw Error('The written directions
   const b=compiled.bounds;status('planStatus','Built '+compiled.frames+' frames at '+compiled.fps+' fps ('+(compiled.frames/compiled.fps).toFixed(2)+' s).');
   status('report',['Segments: '+compiled.segments.map(s=>s.action+' '+s.start+'–'+(s.end-1)).join(' · '),'Transitions: '+(compiled.transitions.map(t=>t.from+'→'+t.to+' @'+t.frame+(t.blendFrames?' blend '+t.blendFrames+'f':' HARD CUT')).join(' · ')||'none'),'Artist-contour stage margin: worst '+b.worstMargin+' px at frame '+b.worstFrame+'; '+b.framesOutside.length+' frames outside','Joint-limit clamps: '+compiled.clamps.length,...compiled.warnings.map(w=>'⚠ '+w)].join('\n'),b.framesOutside.length>0);}
  catch(x){status('planStatus','Not built: '+x.message,true);}};
-function show(f){paint($('after').getContext('2d'),compiled.poses[f]);const s=compiled.segments.find(s=>f>=s.start&&f<s.end);$('frame').textContent=(f+1)+' / '+compiled.frames+' · '+s.action;$('afterCap').textContent='After: frame '+f+' ('+s.action+')';}
+function show(f){paint($('after').getContext('2d'),compiled.poses[f]);const s=compiled.segments.find(s=>f>=s.start&&f<s.end);$('frame').textContent=(f+1)+' / '+compiled.frames+' · '+s.action;$('afterCap').textContent='HOLD: NOT ANIMATION. Requested frame '+f+' ('+s.action+')';}
 $('scrub').oninput=e=>{if(compiled){begin=performance.now();from=+e.target.value;show(from);}};
 $('play').onclick=()=>{if(playing){stop();return;}if(!compiled)return;
  playing=true;begin=performance.now();from=+$('scrub').value;const id=++playId;
