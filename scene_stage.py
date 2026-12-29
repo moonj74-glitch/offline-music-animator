@@ -134,10 +134,10 @@ class Scene:
         try:
             if 'video' in desc:
                 clip=approved(desc['video'])
-                offset=desc.get('at',0)+(first-origin)/fps
+                offset=desc.get('at',0)
                 self.process=sp.Popen(BASE+['-threads','2',*LOCAL,'-ss',f'{offset:.9f}','-i',str(clip),
                     '-an','-map','0:v:0','-frames:v',str(last-first),
-                    '-vf',f'fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,format=bgr24',
+                    '-vf',f'fps={fps},trim=start_frame={first-origin},setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,format=bgr24',
                     '-f','rawvideo','pipe:1'],stdout=sp.PIPE,creationflags=FLAGS)
                 self.src=None
             else:
@@ -252,6 +252,7 @@ def render(plan,output,begin,end):
                 if key not in scenes_live:
                     data=scenes[key]
                     scenes_live[key]=Scene(data,w,h,fps,origin[key],max(begin,origin[key]),min(ends[key],end),key)
+                    scenes_live[key].last=ends[key]  # cut decoder, not the scene clock
                     print(f"{data['id']} [{origin[key]}, {ends[key]}) {data.get('intent','')}",flush=True)
             frames=[scenes_live[key].frame(index) for key in visible]
             if len(frames)==2:
