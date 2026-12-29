@@ -130,5 +130,13 @@ test('a prepared folder becomes one picture a frame, each showing its own pose',
   // Once the list is out, trouble while tidying up does not turn success into failure.
   const late = fault('late',`const r=fs.rmSync;fs.rmSync=(p,o)=>{if(/animator-TEST/.test(p))throw Error('busy');return r(p,o)};const c=require(process.env.STUDIO_PLAYWRIGHT||'C:/Users/jason/Claude-Plugin-Test/node_modules/playwright').chromium,g=c.launch;c.launch=async(...a)=>{const b=await g.apply(c,a),x=b.close.bind(b);b.close=async()=>{await x();throw Error('close failed')};return b};`);
   assert.equal(late.status,0,late.stderr); assert.match(late.stderr,/Check staging folder/); assert.ok(late.files.includes(LIST) && !late.files.includes(MARK)); assert.equal(JSON.parse(fs.readFileSync(at('late/'+LIST))).frames.length,12);
-  fs.writeFileSync(at('long.json'),planFor(RECIPE,'walk for 8 seconds; run for 4 seconds')); assert.equal(run(cli,'r.json','long.json','prep2').status,0); no(['prep2','x'],/288 frames is over the limit of 240/);
+  fs.writeFileSync(at('long.json'),planFor(RECIPE,'walk for 8 seconds; run for 4 seconds')); assert.equal(run(cli,'r.json','long.json','prep2').status,0);
+  // Past 240 pictures: one count, one clock and one size budget across both batches.
+  const long = run(draw,'prep2','long'); assert.equal(long.status,0,long.stderr); const n = JSON.parse(fs.readFileSync(at('long/'+LIST))), want = C.compile(JSON.parse(r),sha(r),JSON.parse(fs.readFileSync(at('long.json'))));
+  assert.equal(n.frames.length,288); assert.deepEqual(fs.readdirSync(at('long/frames')).sort(),n.frames.map(x => x.name)); assert.equal(n.totalBytes,n.frames.reduce((a,x) => a+x.bytes,0)); assert.equal(n.clock.seconds,12);
+  n.frames.forEach((x,i) => { assert.deepEqual([x.index,x.name,x.seconds],[i,'frame-'+String(i).padStart(6,'0')+'.png',i/24]); assert.deepEqual(x.pose,JSON.parse(JSON.stringify(want.poses[i]))); assert.equal(x.action,want.segments.find(s => i >= s.start && i < s.end).action); assert.equal(sha(fs.readFileSync(at('long/frames/'+x.name))),x.sha256); });
+  const stop = (name,code,why,written) => { fs.writeFileSync(at(name+'.js'),code); const q = run('-r',at(name+'.js'),draw,'prep2',name); assert.equal(q.status,1); assert.match(q.stderr,why); assert.deepEqual(fs.readdirSync(at(name)).sort(),[MARK,'frames']); assert.equal(JSON.parse(fs.readFileSync(at(name+'/'+MARK))).written,written); };
+  stop('second-batch',`const fs=require('fs'),w=fs.writeFileSync;fs.writeFileSync=(p,...a)=>{if(/frame-000250/.test(p))throw Error('disk full');return w(p,...a)};`,/disk full/,250);
+  const room = n.frames.slice(0,260).reduce((a,x) => a+x.bytes,0); // room for 260 pictures: the first batch fits, the second does not
+  stop('too-big',`const L=require(${JSON.stringify(path.join(app,'depth-focus-export','frame-ledger.js'))}),c=L.createLedger;L.createLedger=s=>c({...s,maxBytes:s.maxBytes-300000000+${room}});`,/aggregate maxBytes exceeded/,260);
 });

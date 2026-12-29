@@ -19,7 +19,7 @@
 
 ## The pictures
 
-`frames/frame-000000.png` and on: 640 x 360, one for each frame, drawn by the Seam Review page in hidden Microsoft Edge with nothing sent online. At most 240 frames. Picture `i` is shown from `i / fps` to `(i + 1) / fps`.
+`frames/frame-000000.png` and on: 640 x 360, one for each frame, drawn by the Seam Review page in hidden Microsoft Edge with nothing sent online. At most 480 frames, as in a plan, and 300 MB. Picture `i` is shown from `i / fps` to `(i + 1) / fps`.
 
 `Picture Sequence Manifest TEST.json` appears only when every picture is written and checked. It lists each picture's SHA-256, pose, action and time, the joint-gap counts and all warnings. Always `approved: false`. A folder that holds `INCOMPLETE - NOT FOR USE.json`, or has no manifest, is not finished.
 

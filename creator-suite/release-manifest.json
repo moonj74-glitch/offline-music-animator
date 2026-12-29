@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/README.md",
-      "bytes": 2691,
-      "sha256": "12e3faf47e5780c920ebfb6013dd1ff04a7fe7c5e1cf7125bc0464d185d6b3cb"
+      "bytes": 2717,
+      "sha256": "247f1b7b4b57c43966f77a10bd86e57b83d652947e48005166499afaeb7ce207"
     },
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/prepare-choreo.js",
@@ -13,8 +13,8 @@
     },
     {
       "path": "Moon Still Cutout Choreography Studio - TEST/render-choreo.js",
-      "bytes": 8715,
-      "sha256": "b9c121570e4103a5f65f1aba548954dd6b6fdf665dcadc0c7b400a2f0ad81288"
+      "bytes": 8927,
+      "sha256": "081b7f15f151634b6abc7c58dac85950bd64cf8ba0e70716dc38c623ac7d4dde"
     },
     {
       "path": "index.html",
