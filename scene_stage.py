@@ -42,6 +42,9 @@ def read_image(path,w,h,alpha=False):
     img=cv.imdecode(np.fromfile(path,dtype=np.uint8),flags)
     if img is None or (alpha and (img.ndim!=3 or img.shape[2]!=4)):
         raise ValueError(f'Cannot load required image channels from {path}')
+    if img.dtype==np.uint16:
+        img=((img.astype(np.uint32)+128)//257).astype(np.uint8)
+    if img.dtype!=np.uint8:raise ValueError('Unsupported image depth')
     return cv.resize(img,(w,h),interpolation=cv.INTER_AREA if img.shape[1]>w else cv.INTER_CUBIC)
 
 def finite(v,lo,hi):
