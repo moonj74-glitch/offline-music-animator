@@ -57,7 +57,7 @@ function command(p, output) {
   const filters = [`[0:v]scale=${p.width}:${p.height}:force_original_aspect_ratio=increase,crop=${p.width}:${p.height},setsar=1[base]`];
   images.forEach((image,i) => {
     const when = p.cues.filter(c => c.image === image).map(c => `gte(t,${c.start})*lt(t,${c.end})`).join('+');
-    filters.push(`[${i+1}:v]scale=${p.mouth.width}:${p.mouth.height},format=rgba[m${i}]`);
+    filters.push(`[${i+1}:v]scale=${p.mouth.width}:${p.mouth.height}:force_original_aspect_ratio=decrease,format=rgba,pad=${p.mouth.width}:${p.mouth.height}:(ow-iw)/2:(oh-ih)/2:color=black@0[m${i}]`);
     filters.push(`[${i === 0 ? 'base' : `v${i-1}`}][m${i}]overlay=${p.mouth.x}:${p.mouth.y}:enable='${when}'[v${i}]`);
   });
   args.push('-filter_complex',filters.join(';'),'-map',`[v${images.length-1}]`,'-frames:v',String(p.frames),'-an','-map_metadata','-1','-c:v','libx264','-pix_fmt','yuv420p','-r',String(p.fps),'-movflags','+faststart',output);

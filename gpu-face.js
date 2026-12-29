@@ -81,7 +81,9 @@ function required(lab) {
 }
 async function main(args) {
   if(args.length===1&&['-h','--help'].includes(args[0])){console.log('Usage: node gpu-face.js --image FACE.png --audio VOCAL.wav --output NEW.mp4 [--run]\nPreview is the default. --run makes a short local GPU portrait clip. WAV must be 1–10 seconds.');return 0;}
-  const p=validatePaths(parseArgs(args)),lab=fs.realpathSync(DEFAULT_LAB);
+  const options=parseArgs(args);
+  if(options.run)fail('NOT ANIMATION: single-portrait synthesis refused; supply drawn frames');
+  const p=validatePaths(options),lab=fs.realpathSync(DEFAULT_LAB);
   if(/onedrive/i.test(lab)||/^(?:\\\\|\/\/)/.test(lab))fail('GPU lab resolves to a prohibited location');
   required(lab);
   if(!p.run){console.log(JSON.stringify({mode:'dry-run',image:p.image,audio:p.audio,output:p.output,seconds:p.seconds,apiCalls:0,note:'Nothing rendered. Add --run to start a GPU job.'},null,2));return 0;}

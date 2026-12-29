@@ -94,6 +94,8 @@ def validate(plan):
         raise ValueError('Unique scene IDs required')
     approved(plan['audio'])
     for s in scenes:
+        if any(k in s for k in ('rig','warp','bend','squash','stretch','ripple')):
+            raise ValueError('Unsupported still deformation or rig: NOT ANIMATION')
         count=sum(k in s for k in ['image','video'])
         if count!=1:
             raise ValueError(f"{s['id']} needs one image or video")
@@ -142,7 +144,10 @@ class Scene:
                 self.src=None
             else:
                 self.src=read_image(approved(desc['image']),w,h)
-            self.layers=[MovingLayer(self.src,x) for x in desc.get('layers',[])]
+            # A polygon cut from a picture is not an independent drawing.
+            self.layers=[]
+            if self.src is not None:
+                print('HOLD: still projection refused; pan and zoom are NOT ANIMATION',flush=True)
             self.background=None if self.src is None else self.src.copy()
             for layer in self.layers:
                 layer.cut_from(self.background)
@@ -200,6 +205,7 @@ class Scene:
 
     def summary(self):
         d=dict(self.stats)
+        d['action']='source clip' if self.process or 'video' in self.desc else 'HOLD: NOT ANIMATION'
         d['mean_frame_delta']=round(d.pop('rgb_change')/max(1,d['frames']-1),4)
         d['max_layer_displacement_px']=round(max((v.displacement for v in self.layers),default=0),2)
         return d
@@ -301,4 +307,3 @@ if __name__=='__main__':
     except Exception as e:
         print(f'Scene render: {e}',file=sys.stderr,flush=True)
         sys.exit(1)
-

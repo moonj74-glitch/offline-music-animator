@@ -59,7 +59,7 @@
     "vendor/lipsync/review-compare.js": "c2fd510559b8bccabf2ac07081ab52f158ebdd70263cbf55f44a4d4c3925d278",
     "vendor/lipsync/sing-phrases.js": "a1eae89a24619cf0873f451bfc760ab9a1363a64eece91478e37e3dcd320e278",
     "vendor/lipsync/sing_qc.py": "5dd26f073c75d73ecdb22dd7bac08ba588c19c01011e62ac5826b003f2ff6076",
-    "vendor/lipsync/sing_render.py": "cec2ebc301f750478309d92b4b183f3680b5a8eac70f502c3359d5e90554ab84",
+    "vendor/lipsync/sing_render.py": "3e0499b8ca70ca9859565645f21e81ed2bbc247bc183836bccb07d2f3bdd12f9",
     "vendor/lipsync/textgrid-phones.js": "78e2166b4eddd5c599b0fc2b6f5c4dc69f83c25e8ff1ce06f921b1ca66f66314",
     "vendor/lipsync/vocal-dynamics.js": "750597c566711bb4f7de603a5873523b259ea520e2f7b9920686f5506f0f8eef",
     "vendor/lipsync/vocal-envelope.js": "799f3452bbd040aa49d927df1f08a2f934ef96d5346cb18ed011ac6765fd8c6d",

@@ -91,6 +91,7 @@ class Smile:
         self.original = source[y0:y1,x0:x1]
 
     def pose(self, opening, rounded):
+        demand(opening<=0,'NOT ANIMATION: traced-still deformation refused')
         x0,y0,x1,y1 = self.rect
         if opening <= 0:
             return self.original
@@ -201,6 +202,7 @@ def composite(frame,rig,pose,mat,track):
 
 
 def run(p):
+    demand(not p.get('output'),'NOT ANIMATION: traced-still rendering refused')
     ff = [os.path.join(p['bin'],'ffmpeg.exe'),'-v','error','-xerror','-nostdin','-n','-threads','2']
     local = ['-protocol_whitelist','file,pipe']
     flags = dict(creationflags=sp.CREATE_NO_WINDOW)
