@@ -2,7 +2,7 @@
 from __future__ import annotations
 from argparse import ArgumentParser
 from collections import Counter
-import json
+import json, hashlib
 from math import cos, sin
 from pathlib import Path
 import subprocess as sp
@@ -12,6 +12,18 @@ from movie_check import verify
 import cv2 as cv
 import numpy as np
 from scene_motion import Field, MovingLayer, clamp, ease, mix
+
+def job_digest(raw,plan,begin,end):
+    digest=hashlib.sha256(hashlib.sha256(raw).digest())
+    digest.update(f'{begin}:{end}'.encode())
+    files=[plan['audio']]+[s[k] for s in plan['scenes'] for k in ('image','video','overlay') if k in s]
+    files.extend(piece['image'] for s in plan['scenes'] for piece in s.get('cutouts',[]))
+    for name in files:
+        item=hashlib.sha256()
+        with approved(name).open('rb') as stream:
+            for block in iter(lambda:stream.read(1048576),b''):item.update(block)
+        digest.update(item.digest())
+    return digest.hexdigest()
 
 HOME=Path(r'C:\Users\jason')
 FF=HOME/'scoop/apps/ffmpeg-shared/current/bin/ffmpeg.exe'
@@ -294,18 +306,29 @@ def main():
     p.add_argument('--start',type=int,default=0)
     p.add_argument('--frames',type=int)
     p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--expect')
     a=p.parse_args()
     project=approved(a.project)
     if project.stat().st_size>3*1024**2:
         raise ValueError('Scene plan is too large')
-    plan=json.loads(project.read_text(encoding='utf-8-sig'))
+    raw=project.read_bytes()
+    plan=json.loads(raw.decode('utf-8-sig'))
     w,h,fps,n,scenes,boundaries=validate(plan)
     end=n if a.frames is None else a.start+a.frames
     if not 0<=a.start<end<=n:raise ValueError('Selected preview range is outside the plan')
+    digest=job_digest(raw,plan,a.start,end)
     if a.dry_run:
-        print(json.dumps(dict(mode='preview',frames=end-a.start,scenes=len(scenes),fps=fps,dims=[w,h],external_calls=0)))
+        print(json.dumps(dict(mode='preview',jobSHA256=digest,frames=end-a.start,scenes=len(scenes),fps=fps,dims=[w,h],external_calls=0)))
     else:
-        render(plan,a.output,a.start,end)
+        if a.expect!=digest:raise ValueError('Missing or wrong approved scene job')
+        import os,tempfile
+        target=approved(a.output,False)
+        if target.exists():raise ValueError('Output already exists')
+        with tempfile.TemporaryDirectory(dir=target.parent,prefix='.scene-') as folder:
+            part=Path(folder)/'part.mp4'
+            render(plan,part,a.start,end)
+            if job_digest(project.read_bytes(),plan,a.start,end)!=digest:raise ValueError('Scene inputs changed')
+            os.link(part,target)
 if __name__=='__main__':
     try:main()
     except Exception as e:

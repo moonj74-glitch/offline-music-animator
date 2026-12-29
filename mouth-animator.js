@@ -67,14 +67,21 @@ function main(argv) {
   if (argv.length === 1 && ['--help','-h'].includes(argv[0])) { console.log('Usage: node mouth-animator.js PLAN.json [--dry-run] [--ffmpeg PATH]'); return 0; }
   if (!argv.length || argv[0].startsWith('-')) throw Error('Supply a JSON plan.');
   const file = safePath(argv[0],process.cwd(),'plan',true,new Set(['.json']));
-  let dry = false, ffmpeg = 'ffmpeg', custom = false;
+  let expect, dry = false, ffmpeg = 'ffmpeg', custom = false;
   for (let i = 1; i < argv.length; i++) {
     if (argv[i] === '--dry-run' && !dry) dry = true;
+    else if(argv[i]==='--expect'&&!expect&&/^[0-9a-f]{64}$/.test(argv[i+1]||''))expect=argv[++i];
     else if (argv[i] === '--ffmpeg' && !custom && i + 1 < argv.length) { custom = true; ffmpeg = argv[++i]; }
     else throw Error(`Unknown or incomplete option: ${argv[i]}`);
   }
-  const p = validate(JSON.parse(fs.readFileSync(file,'utf8')),file);
-  if (dry) { console.log(JSON.stringify({mode:'dry-run',cues:p.cues.length,duration:p.duration,output:p.output,apiCalls:0},null,2)); return 0; }
+  const raw=fs.readFileSync(file),doc=JSON.parse(raw);
+  const {approval,...plan}=doc;
+  if('approval' in doc && approval!=='required')throw Error('Unknown approval policy');
+  const p=validate(plan,file);
+  const pin=b=>require('./pin')(b,[p.background,...new Set(p.cues.map(c=>c.image))]);
+  if (!dry && (approval || expect) && (!expect||pin(raw)!==expect))throw Error('Missing or wrong approved mouth job');
+  if(!dry&&!expect)console.warn('Legacy mouth render: no approval checked.');
+  if (dry) { console.log(JSON.stringify({mode:'dry-run',jobSHA256:pin(raw),cues:p.cues.length,duration:p.duration,output:p.output,apiCalls:0},null,2)); return 0; }
   const temp = fs.mkdtempSync(path.join(path.dirname(p.output),'.mouth-'));
   try {
     const rendered = path.join(temp,'mouth.mp4');
@@ -82,6 +89,7 @@ function main(argv) {
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0 || !fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg did not produce a clip');
     require('./animator').verifyMovie(rendered,ffmpeg,p.frames,p.fps,p.width,p.height,true);
+    if(expect && pin(fs.readFileSync(file))!==expect)throw Error('Approved mouth job changed');
     fs.copyFileSync(rendered,p.output,fs.constants.COPYFILE_EXCL);
   } finally { fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200}); }
   console.log(`Created silent mouth-animation clip ${p.output}. Add it to a video project with the song separately.`);

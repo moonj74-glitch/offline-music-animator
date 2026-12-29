@@ -180,31 +180,38 @@ function publish(tempFile, destination) {
   // COPYFILE_EXCL creates the destination only if it does not already exist.
   fs.copyFileSync(tempFile, destination, fs.constants.COPYFILE_EXCL);
 }
-function loadManifest(filename) {
+function loadManifest(filename, capture) {
   if (/^(?:\\\\|\/\/)/.test(filename)) fail('Manifest must not be on a network path');
   const actual = fs.realpathSync(filename);
   approvedPath(actual, 'Manifest');
-  return validate(JSON.parse(fs.readFileSync(actual, 'utf8')), actual);
+  const raw=fs.readFileSync(actual);
+  if(capture)capture(raw);
+  return validate(JSON.parse(raw),actual);
 }
 function main(argv) {
   if (argv.length === 1 && ['--help', '-h'].includes(argv[0])) {
-    console.log('Usage: node animator.js <manifest.json> [--dry-run] [--ffmpeg <executable>]');
+    console.log('Usage: node animator.js <manifest.json> [--dry-run | --expect APPROVED_SHA256] [--ffmpeg <executable>]');
     console.log('Set "timing":"preserve" to keep every frame through crossfades. Legacy overlap shortens the film.');
     console.log('Optional manifest encoder: libx264 (default) or h264_nvenc (requires supported NVIDIA hardware and FFmpeg).');
     return 0;
   }
   if (!argv.length || argv[0].startsWith('-')) fail('Provide a manifest JSON file; use --help for usage');
   const filename = argv[0];
-  let dryRun = false, ffmpeg = 'ffmpeg';
+  let expect, dryRun = false, ffmpeg = 'ffmpeg';
   for (let i = 1; i < argv.length; i++) {
     if (argv[i] === '--dry-run' && !dryRun) dryRun = true;
+    else if(argv[i]==='--expect'&&!expect&&/^[0-9a-f]{64}$/.test(argv[i+1]||''))expect=argv[++i];
     else if (argv[i] === '--ffmpeg' && i + 1 < argv.length && ffmpeg === 'ffmpeg') ffmpeg = argv[++i];
     else fail(`Unknown or incomplete option: ${argv[i]}`);
   }
-  const plan = loadManifest(filename);
+  let raw;
+  const plan = loadManifest(filename,b=>{raw=b;});
+  const pin=b=>require('./pin')(b,[plan.audio,...plan.segments.map(s=>s.image||s.video)]);
+  if (!dryRun && (plan.preserve || expect) && (!expect || pin(raw)!==expect))fail('Wrong approved video plan or inputs; use --expect');
+  if(!dryRun&&!expect)console.warn('Legacy render: no approval checked. Use timing: preserve and --expect.');
   const args = command(plan);
   if (dryRun) {
-    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
+    console.log(JSON.stringify({ mode: 'dry-run', jobSHA256:pin(raw), durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
@@ -215,6 +222,7 @@ function main(argv) {
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
     if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
+    if(expect && pin(fs.readFileSync(filename))!==expect)fail('Approved inputs changed during render');
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {
