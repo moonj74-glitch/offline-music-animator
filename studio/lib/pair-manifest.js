@@ -38,7 +38,7 @@
   function rowsAgree(text, m) {
     var rows = text.split('\n').filter(Boolean).map(function (l) { return JSON.parse(l); });
     need(rows.length === m.pairs.length && rows.every(function (q, i) { var p = m.pairs[i];
-      return ['index', 'frame', 'rawBaselineSha256', 'rawCandidateSha256', 'diffPixels', 'maxAbsDiff'].every(function (k) { return q[k] === p[k]; }) && q.original.sha256 === p.original.sha256 && q.candidate.sha256 === p.candidate.sha256; }), 'sequence-rows.jsonl disagrees with the manifest');
+      return ['baselineControls','candidateControls','outsideMouthUnchanged','original','candidate'].every(k=>JSON.stringify(q[k])===JSON.stringify(p[k])) && ['index', 'frame', 'rawBaselineSha256', 'rawCandidateSha256', 'diffPixels', 'maxAbsDiff'].every(function (k) { return q[k] === p[k]; }) && q.original.sha256 === p.original.sha256 && q.candidate.sha256 === p.candidate.sha256; }), 'sequence-rows.jsonl disagrees with the manifest');
   }
   function diff(a, b) { var n = 0, mx = 0; for (var i = 0; i < a.length; i += 3) { var x = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (x) { n++; if (x > mx) mx = x; } } return { diffPixels: n, maxAbsDiff: mx }; }
   function outsideSame(a, ref, W, rect) { var x0 = rect[0], y0 = rect[1], x1 = rect[2], y1 = rect[3], H = a.length / 3 / W;
