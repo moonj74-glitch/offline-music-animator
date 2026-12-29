@@ -124,7 +124,7 @@ test('Cutout Choreography: a plan still being read is not put into a recipe chos
   await page.evaluate(() => { const real = File.prototype.text; File.prototype.text = async function () { if (this.name === 'plan.json') await new Promise(r => { window.finish = r; }); return real.call(this); }; });
   await page.locator('#importPlan').setInputFiles(file('plan.json', JSON.stringify({ source: { recipeSHA256: sha }, fps: 24, blend: 0, directions: 'old words', clips: [] }))); await page.waitForFunction(() => window.finish);
   await page.evaluate(() => { const i = document.getElementById('recipe'), d = new DataTransfer(); d.items.add(new File(['{'], 'b.json')); i.files = d.files; i.dispatchEvent(new Event('change')); window.finish(); });
-  await page.waitForFunction(() => document.getElementById('parseStatus').textContent); assert.match(await page.locator('#parseStatus').textContent(), /Another recipe was chosen/); assert.notEqual(await page.locator('#directions').inputValue(), 'old words');
+  await page.waitForFunction(() => document.getElementById('parseStatus').textContent !== 'Load a recipe first.'); assert.match(await page.locator('#parseStatus').textContent(), /Another recipe was chosen/); assert.notEqual(await page.locator('#directions').inputValue(), 'old words');
 });
 test('Studio player: the same folder can be chosen again', { skip }, async t => {
   const page = await open(t, 'studio/player/index.html'); await page.locator('#folder').evaluate(e => { window.cleared = 0; const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value'); Object.defineProperty(e, 'value', { get: d.get, set(v) { if (v === '') window.cleared++; d.set.call(this, v); } }); e.addEventListener('click', x => x.preventDefault()); e.click(); });
