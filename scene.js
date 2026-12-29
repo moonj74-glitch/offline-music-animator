@@ -1,8 +1,7 @@
 'use strict';
 const path = require('node:path');
 const fs = require('node:fs');
-const {spawn} = require('node:child_process');
-const {stageVideo} = require('./stage-video');
+const {staged,checkedJob}=require('./checked-job');
 const root = String.raw`C:\Users\jason`;
 const interpreter = path.join(root, 'api-programs', 'gpu-animation-lab', 'python',
   'cpython-3.10-windows-x86_64-none', 'python.exe');
@@ -14,16 +13,11 @@ function file(name, required) {
       actual.split(/[\\/]/).some(p => /^onedrive/i.test(p))) throw Error('Use an approved local path outside OneDrive');
   return actual;
 }
-function run(project, output, range) {
+function run(project, output, range, launch) {
   const env = Object.fromEntries(Object.entries(process.env)
     .filter(([k])=>['SYSTEMROOT','PATH','WINDIR','LOCALAPPDATA','TEMP','TMP'].includes(k.toUpperCase())));
   env.PYTHONPATH = path.join(root,'api-programs','gpu-animation-lab','env','Lib','site-packages');
-  return new Promise((resolve,reject) => {
-    const child = spawn(interpreter, ['-u','-B',path.join(__dirname,'scene_stage.py'),project,output,...range],
-      {stdio:['ignore','inherit','inherit'],windowsHide:true,env});
-    child.on('error',reject);
-    child.on('close',code => code===0 ? resolve() : reject(Error('Scene render failed. Check the messages above.')));
-  });
+  return launch(interpreter,['-u','-B',path.join(__dirname,'scene_stage.py'),project,output,...range],{env});
 }
 async function main(args) {
   if (args.includes('--help') || !args.length) {
@@ -46,7 +40,8 @@ async function main(args) {
     else throw Error('Unknown scene option');
   }
   if (fs.existsSync(output)) throw Error('Output already exists');
-  if (execute) await stageVideo(output, part=>run(project,part,range));
-  else await run(project,output,[...range,'--dry-run']);
+  if (execute) await staged(output,(part,launch)=>run(project,part,range,launch));
+  else await checkedJob(launch=>run(project,output,[...range,'--dry-run'],launch));
 }
-main(process.argv.slice(2)).catch(error => {console.error(error.message);process.exitCode=1;});
+module.exports={main};
+if(require.main===module)main(process.argv.slice(2)).catch(error => {console.error(error.message);process.exitCode=1;});

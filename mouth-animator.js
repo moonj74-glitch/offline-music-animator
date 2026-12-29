@@ -82,6 +82,11 @@ function main(argv) {
   if (!dry && (approval || expect) && (!expect||pin(raw)!==expect))throw Error('Missing or wrong approved mouth job');
   if(!dry&&!expect)console.warn('Legacy mouth render: no approval checked.');
   if (dry) { console.log(JSON.stringify({mode:'dry-run',jobSHA256:pin(raw),cues:p.cues.length,duration:p.duration,output:p.output,apiCalls:0},null,2)); return 0; }
+  if(expect)return require('./checked-job').staged(p.output,async(part,run)=>{
+    await run(ffmpeg,command(p,part));
+    require('./animator').verifyMovie(part,ffmpeg,p.frames,p.fps,p.width,p.height,true);
+    if(pin(fs.readFileSync(file))!==expect)throw Error('Approved mouth job changed');
+  }).then(()=>{console.log('Created silent drawing cuts:',p.output);return 0;});
   const temp = fs.mkdtempSync(path.join(path.dirname(p.output),'.mouth-'));
   try {
     const rendered = path.join(temp,'mouth.mp4');
@@ -89,11 +94,10 @@ function main(argv) {
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0 || !fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg did not produce a clip');
     require('./animator').verifyMovie(rendered,ffmpeg,p.frames,p.fps,p.width,p.height,true);
-    if(expect && pin(fs.readFileSync(file))!==expect)throw Error('Approved mouth job changed');
-    fs.copyFileSync(rendered,p.output,fs.constants.COPYFILE_EXCL);
+    fs.linkSync(rendered,p.output);
   } finally { fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200}); }
   console.log(`Created silent mouth-animation clip ${p.output}. Add it to a video project with the song separately.`);
   return 0;
 }
-if (require.main === module) { try { process.exitCode = main(process.argv.slice(2)); } catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; } }
+if(require.main===module)Promise.resolve().then(()=>main(process.argv.slice(2))).catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports = { validate, command, main };

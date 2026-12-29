@@ -177,8 +177,7 @@ function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   if(r.error||r.status!==0)fail('Movie verification failed: '+(r.error?.message||r.stderr||r.signal));
 }
 function publish(tempFile, destination) {
-  // COPYFILE_EXCL creates the destination only if it does not already exist.
-  fs.copyFileSync(tempFile, destination, fs.constants.COPYFILE_EXCL);
+  fs.linkSync(tempFile,destination);
 }
 function loadManifest(filename, capture) {
   if (/^(?:\\\\|\/\/)/.test(filename)) fail('Manifest must not be on a network path');
@@ -214,6 +213,11 @@ function main(argv) {
     console.log(JSON.stringify({ mode: 'dry-run', jobSHA256:pin(raw), durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
+  if(expect)return require('./checked-job').staged(plan.output,async(part,run)=>{
+    await run(ffmpeg,command(plan,part));
+    verifyMovie(part,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
+    if(pin(fs.readFileSync(filename))!==expect)fail('Approved inputs changed during render');
+  }).then(()=>{console.log('Created',plan.output,'('+plan.outputFrames+' frames, verified)');return 0;});
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
   const tempFile = path.join(tempDir, 'render.mp4');
   try {
@@ -222,7 +226,6 @@ function main(argv) {
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
     if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
-    if(expect && pin(fs.readFileSync(filename))!==expect)fail('Approved inputs changed during render');
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {
@@ -233,7 +236,7 @@ function main(argv) {
   return 0;
 }
 if (require.main === module) {
-  try { process.exitCode = main(process.argv.slice(2)); }
-  catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
+  Promise.resolve().then(()=>main(process.argv.slice(2))).then(code=>{process.exitCode=code;})
+    .catch(e=>{console.error('Error: '+e.message);process.exitCode=1;});
 }
 module.exports = { validate, command, loadManifest, publish, main, verifyMovie };
