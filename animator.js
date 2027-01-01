@@ -162,17 +162,51 @@ function command(plan, output = plan.output) {
   } else {
     filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0,settb=expr=1/(${rate}),setpts=N[v]`);
   }
-  filters.push(`[${plan.segments.length}:a:0]${songFilter(plan)}[a]`);
-  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', 'alac', '-movie_timescale','240000', '-movflags', '+faststart', output);
+  const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
+  const sound = plan.preserve ? 'asettb=1/sr,asetpts=N'
+    : `atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}`;
+  filters.push(`[${plan.segments.length}:a:0]${sound}[a]`);
+  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', plan.preserve ? 'alac' : 'aac', '-movie_timescale','240000', '-movflags', '+faststart', output);
   return args;
 }
-function songFilter(plan) {
-  // Legacy plans can hold the picture in silence, never truncate the master.
-  return 'asettb=1/sr,asetpts=N' + (plan.preserve ? '' : `,apad=whole_dur=${plan.outputFrames / plan.fps}`);
+function probePath(ffmpeg) {
+  const name=process.platform==='win32'?'ffprobe.exe':'ffprobe',beside=path.join(path.dirname(ffmpeg),name);
+  return fs.existsSync(beside)?beside:name;
+}
+function songNotice(plan, ffmpeg = 'ffmpeg') {
+  // Count decoded samples on the same audio stream as the render. Container
+  // duration can include other tracks, codec delay or padding.
+  const unknown = 'Could not check the song length. Listen to the end of the cut.';
+  const result = spawnSync(probePath(ffmpeg), [
+    '-v', 'error', '-protocol_whitelist', 'file,pipe', '-select_streams', 'a:0',
+    '-show_entries', 'frame=nb_samples:stream=sample_rate', '-of', 'compact=p=0:nk=0', plan.audio
+  ], { encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
+  if (result.status !== 0 || result.stderr.trim()) return unknown;
+  const rate = Number(result.stdout.match(/^sample_rate=(\d+)/m)?.[1]);
+  let samples = 0;
+  for (const match of result.stdout.matchAll(/^nb_samples=(\d+)/gm)) samples += Number(match[1]);
+  if (!rate || !samples) return unknown;
+
+  const picture = plan.outputFrames / plan.fps;
+  const song = samples / rate;
+  const gap = Math.abs(song - picture);
+  // Compare before formatting, allowing for floating-point noise at one frame.
+  if (gap <= 1 / plan.fps + 1e-9) return null;
+  const digits = gap < 0.1 ? 3 : 1;
+  function clock(seconds) {
+    const ticks = Math.round(seconds * 10 ** digits);
+    const minute = 60 * 10 ** digits;
+    const rest = ((ticks % minute) / 10 ** digits).toFixed(digits);
+    return Math.floor(ticks / minute) + ':' + rest.padStart(3 + digits, '0');
+  }
+  const amount = gap.toFixed(digits);
+  const lengths = 'The shots end at ' + clock(picture) + ', the song at ' + clock(song) + ': ';
+  return lengths + (song > picture
+    ? 'the last ' + amount + ' seconds of the song are not in this cut.'
+    : 'this cut adds ' + amount + ' seconds of silence after the song.');
 }
 function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
-  const name=process.platform==='win32'?'ffprobe.exe':'ffprobe',beside=path.join(path.dirname(ffmpeg),name);
-  const probe=fs.existsSync(beside)?beside:name;
+  const probe=probePath(ffmpeg);
   const rate=fps===30000/1001?'30000/1001':String(fps);
   const r=spawnSync(process.platform==='win32'?'py':'python3',
     ['-B',path.join(__dirname,'movie_check.py'),file,probe,String(frames),rate,String(width),String(height),...(silent?['silent']:[])],
@@ -184,10 +218,10 @@ function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   }
   if(r.status!==0)fail('Movie verification failed: '+(r.stderr||r.signal));
 }
-function pcmHash(ffmpeg, file, filter = 'anull') {
-  // Compare native-rate decoded samples without hiding precision loss in ALAC.
+function pcmHash(ffmpeg, file) {
+  // Float64 only feeds the hash pipe, never the movie.
   const r = spawnSync(ffmpeg, ['-v', 'error', '-xerror', '-nostdin', '-protocol_whitelist', 'file,pipe',
-    '-i', file, '-map', '0:a:0', '-af', filter, '-c:a', 'pcm_f64le', '-f', 'hash', '-hash', 'sha256', 'pipe:1'],
+    '-i', file, '-map', '0:a:0', '-c:a', 'pcm_f64le', '-f', 'hash', '-hash', 'sha256', 'pipe:1'],
     { encoding: 'utf8', windowsHide: true });
   if (r.status !== 0 || !/^SHA256=[a-f0-9]{64}$/.test(r.stdout.trim())) fail('Could not verify lossless audio: ' + (r.error?.message || r.stderr));
   return r.stdout.trim();
@@ -202,7 +236,7 @@ function loadManifest(filename) {
   approvedPath(actual, 'Manifest');
   return validate(JSON.parse(fs.readFileSync(actual, 'utf8')), actual);
 }
-function main(argv) {
+function main(argv, { songAlreadyReported = false } = {}) {
   if (argv.length === 1 && ['--help', '-h'].includes(argv[0])) {
     console.log('Usage: node animator.js <manifest.json> [--dry-run] [--ffmpeg <executable>]');
     console.log('Set "timing":"preserve" to keep every frame through crossfades. Legacy overlap shortens the film.');
@@ -220,36 +254,28 @@ function main(argv) {
   const plan = loadManifest(filename);
   const args = command(plan);
   if (dryRun) {
-    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
+    const notice = songNotice(plan, ffmpeg);
+    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, ...(notice && { songNotice: notice }), note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
-  let tempFile = path.join(tempDir, 'render.mp4');
+  const tempFile = path.join(tempDir, 'render.mp4');
   try {
     const result = spawnSync(ffmpeg, command(plan, tempFile), { stdio: 'inherit', windowsHide: true });
     if (result.error) fail(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
     if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
-    const song = pcmHash(ffmpeg, plan.audio, songFilter(plan));
-    // Retain M4A's packet boundaries and declared end, not AAC decoder padding.
-    const copy = /\.m4a$/i.test(plan.audio) && song === pcmHash(ffmpeg, plan.audio);
-    if (copy || song !== pcmHash(ffmpeg, tempFile)) {
-      // ALAC cannot represent every float or 32-bit master. Keep the encoded
-      // pictures and remux the original decoded samples without quantization.
-      const exact = path.join(tempDir, 'exact.mp4');
-      const remux = spawnSync(ffmpeg, ['-v', 'error', '-xerror', '-nostdin', '-n', '-i', tempFile,
-        '-protocol_whitelist', 'file,pipe', '-i', plan.audio, '-map', '0:v:0', '-map', '1:a:0',
-        '-map_metadata', '-1', '-c:v', 'copy',
-        ...(copy ? ['-c:a', 'copy'] : ['-af', songFilter(plan), '-c:a', 'pcm_f64le']),
-        '-movie_timescale', '240000', '-movflags', '+faststart', exact], { windowsHide: true });
-      if (remux.status !== 0 || pcmHash(ffmpeg, exact) !== song) fail('Cannot preserve the original sound; no output published');
-      tempFile = exact;
-    }
+    if (plan.preserve && pcmHash(ffmpeg, plan.audio) !== pcmHash(ffmpeg, tempFile))
+      fail('ALAC cannot preserve the master exactly; no output published');
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+  if (!songAlreadyReported) {
+    const notice = songNotice(plan, ffmpeg);
+    if (notice) console.warn(notice);
   }
   console.log(`Created ${plan.output} (${plan.outputFrames} frames, ${plan.outputFrames / plan.fps} seconds)`);
   if (plan.outputFrames < plan.totalFrames) console.log(`Crossfades overlap the shots, so this is ${(plan.totalFrames - plan.outputFrames) / plan.fps} seconds shorter than the plan, and shots after a fade come earlier in the song. To stay on the beat, make the shot before each fade longer by the length of the fade.`);
@@ -259,4 +285,4 @@ if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
 }
-module.exports = { validate, command, loadManifest, publish, main, verifyMovie };
+module.exports = { validate, command, loadManifest, publish, main, verifyMovie, songNotice };

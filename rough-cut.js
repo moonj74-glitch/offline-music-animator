@@ -109,8 +109,8 @@ function build(exported, folder, opts) {
     return seq.map((image, k) => ({ ...seg, image, duration: (k === seq.length - 1 ? frames - each * k : each) / opts.fps, ...move(flat[i], i + k) }));
   });
   if (opts.encoder) manifest.encoder = opts.encoder;
-  animator.validate(manifest, opts.manifest);
-  return { manifest, report, matched: shots.filter(s => pick(s.shot)).length, total: shots.length };
+  const plan = animator.validate(manifest, opts.manifest);
+  return { manifest, report, songNotice: animator.songNotice(plan), matched: shots.filter(s => pick(s.shot)).length, total: shots.length };
 }
 
 function parse(argv) {
@@ -146,11 +146,12 @@ function main(argv) {
   for (const f of [o.manifest, o.reportFile]) if (fs.existsSync(f)) fail(`${path.basename(f)} already exists; choose a new --output name`);
   const r = build(exported, media, o);
   const lines = [`Rough cut: ${path.basename(o.output)}`, `${r.matched} of ${r.total} shots have their own media.`, ...(r.report.length ? r.report : ['Every shot has its own media.'])];
+  if (r.songNotice) lines.push(r.songNotice);
   console.log(lines.join('\n'));
   if (o.dryRun) { console.log('Dry run: nothing written.'); return 0; }
   fs.writeFileSync(o.manifest, JSON.stringify(r.manifest, null, 2) + '\n', { flag: 'wx' });
   fs.writeFileSync(o.reportFile, lines.join('\n') + '\n', { flag: 'wx' });
-  return animator.main([o.manifest]);
+  return animator.main([o.manifest], { songAlreadyReported: true });
 }
 if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
