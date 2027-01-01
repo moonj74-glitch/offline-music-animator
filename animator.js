@@ -168,9 +168,44 @@ function command(plan, output = plan.output) {
   args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', plan.preserve?'alac':'aac', '-movie_timescale','240000', '-movflags', '+faststart', output);
   return args;
 }
-function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
+function probePath(ffmpeg) {
   const name=process.platform==='win32'?'ffprobe.exe':'ffprobe',beside=path.join(path.dirname(ffmpeg),name);
-  const probe=fs.existsSync(beside)?beside:name;
+  return fs.existsSync(beside)?beside:name;
+}
+function songNotice(plan, ffmpeg = 'ffmpeg') {
+  // Count decoded samples on the same audio stream as the render. Container
+  // duration can include other tracks, codec delay or padding.
+  const unknown = 'Could not check the song length. Listen to the end of the cut.';
+  const result = spawnSync(probePath(ffmpeg), [
+    '-v', 'error', '-protocol_whitelist', 'file,pipe', '-select_streams', 'a:0',
+    '-show_entries', 'frame=nb_samples:stream=sample_rate', '-of', 'compact=p=0:nk=0', plan.audio
+  ], { encoding: 'utf8', windowsHide: true, maxBuffer: 32 * 1024 * 1024 });
+  if (result.status !== 0 || result.stderr.trim()) return unknown;
+  const rate = Number(result.stdout.match(/^sample_rate=(\d+)/m)?.[1]);
+  let samples = 0;
+  for (const match of result.stdout.matchAll(/^nb_samples=(\d+)/gm)) samples += Number(match[1]);
+  if (!rate || !samples) return unknown;
+
+  const picture = plan.outputFrames / plan.fps;
+  const song = samples / rate;
+  const gap = Math.abs(song - picture);
+  // Compare before formatting, allowing for floating-point noise at one frame.
+  if (gap <= 1 / plan.fps + 1e-9) return null;
+  const digits = gap < 0.1 ? 3 : 1;
+  function clock(seconds) {
+    const ticks = Math.round(seconds * 10 ** digits);
+    const minute = 60 * 10 ** digits;
+    const rest = ((ticks % minute) / 10 ** digits).toFixed(digits);
+    return Math.floor(ticks / minute) + ':' + rest.padStart(3 + digits, '0');
+  }
+  const amount = gap.toFixed(digits);
+  const lengths = 'The shots end at ' + clock(picture) + ', the song at ' + clock(song) + ': ';
+  return lengths + (song > picture
+    ? 'the last ' + amount + ' seconds of the song are not in this cut.'
+    : 'this cut adds ' + amount + ' seconds of silence after the song.');
+}
+function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
+  const probe=probePath(ffmpeg);
   const rate=fps===30000/1001?'30000/1001':String(fps);
   const r=spawnSync(process.platform==='win32'?'py':'python3',
     ['-B',path.join(__dirname,'movie_check.py'),file,probe,String(frames),rate,String(width),String(height),...(silent?['silent']:[])],
@@ -189,7 +224,7 @@ function loadManifest(filename) {
   approvedPath(actual, 'Manifest');
   return validate(JSON.parse(fs.readFileSync(actual, 'utf8')), actual);
 }
-function main(argv) {
+function main(argv, { songAlreadyReported = false } = {}) {
   if (argv.length === 1 && ['--help', '-h'].includes(argv[0])) {
     console.log('Usage: node animator.js <manifest.json> [--dry-run] [--ffmpeg <executable>]');
     console.log('Set "timing":"preserve" to keep every frame through crossfades. Legacy overlap shortens the film.');
@@ -207,7 +242,8 @@ function main(argv) {
   const plan = loadManifest(filename);
   const args = command(plan);
   if (dryRun) {
-    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
+    const notice = songNotice(plan, ffmpeg);
+    console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, ...(notice && { songNotice: notice }), note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
@@ -223,6 +259,10 @@ function main(argv) {
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
+  if (!songAlreadyReported) {
+    const notice = songNotice(plan, ffmpeg);
+    if (notice) console.warn(notice);
+  }
   console.log(`Created ${plan.output} (${plan.outputFrames} frames, ${plan.outputFrames / plan.fps} seconds)`);
   if (plan.outputFrames < plan.totalFrames) console.log(`Crossfades overlap the shots, so this is ${(plan.totalFrames - plan.outputFrames) / plan.fps} seconds shorter than the plan, and shots after a fade come earlier in the song. To stay on the beat, make the shot before each fade longer by the length of the fade.`);
   return 0;
@@ -231,4 +271,4 @@ if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
 }
-module.exports = { validate, command, loadManifest, publish, main, verifyMovie };
+module.exports = { validate, command, loadManifest, publish, main, verifyMovie, songNotice };
