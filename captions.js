@@ -73,7 +73,8 @@ function main(argv) {
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0) throw Error(`FFmpeg failed (${result.signal || result.status}); no output created.`);
     if (!fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg produced no video.');
-    fs.copyFileSync(rendered, output, fs.constants.COPYFILE_EXCL);
+    // Same-volume staging: expose the complete file atomically, never replace.
+    fs.linkSync(rendered, output);
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
   console.log(`Created ${output} with ${cues.length} timed captions.`);
   return 0;

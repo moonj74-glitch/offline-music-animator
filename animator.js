@@ -132,7 +132,8 @@ function command(plan, output = plan.output) {
     const x = `((W-${w})*${lerp(s.pan.from.x, s.pan.to.x)})`, y = `((H-${h})*${lerp(s.pan.from.y, s.pan.to.y)})`;
     const camera = s.zoom.from === 1 && s.zoom.to === 1 ? '' // zoom 1 has no room to pan: skip the transform
       : `perspective=x0='${x}':y0='${y}':x1='${x}+${w}':y1='${y}':x2='${x}':y2='${y}+${h}':x3='${x}+${w}':y3='${y}+${h}':interpolation=cubic:eval=frame,`;
-    const timing = s.video ? `setpts=PTS-STARTPTS,fps=${rate},${s.end === 'freeze' ? `tpad=stop_mode=clone:stop_duration=${s.frames / plan.fps},` : ''}` : '';
+    // A clip shorter than half an output frame must leave a frame to clone.
+    const timing = s.video ? `setpts=PTS-STARTPTS,fps=${rate}${s.end === 'freeze' ? `:eof_action=pass,tpad=stop_mode=clone:stop=${s.frames}` : ''},` : '';
     return `[${i}:v:0]${timing}scale=${plan.width}:${plan.height}:force_original_aspect_ratio=increase,crop=${plan.width}:${plan.height}:(iw-ow)/2:(ih-oh)/2,setsar=1,${camera}trim=end_frame=${s.frames},setpts=PTS-STARTPTS[v${i}]`;
   });
   if (plan.segments.some(s => s.transitionFrames > 0)) {
@@ -162,8 +163,7 @@ function command(plan, output = plan.output) {
     filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0,settb=expr=1/(${rate}),setpts=N[v]`);
   }
   const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
-  const samples = Math.round(duration*48000);
-  if (plan.preserve) filters.push(`[${plan.segments.length}:a:0]aresample=48000,apad=whole_len=${samples},atrim=end_sample=${samples},asetpts=N/SR/TB[a]`);
+  if (plan.preserve) filters.push(`[${plan.segments.length}:a:0]asetpts=N/SR/TB[a]`);
   else filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
   args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', plan.preserve?'alac':'aac', '-movie_timescale','240000', '-movflags', '+faststart', output);
   return args;
@@ -178,6 +178,14 @@ function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   // A checker that cannot start says nothing about the film: keep it, and say it was not checked.
   if(r.error||r.status===3)return console.warn('Finished film not checked: '+(r.error?.message||'ffprobe was not found'));
   if(r.status!==0)fail('Movie verification failed: '+(r.stderr||r.signal));
+}
+function pcmHash(ffmpeg, file) {
+  // Compare native-rate decoded samples without hiding precision loss in ALAC.
+  const r = spawnSync(ffmpeg, ['-v', 'error', '-xerror', '-nostdin', '-protocol_whitelist', 'file,pipe',
+    '-i', file, '-map', '0:a:0', '-c:a', 'pcm_f64le', '-f', 'hash', '-hash', 'sha256', 'pipe:1'],
+    { encoding: 'utf8', windowsHide: true });
+  if (r.status !== 0 || !/^SHA256=[a-f0-9]{64}$/.test(r.stdout.trim())) fail('Could not verify lossless audio: ' + (r.error?.message || r.stderr));
+  return r.stdout.trim();
 }
 function publish(tempFile, destination) {
   // A hard link appears whole or not at all, and never replaces an existing file.
@@ -218,6 +226,7 @@ function main(argv) {
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
     if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
+    if (plan.preserve && pcmHash(ffmpeg, plan.audio) !== pcmHash(ffmpeg, tempFile)) fail('Lossless audio differs from the original; no output published');
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {

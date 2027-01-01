@@ -76,7 +76,7 @@ function build(exported, folder, opts) {
   for (const s of cloned.shot_list.sections) for (const shot of s.shots || []) {
     const f = pick(shot.shot), wantsVideo = ['hero_motion', 'lip_sync'].includes(shot.kind);
     const seq = f && f.images.length ? stillsFor(f.images) : [];
-    if (seq.length > 1) { sequences.set(shot.shot, seq); report.push(`Shot ${shot.shot}: ${seq.length}-image sequence (${seq.map(x => path.basename(x)).join(', ')})`); }
+    if (seq.length > 1 && !(wantsVideo && f.videos.length)) sequences.set(shot.shot, seq);
     else if (f && f.images.length + f.videos.length > 1) report.push(`Shot ${shot.shot}: several files found; using ${path.basename(wantsVideo && f.videos.length ? f.videos.at(-1) : (f.images.at(-1) || f.videos.at(-1)))} (last by name)`);
     if (f && f.videos.length && (wantsVideo || !f.images.length)) { images.push({ shot: shot.shot, video: f.videos.at(-1), end: 'freeze' }); continue; }
     if (wantsVideo) { report.push(`Shot ${shot.shot} (${shot.kind}): no clip yet; showing the still with a camera move as a stand-in`); shot.kind = 'still_with_moves'; }
@@ -93,7 +93,11 @@ function build(exported, folder, opts) {
   manifest.segments = manifest.segments.flatMap((seg, i) => {
     if (!seg.image) return [seg];
     const seq = sequences.get(flat[i].shot) || [seg.image], frames = Math.round(seg.duration * opts.fps), each = Math.floor(frames / seq.length);
-    if (each < 1) return [{ ...seg, ...move(flat[i], i) }];
+    if (each < 1) {
+      report.push(`Shot ${flat[i].shot}: too short for ${seq.length} images; using ${path.basename(seg.image)}; skipped ${seq.slice(1).map(x => path.basename(x)).join(', ')}`);
+      return [{ ...seg, ...move(flat[i], i) }];
+    }
+    if (seq.length > 1) report.push(`Shot ${flat[i].shot}: ${seq.length}-image sequence (${seq.map(x => path.basename(x)).join(', ')})`);
     return seq.map((image, k) => ({ ...seg, image, duration: (k === seq.length - 1 ? frames - each * k : each) / opts.fps, ...move(flat[i], i + k) }));
   });
   if (opts.encoder) manifest.encoder = opts.encoder;
