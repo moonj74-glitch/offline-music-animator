@@ -68,7 +68,7 @@ function main(argv) {
   try {
     fs.writeFileSync(path.join(temp, 'captions.ass'), asAss(cues), 'utf8');
     const rendered = path.join(temp, 'captioned.mp4');
-    const args = ['-hide_banner','-loglevel','error','-nostdin','-n','-protocol_whitelist','file,pipe','-i',video,'-vf','ass=captions.ass','-map','0:v:0','-map','0:a?','-map_metadata','-1','-c:v','libx264','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',rendered];
+    const args = ['-hide_banner','-loglevel','error','-xerror','-nostdin','-n','-protocol_whitelist','file,pipe','-i',video,'-vf','ass=captions.ass','-map','0:v:0','-map','0:a?','-map_metadata','-1','-c:v','libx264','-pix_fmt','yuv420p','-c:a','copy','-movflags','+faststart',rendered];
     const result = spawnSync(ffmpeg, args, { cwd: temp, stdio: 'inherit', windowsHide: true });
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0) throw Error(`FFmpeg failed (${result.signal || result.status}); no output created.`);

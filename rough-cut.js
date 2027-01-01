@@ -68,9 +68,13 @@ function build(exported, folder, opts) {
   if (!shots.length) fail('The shot list has no shots');
   const report = [], images = [], sequences = new Map(), cloned = JSON.parse(JSON.stringify(exported));
   const pick = n => media.get(n);
-  const nearestStill = n => { // previous still first, then the next one
-    const nums = shots.map(s => s.shot), i = nums.indexOf(n);
-    for (const j of [...nums.slice(0, i).reverse(), ...nums.slice(i + 1)]) { const f = pick(j); if (f && f.images.length) return { shot: j, file: f.images.at(-1) }; }
+  const holds = new Map(), lastShown = new Map();
+  const nearestStill = n => { // Prefer the previous shot only on a tie.
+    const i = shots.findIndex(s => s.shot === n);
+    for (let d = 1; d < shots.length; d++) for (const j of [i - d, i + d]) {
+      const shot = shots[j]?.shot, images = pick(shot)?.images;
+      if (images?.length) return { shot, file: stillsFor(images)[0] };
+    }
     return null;
   };
   for (const s of cloned.shot_list.sections) for (const shot of s.shots || []) {
@@ -84,6 +88,7 @@ function build(exported, folder, opts) {
     const near = nearestStill(shot.shot);
     if (!near) fail(`No usable images found in ${folder}. Name files by shot number, e.g. "S01.png", "Shot 2.jpg" or "003 forest.png".`);
     report.push(`Shot ${shot.shot}: no image yet; holding shot ${near.shot}'s still`);
+    holds.set(shot.shot, near.shot);
     if (wantsVideo) shot.kind = 'still_with_moves';
     images.push({ shot: shot.shot, image: near.file });
   }
@@ -92,7 +97,10 @@ function build(exported, folder, opts) {
   const flat = cloned.shot_list.sections.flatMap(s => s.shots);
   manifest.segments = manifest.segments.flatMap((seg, i) => {
     if (!seg.image) return [seg];
-    const seq = sequences.get(flat[i].shot) || [seg.image], frames = Math.round(seg.duration * opts.fps), each = Math.floor(frames / seq.length);
+    const id = flat[i].shot;
+    if (holds.has(id)) seg.image = lastShown.get(holds.get(id)) || seg.image;
+    const seq = sequences.get(id) || [seg.image], frames = Math.round(seg.duration * opts.fps), each = Math.floor(frames / seq.length);
+    lastShown.set(id, each < 1 ? seg.image : seq.at(-1));
     if (each < 1) {
       report.push(`Shot ${flat[i].shot}: too short for ${seq.length} images; using ${path.basename(seg.image)}; skipped ${seq.slice(1).map(x => path.basename(x)).join(', ')}`);
       return [{ ...seg, ...move(flat[i], i) }];

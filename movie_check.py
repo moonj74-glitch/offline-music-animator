@@ -48,7 +48,8 @@ def verify(path,exe,count,fps,w,h,sound=True,flags=0,copied=False):
     # AAC can end inside its last decoded block. The track duration above must still be exact.
     if sound and a.get('codec_name')=='aac' and 0<=samples-round(length*hz)<1024:
         samples=round(length*hz)
-    if pictures!=count or (sound and not copied and samples!=round(length*hz)):
+    # At an exact half sample either neighbouring count is equally close.
+    if pictures!=count or (sound and not copied and abs(samples-length*hz)>Fraction(1,2)):
         raise RuntimeError('Decoded picture or sound length mismatch')
     return dict(frames=count,seconds=float(length),audioSeconds=float(duration(audio[0])) if sound else None)
 

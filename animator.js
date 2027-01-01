@@ -113,10 +113,10 @@ function validate(manifest, manifestPath) {
 }
 function command(plan, output = plan.output) {
   const rate = plan.fps===30000/1001 ? '30000/1001' : String(plan.fps);
-  const args = ['-hide_banner', '-loglevel', 'error', '-nostdin', '-n', '-filter_complex_threads', '1'];
+  const args = ['-hide_banner', '-loglevel', 'error', '-xerror', '-nostdin', '-n', '-filter_complex_threads', '1'];
   for (const s of plan.segments) {
     args.push('-protocol_whitelist', 'file,pipe');
-    if (s.image) args.push('-loop', '1', '-framerate', rate, '-i', s.image);
+    if (s.image) args.push('-f', 'image2', '-pattern_type', 'none', '-loop', '1', '-framerate', rate, '-i', s.image);
     else {
       if (s.end === 'loop') args.push('-stream_loop', '-1');
       args.push('-i', s.video);
@@ -132,8 +132,8 @@ function command(plan, output = plan.output) {
     const x = `((W-${w})*${lerp(s.pan.from.x, s.pan.to.x)})`, y = `((H-${h})*${lerp(s.pan.from.y, s.pan.to.y)})`;
     const camera = s.zoom.from === 1 && s.zoom.to === 1 ? '' // zoom 1 has no room to pan: skip the transform
       : `perspective=x0='${x}':y0='${y}':x1='${x}+${w}':y1='${y}':x2='${x}':y2='${y}+${h}':x3='${x}+${w}':y3='${y}+${h}':interpolation=cubic:eval=frame,`;
-    // A clip shorter than half an output frame must leave a frame to clone.
-    const timing = s.video ? `setpts=PTS-STARTPTS,fps=${rate}${s.end === 'freeze' ? `:eof_action=pass,tpad=stop_mode=clone:stop=${s.frames}` : ''},` : '';
+    // Hold the source's final frame before downsampling can discard it.
+    const timing = s.video ? `setpts=PTS-STARTPTS,${s.end === 'freeze' ? 'tpad=stop_mode=clone:stop=-1,' : ''}fps=${rate},` : '';
     return `[${i}:v:0]${timing}scale=${plan.width}:${plan.height}:force_original_aspect_ratio=increase,crop=${plan.width}:${plan.height}:(iw-ow)/2:(ih-oh)/2,setsar=1,${camera}trim=end_frame=${s.frames},setpts=PTS-STARTPTS[v${i}]`;
   });
   if (plan.segments.some(s => s.transitionFrames > 0)) {
@@ -162,11 +162,13 @@ function command(plan, output = plan.output) {
   } else {
     filters.push(`${plan.segments.map((_, i) => `[v${i}]`).join('')}concat=n=${plan.segments.length}:v=1:a=0,settb=expr=1/(${rate}),setpts=N[v]`);
   }
-  const duration = (plan.outputFrames ?? plan.totalFrames) / plan.fps;
-  if (plan.preserve) filters.push(`[${plan.segments.length}:a:0]asetpts=N/SR/TB[a]`);
-  else filters.push(`[${plan.segments.length}:a:0]atrim=duration=${duration},asetpts=PTS-STARTPTS,apad=whole_dur=${duration},atrim=duration=${duration}[a]`);
-  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', plan.preserve?'alac':'aac', '-movie_timescale','240000', '-movflags', '+faststart', output);
+  filters.push(`[${plan.segments.length}:a:0]${songFilter(plan)}[a]`);
+  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', '[a]', '-map_metadata', '-1', '-c:v', plan.encoder || 'libx264', '-pix_fmt', 'yuv420p', '-r', rate, '-c:a', 'alac', '-movie_timescale','240000', '-movflags', '+faststart', output);
   return args;
+}
+function songFilter(plan) {
+  // Legacy plans can hold the picture in silence, never truncate the master.
+  return 'asettb=1/sr,asetpts=N' + (plan.preserve ? '' : `,apad=whole_dur=${plan.outputFrames / plan.fps}`);
 }
 function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   const name=process.platform==='win32'?'ffprobe.exe':'ffprobe',beside=path.join(path.dirname(ffmpeg),name);
@@ -175,14 +177,17 @@ function verifyMovie(file,ffmpeg,frames,fps,width,height,silent=false){
   const r=spawnSync(process.platform==='win32'?'py':'python3',
     ['-B',path.join(__dirname,'movie_check.py'),file,probe,String(frames),rate,String(width),String(height),...(silent?['silent']:[])],
     {encoding:'utf8',windowsHide:true});
-  // A checker that cannot start says nothing about the film: keep it, and say it was not checked.
-  if(r.error||r.status===3)return console.warn('Finished film not checked: '+(r.error?.message||'ffprobe was not found'));
+  if(r.error||r.status===3){
+    const reason=r.error?.message||'ffprobe was not found';
+    if(silent)return console.warn('Silent preview not checked: '+reason);
+    fail('Cannot verify picture and song lengths; no output published: '+reason);
+  }
   if(r.status!==0)fail('Movie verification failed: '+(r.stderr||r.signal));
 }
-function pcmHash(ffmpeg, file) {
+function pcmHash(ffmpeg, file, filter = 'anull') {
   // Compare native-rate decoded samples without hiding precision loss in ALAC.
   const r = spawnSync(ffmpeg, ['-v', 'error', '-xerror', '-nostdin', '-protocol_whitelist', 'file,pipe',
-    '-i', file, '-map', '0:a:0', '-c:a', 'pcm_f64le', '-f', 'hash', '-hash', 'sha256', 'pipe:1'],
+    '-i', file, '-map', '0:a:0', '-af', filter, '-c:a', 'pcm_f64le', '-f', 'hash', '-hash', 'sha256', 'pipe:1'],
     { encoding: 'utf8', windowsHide: true });
   if (r.status !== 0 || !/^SHA256=[a-f0-9]{64}$/.test(r.stdout.trim())) fail('Could not verify lossless audio: ' + (r.error?.message || r.stderr));
   return r.stdout.trim();
@@ -219,14 +224,28 @@ function main(argv) {
     return 0;
   }
   const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
-  const tempFile = path.join(tempDir, 'render.mp4');
+  let tempFile = path.join(tempDir, 'render.mp4');
   try {
     const result = spawnSync(ffmpeg, command(plan, tempFile), { stdio: 'inherit', windowsHide: true });
     if (result.error) fail(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0) fail(`FFmpeg failed (${result.signal || result.status})${plan.encoder === 'h264_nvenc' ? '; h264_nvenc encoding failed or is unavailable' : ''}; no output was published`);
     if (!fs.existsSync(tempFile) || fs.statSync(tempFile).size<32) fail('FFmpeg did not produce a video');
+    const song = pcmHash(ffmpeg, plan.audio, songFilter(plan));
+    // Retain M4A's packet boundaries and declared end, not AAC decoder padding.
+    const copy = /\.m4a$/i.test(plan.audio) && song === pcmHash(ffmpeg, plan.audio);
+    if (copy || song !== pcmHash(ffmpeg, tempFile)) {
+      // ALAC cannot represent every float or 32-bit master. Keep the encoded
+      // pictures and remux the original decoded samples without quantization.
+      const exact = path.join(tempDir, 'exact.mp4');
+      const remux = spawnSync(ffmpeg, ['-v', 'error', '-xerror', '-nostdin', '-n', '-i', tempFile,
+        '-protocol_whitelist', 'file,pipe', '-i', plan.audio, '-map', '0:v:0', '-map', '1:a:0',
+        '-map_metadata', '-1', '-c:v', 'copy',
+        ...(copy ? ['-c:a', 'copy'] : ['-af', songFilter(plan), '-c:a', 'pcm_f64le']),
+        '-movie_timescale', '240000', '-movflags', '+faststart', exact], { windowsHide: true });
+      if (remux.status !== 0 || pcmHash(ffmpeg, exact) !== song) fail('Cannot preserve the original sound; no output published');
+      tempFile = exact;
+    }
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
-    if (plan.preserve && pcmHash(ffmpeg, plan.audio) !== pcmHash(ffmpeg, tempFile)) fail('Lossless audio differs from the original; no output published');
     try { publish(tempFile, plan.output); }
     catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
   } finally {
