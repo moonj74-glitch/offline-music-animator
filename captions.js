@@ -5,6 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { publish, workFolder } = require('./animator');
 
 function approvedPath(value, input, extensions) {
   if (typeof value !== 'string' || !value || /\0/.test(value) || /^(?:\\\\|\/\/)/.test(value) || /^(?:[a-z][a-z0-9+.-]*:)/i.test(value) && !/^[a-z]:[\\/]/i.test(value)) throw Error('Use a local file path, not a network path or URL.');
@@ -64,7 +65,7 @@ function main(argv) {
   if (/[\\/]/.test(ffmpeg)) ffmpeg = path.resolve(ffmpeg); // FFmpeg is started from another folder below
   const cues = parseSrt(fs.readFileSync(lyrics, 'utf8'));
   if (dry) { console.log(JSON.stringify({ mode: 'dry-run', cues: cues.length, video, lyrics, output, apiCalls: 0 }, null, 2)); return 0; }
-  const temp = fs.mkdtempSync(path.join(path.dirname(output), '.captions-'));
+  const temp = workFolder(output, '.captions-');
   try {
     fs.writeFileSync(path.join(temp, 'captions.ass'), asAss(cues), 'utf8');
     const rendered = path.join(temp, 'captioned.mp4');
@@ -74,7 +75,7 @@ function main(argv) {
     if (result.status !== 0) throw Error(`FFmpeg failed (${result.signal || result.status}); no output created.`);
     if (!fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg produced no video.');
     // Same-volume staging: expose the complete file atomically, never replace.
-    fs.linkSync(rendered, output);
+    publish(rendered, output);
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
   console.log(`Created ${output} with ${cues.length} timed captions.`);
   return 0;

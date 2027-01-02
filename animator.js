@@ -226,9 +226,26 @@ function pcmHash(ffmpeg, file) {
   if (r.status !== 0 || !/^SHA256=[a-f0-9]{64}$/.test(r.stdout.trim())) fail('Could not verify lossless audio: ' + (r.error?.message || r.stderr));
   return r.stdout.trim();
 }
+function saveProblem(err, destination) {
+  const folder = path.dirname(destination);
+  const plain = {
+    EEXIST: `A file with that name was made in the meantime, and it was kept: ${destination}. Choose another name.`,
+    ENOENT: `The folder for the new file does not exist: ${folder}`,
+    ENOTDIR: `The folder for the new file does not exist: ${folder}`,
+    EPERM: `Windows does not let this program save in ${folder}. Choose another folder.`,
+    EACCES: `Windows does not let this program save in ${folder}. Choose another folder.`,
+    ENOSPC: `The disk is full, so nothing can be saved in ${folder}. Make some room, then try again.`,
+  }[err.code];
+  return Error(`${plain || 'The new file could not be saved.'} (${err.message})`);
+}
+function workFolder(destination, prefix) {
+  try { return fs.mkdtempSync(path.join(path.dirname(destination), prefix)); }
+  catch (err) { throw saveProblem(err, destination); }
+}
 function publish(tempFile, destination) {
   // A hard link appears whole or not at all, and never replaces an existing file.
-  fs.linkSync(tempFile, destination);
+  try { fs.linkSync(tempFile, destination); }
+  catch (err) { throw saveProblem(err, destination); }
 }
 function loadManifest(filename) {
   if (/^(?:\\\\|\/\/)/.test(filename)) fail('Manifest must not be on a network path');
@@ -258,7 +275,7 @@ function main(argv, { songAlreadyReported = false } = {}) {
     console.log(JSON.stringify({ mode: 'dry-run', durationSeconds: plan.outputFrames / plan.fps, totalFrames: plan.outputFrames, ffmpeg, ...(notice && { songNotice: notice }), note: 'Actual rendering substitutes a temporary output path and exclusively creates the requested output afterward.', args }, null, 2));
     return 0;
   }
-  const tempDir = fs.mkdtempSync(path.join(path.dirname(plan.output), '.animator-'));
+  const tempDir = workFolder(plan.output, '.animator-');
   const tempFile = path.join(tempDir, 'render.mp4');
   try {
     const result = spawnSync(ffmpeg, command(plan, tempFile), { stdio: 'inherit', windowsHide: true });
@@ -268,8 +285,7 @@ function main(argv, { songAlreadyReported = false } = {}) {
     if (plan.preserve && pcmHash(ffmpeg, plan.audio) !== pcmHash(ffmpeg, tempFile))
       fail('ALAC cannot preserve the master exactly; no output published');
     verifyMovie(tempFile,ffmpeg,plan.outputFrames,plan.fps,plan.width,plan.height);
-    try { publish(tempFile, plan.output); }
-    catch (err) { fail(`Could not create output without overwriting: ${err.message}`); }
+    publish(tempFile, plan.output);
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
@@ -285,4 +301,4 @@ if (require.main === module) {
   try { process.exitCode = main(process.argv.slice(2)); }
   catch (err) { console.error(`Error: ${err.message}`); process.exitCode = 1; }
 }
-module.exports = { validate, command, loadManifest, publish, main, verifyMovie, songNotice };
+module.exports = { validate, command, loadManifest, publish, workFolder, main, verifyMovie, songNotice };

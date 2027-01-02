@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { publish, workFolder, verifyMovie } = require('./animator');
 
 function object(v, label, allowed) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) throw Error(`${label} must be an object`);
@@ -75,14 +76,14 @@ function main(argv) {
   }
   const p = validate(JSON.parse(fs.readFileSync(file,'utf8')),file);
   if (dry) { console.log(JSON.stringify({mode:'dry-run',cues:p.cues.length,duration:p.duration,output:p.output,apiCalls:0},null,2)); return 0; }
-  const temp = fs.mkdtempSync(path.join(path.dirname(p.output),'.mouth-'));
+  const temp = workFolder(p.output,'.mouth-');
   try {
     const rendered = path.join(temp,'mouth.mp4');
     const result = spawnSync(ffmpeg,command(p,rendered),{stdio:'inherit',windowsHide:true});
     if (result.error) throw Error(`Could not start FFmpeg: ${result.error.message}`);
     if (result.status !== 0 || !fs.existsSync(rendered) || !fs.statSync(rendered).size) throw Error('FFmpeg did not produce a clip');
-    require('./animator').verifyMovie(rendered,ffmpeg,p.frames,p.fps,p.width,p.height,true);
-    fs.linkSync(rendered,p.output);
+    verifyMovie(rendered,ffmpeg,p.frames,p.fps,p.width,p.height,true);
+    publish(rendered,p.output);
   } finally { fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200}); }
   console.log(`Created silent mouth-animation clip ${p.output}. Add it to a video project with the song separately.`);
   return 0;
